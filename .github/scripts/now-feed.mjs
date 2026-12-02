@@ -60,9 +60,11 @@ if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.
     const recent = await api("/me/player/recently-played?limit=1");
     const t = recent.items?.[0]?.track;
     const artists = (top.items ?? []).map((a) => a.name);
-    // smallest cover that is still at least 64 px: plenty for drawing it in characters
-    const cover = t ? [...(t.album?.images ?? [])].sort((a, b) => a.width - b.width).find((i) => i.width >= 64)?.url : null;
-    if (artists.length || t) out.listening = { topArtists: artists, period: "month", lastTrack: t ? { name: t.name, artist: t.artists.map((a) => a.name).join(", "), album: t.album?.name ?? "", cover: cover ?? null } : null };
+    // the 300 px cover: sharp enough for 56 columns of characters, small enough to load fast
+    const cover = t ? [...(t.album?.images ?? [])].sort((a, b) => a.width - b.width).find((i) => i.width >= 300)?.url ?? t.album?.images?.[0]?.url : null;
+    if (artists.length || t) out.listening = { topArtists: artists, period: "month", lastTrack: t ? {
+      name: t.name, artist: t.artists.map((a) => a.name).join(", "), album: t.album?.name ?? "",
+      cover: cover ?? null, url: t.external_urls?.spotify ?? null } : null };
   } catch (e) { console.log(`::warning title=Spotify skipped::${e.message}`); }
 }
 
@@ -82,14 +84,5 @@ const { updated, ...prevContent } = previous;
 if (JSON.stringify(prevContent) === JSON.stringify(out)) { console.log("No change."); process.exit(0); }
 
 await mkdir("data", { recursive: true });
-// keep a copy of the album cover on the site itself, so the page can read its pixels for the ASCII version
-const coverUrl = out.listening?.lastTrack?.cover;
-if (coverUrl && coverUrl !== prevContent.listening?.lastTrack?.cover) {
-  try {
-    const img = await fetch(coverUrl);
-    if (!img.ok) throw new Error("cover answered " + img.status);
-    await writeFile("data/cover.jpg", Buffer.from(await img.arrayBuffer()));
-  } catch (e) { console.log(`::warning title=Album cover skipped::${e.message}`); }
-}
 await writeFile("data/now.json", JSON.stringify({ updated: new Date().toISOString(), ...out }, null, 2) + "\n");
 console.log("Wrote data/now.json:", JSON.stringify(out));
