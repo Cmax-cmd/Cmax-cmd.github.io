@@ -296,12 +296,34 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 
 /* ---------- now: album cover in characters ---------- */
 .lately-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; }
-.cover { margin: 0; width: min-content; }
-.cover pre {
-  margin: 0; padding: 12px; border-radius: 12px; background: #070508; border: 1px solid var(--line);
-  font-family: var(--mono); font-size: 9px; line-height: 9px; font-weight: 600; letter-spacing: 0; overflow: hidden;
+/* the cover sits in a small window: title bar, square picture, controls, caption */
+.cover {
+  margin: 0; width: 338px; max-width: 100%;
+  border-radius: 12px; overflow: hidden; background: var(--surface); border: 1px solid var(--line-strong);
 }
-.cover figcaption { margin-top: 8px; font-size: 12px; line-height: 16px; color: var(--muted); }
+.cover-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  height: 32px; padding: 0 12px; font-size: 12px; color: var(--muted);
+  background: var(--raised); border-bottom: 1px solid var(--line);
+}
+.cover-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cover-state { flex-shrink: 0; }
+.cover-state.live { color: var(--accent); }
+.cover canvas { display: block; width: 100%; aspect-ratio: 1; height: auto; background: #070508; }
+.cover-controls { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+.cover-detail { display: grid; grid-template-columns: auto 1fr 28px; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.cover-detail input { width: 100%; accent-color: var(--accent); }
+.cover-detail span { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.cover-style { display: flex; gap: 4px; }
+.cover-style button {
+  flex: 1; height: 28px; border-radius: 6px; cursor: pointer;
+  font: inherit; font-size: 12px; color: var(--text-2); background: var(--raised); border: 1px solid var(--line);
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.cover-style button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.cover figcaption { padding: 0 12px 12px; font-size: 13px; line-height: 18px; color: var(--muted); }
+.cover figcaption a { display: block; color: var(--text); font-weight: 500; }
+.cover figcaption a[href]:hover { color: var(--accent); }
 @media (max-width: 560px) { .lately-grid { grid-template-columns: 1fr; } }
 
 /* ---------- tools ---------- */

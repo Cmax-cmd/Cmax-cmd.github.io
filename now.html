@@ -67,8 +67,17 @@
         <div class="lately-grid">
           <ul id="lately-list"></ul>
           <figure class="cover" id="cover" hidden>
-            <pre id="cover-art"></pre>
-            <figcaption class="mono" id="cover-cap"></figcaption>
+            <div class="cover-bar mono"><span class="cover-state" id="cover-state">Last played</span><span class="cover-file" id="cover-file">cover.txt</span></div>
+            <canvas id="cover-art" role="img"></canvas>
+            <div class="cover-controls">
+              <label class="cover-detail mono">Detail <input id="cover-detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="cover-detail-v">56</span></label>
+              <div class="cover-style" id="cover-style" role="group" aria-label="Style">
+                <button type="button" data-style="color" aria-pressed="true">Color</button>
+                <button type="button" data-style="mono" aria-pressed="false">Mono</button>
+                <button type="button" data-style="sakura" aria-pressed="false">Sakura</button>
+              </div>
+            </div>
+            <figcaption id="cover-cap"><a id="cover-song" target="_blank" rel="noopener"></a><span id="cover-meta"></span></figcaption>
           </figure>
         </div>
         <p class="note" id="lately-note"></p>
@@ -83,46 +92,118 @@
     if (days >= 1) document.getElementById("age").textContent = days < 60 ? " · " + days + (days === 1 ? " day" : " days") + " ago" : " · " + Math.round(days / 30) + " months ago";
     if (days > 45) document.getElementById("stale").hidden = false;
 
-    // "Lately" comes from data/now.json, written daily by a GitHub Action (Steam + Last.fm)
+    // ---- album cover, redrawn in characters on coloured tiles, building in row by row
+    // LIVE_URL: the "now playing" Worker (see tools/now-playing-worker.js). Empty = daily feed only.
+    const LIVE_URL = "";
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let songLi = null, shownKey = "", shownCover = "", building = 0;
+    // the window always draws a square, whatever the detail: more columns = smaller characters
+    const SIZE = 320, RAMP = " .:-=+*#%@", PINKS = ["#3a1a2c", "#7a2c52", "#b8457a", "#e7739e", "#ff9cc2", "#ffc4dc", "#fff0f6"];
+    let coverImg = null, detail = 56, style = "color";
+    try { detail = +localStorage.getItem("cover-detail") || 56; style = localStorage.getItem("cover-style") || "color"; } catch {}
+    function drawCover(url) {
+      const img = new Image();
+      img.crossOrigin = "anonymous"; // Spotify's image server allows reading the pixels
+      img.onload = () => { coverImg = img; renderCover(true); };
+      img.src = url;
+    }
+    function renderCover(animate) {
+      if (!coverImg) return;
+      const cols = detail, cw = SIZE / cols;
+      const rows = Math.max(4, Math.round(SIZE / (cw / 0.6))), ch = SIZE / rows; // characters are about 0.6 as wide as tall
+      const probe = document.createElement("canvas"); probe.width = cols; probe.height = rows;
+      const pg = probe.getContext("2d", { willReadFrequently: true }); pg.drawImage(coverImg, 0, 0, cols, rows);
+      const px = pg.getImageData(0, 0, cols, rows).data;
+      const cv = document.getElementById("cover-art"), dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = SIZE * dpr; cv.height = SIZE * dpr;
+      const g = cv.getContext("2d");
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.fillStyle = "#070508"; g.fillRect(0, 0, SIZE, SIZE);
+      g.font = `600 ${(ch * 0.92).toFixed(1)}px 'IBM Plex Mono', ui-monospace, monospace`;
+      g.textBaseline = "middle"; g.textAlign = "center";
+      const glow = cols <= 72 ? Math.max(2, cw * 0.6) : 0; // glow only while characters are big enough to see it
+      const row = (y) => {
+        for (let x = 0; x < cols; x++) {
+          const i = (y * cols + x) * 4, r = px[i], gr = px[i + 1], b = px[i + 2];
+          const l = (0.299 * r + 0.587 * gr + 0.114 * b) / 255;
+          let tile, col;
+          if (style === "mono") { tile = "#0d0a0f"; const v = 70 + l * 185 | 0; col = `rgb(${v},${v - 8},${v - 2})`; }
+          else if (style === "sakura") { tile = "#120a10"; col = PINKS[Math.min(PINKS.length - 1, (l * PINKS.length) | 0)]; }
+          else {
+            tile = `rgb(${r * 0.3 | 0},${gr * 0.3 | 0},${b * 0.3 | 0})`; // a dim tile of the pixel's own colour
+            const k = Math.max(1.15, 130 / Math.max(r, gr, b, 1));     // the character itself, brighter
+            col = `rgb(${Math.min(255, r * k) | 0},${Math.min(255, gr * k) | 0},${Math.min(255, b * k) | 0})`;
+          }
+          g.shadowBlur = 0; g.fillStyle = tile; g.fillRect(x * cw, y * ch, cw + 0.5, ch + 0.5);
+          g.fillStyle = col; g.shadowColor = col; g.shadowBlur = glow;
+          g.fillText(RAMP[Math.min(RAMP.length - 1, Math.floor(l * RAMP.length))], x * cw + cw / 2, y * ch + ch / 2);
+        }
+      };
+      const token = ++building;
+      if (!animate || reduceMotion) { for (let y = 0; y < rows; y++) row(y); return; }
+      let y = 0;
+      (function step() {
+        if (token !== building) return; // a newer cover or setting took over
+        for (let n = 0; n < Math.max(1, rows / 16) && y < rows; n++, y++) row(y);
+        if (y < rows) { g.shadowBlur = 0; g.fillStyle = "#ff9cc2"; g.fillRect(0, y * ch, SIZE, 2); requestAnimationFrame(step); }
+      })();
+    }
+    // window controls: detail and style, remembered in this browser
+    const detailEl = document.getElementById("cover-detail");
+    detailEl.value = detail; document.getElementById("cover-detail-v").textContent = detail;
+    detailEl.addEventListener("input", () => {
+      detail = +detailEl.value; document.getElementById("cover-detail-v").textContent = detail;
+      try { localStorage.setItem("cover-detail", detail); } catch {}
+      renderCover(false);
+    });
+    const styleEl = document.getElementById("cover-style");
+    for (const b of styleEl.children) b.setAttribute("aria-pressed", String(b.dataset.style === style));
+    styleEl.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      style = b.dataset.style;
+      for (const x of styleEl.children) x.setAttribute("aria-pressed", String(x === b));
+      try { localStorage.setItem("cover-style", style); } catch {}
+      renderCover(false);
+    });
+    function showTrack(tr, live) {
+      if (!tr) return;
+      const key = tr.name + "|" + tr.artist + "|" + !!live;
+      if (key === shownKey) return;
+      shownKey = key;
+      if (songLi) songLi.lastChild.textContent = " " + tr.name + " by " + tr.artist + ".";
+      document.getElementById("cover-state").textContent = live ? "● Playing now" : "Last played";
+      document.getElementById("cover-state").classList.toggle("live", !!live);
+      document.getElementById("cover-file").textContent = (tr.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "cover") + ".txt";
+      const a = document.getElementById("cover-song");
+      a.textContent = tr.name; if (tr.url) a.href = tr.url; else a.removeAttribute("href");
+      document.getElementById("cover-meta").textContent = tr.artist + (tr.album ? " · " + tr.album : "");
+      const cv = document.getElementById("cover-art");
+      cv.setAttribute("aria-label", "Album cover of " + (tr.album || tr.name) + " by " + tr.artist + ", drawn in characters");
+      document.getElementById("cover").hidden = false;
+      if (tr.cover && tr.cover !== shownCover) { shownCover = tr.cover; drawCover(tr.cover); }
+    }
+    // live: ask the Worker every 20 seconds while the page is open and visible
+    async function poll() {
+      if (!LIVE_URL || document.hidden) return;
+      try {
+        const j = await (await fetch(LIVE_URL, { cache: "no-store" })).json();
+        if (j && j.name) { if (!songLi) return; showTrack(j, j.playing); }
+      } catch {}
+    }
+    if (LIVE_URL) { setInterval(poll, 20000); document.addEventListener("visibilitychange", poll); }
+
+    // "Lately" comes from data/now.json, written daily by a GitHub Action (Steam + Spotify)
     fetch("data/now.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
       const list = document.getElementById("lately-list");
       const li = (label, text) => { const el = document.createElement("li"); const b = document.createElement("strong"); b.textContent = label; el.append(b, " " + text); list.append(el); };
       if (d.playing?.length) li("Played:", d.playing.map((g) => g.name + (g.hours ? " (" + g.hours + " h)" : "")).join(", ") + " in the last two weeks.");
       if (d.listening?.topArtists?.length) li("Listening to:", d.listening.topArtists.join(", ") + (d.listening.period === "month" ? " lately." : " this week."));
-      if (d.listening?.lastTrack) li("Last song:", d.listening.lastTrack.name + " by " + d.listening.lastTrack.artist + ".");
-      // the album cover, redrawn in characters in its own colours
-      const tr = d.listening?.lastTrack;
-      if (tr?.cover) {
-        const img = new Image();
-        img.onload = () => {
-          const cols = 44, rows = Math.round(cols * 0.55); // characters are taller than wide, so fewer rows keep it square
-          const c = document.createElement("canvas"); c.width = cols; c.height = rows;
-          const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, cols, rows);
-          const px = g.getImageData(0, 0, cols, rows).data, RAMP = ".:-=+*#%@", pre = document.getElementById("cover-art");
-          for (let y = 0; y < rows; y++) {
-            for (let x = 0; x < cols; x++) {
-              const i = (y * cols + x) * 4, l = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
-              const s = document.createElement("span");
-              s.textContent = RAMP[Math.min(RAMP.length - 1, Math.floor(l * RAMP.length))];
-              // lift dark colours so every character stays visible on the dark page; the character carries the darkness
-              const k = Math.max(1, 150 / Math.max(px[i], px[i + 1], px[i + 2], 1));
-              s.style.color = `rgb(${Math.min(255, px[i] * k) | 0},${Math.min(255, px[i + 1] * k) | 0},${Math.min(255, px[i + 2] * k) | 0})`;
-              pre.append(s);
-            }
-            pre.append("\n");
-          }
-          const fig = document.getElementById("cover");
-          fig.setAttribute("role", "img");
-          fig.setAttribute("aria-label", "Album cover of " + (tr.album || tr.name) + " by " + tr.artist + ", drawn in characters");
-          document.getElementById("cover-cap").textContent = (tr.album || tr.name) + " · " + tr.artist;
-          fig.hidden = false;
-        };
-        img.src = "data/cover.jpg?v=" + encodeURIComponent(d.updated);
-      }
+      if (d.listening?.lastTrack) { li("Last song:", ""); songLi = list.lastElementChild; showTrack(d.listening.lastTrack, false); }
       if (!list.children.length) return;
       document.getElementById("lately-note").textContent = "Last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
       document.getElementById("lately").hidden = false;
+      poll();
     }).catch(() => {});
   </script>
   <footer class="footer">
