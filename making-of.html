@@ -12,6 +12,8 @@
   <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -56,10 +58,10 @@
     </header>
 
     <div class="stats">
-      <div class="stat"><span class="num">17</span><span class="lbl">pages</span></div>
-      <div class="stat"><span class="num">~3,500</span><span class="lbl">lines of HTML, CSS and JS</span></div>
+      <div class="stat"><span class="num">18</span><span class="lbl">pages</span></div>
+      <div class="stat"><span class="num">~4,300</span><span class="lbl">lines of HTML, CSS and JS</span></div>
       <div class="stat"><span class="num">0</span><span class="lbl">frameworks or build tools</span></div>
-      <div class="stat"><span class="num">34 KB</span><span class="lbl">homepage code before images</span></div>
+      <div class="stat"><span class="num">~50 KB</span><span class="lbl">homepage code, before images and the sakura</span></div>
       <div class="stat" id="visits" hidden><span class="num" id="visits-n">—</span><span class="lbl">visits so far, counted by GoatCounter</span></div>
     </div>
 
@@ -76,7 +78,20 @@
       <div class="tool"><span class="kind">graphics</span><h3>Canvas 2D</h3><p>The sakura, the ASCII PC and the ASCII camera are drawn character by character on a canvas. No 3D library.</p></div>
       <div class="tool"><span class="kind">guestbook</span><h3><a href="https://giscus.app" target="_blank" rel="noopener">giscus ↗</a></h3><p>Guestbook notes are stored as GitHub Discussions in this repo, so there's no server to run.</p></div>
       <div class="tool"><span class="kind">stats</span><h3><a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a></h3><p>Privacy-friendly visitor counts. No cookies, no tracking across sites.</p></div>
+      <div class="tool"><span class="kind">live</span><h3><a href="https://workers.cloudflare.com" target="_blank" rel="noopener">Cloudflare Workers ↗</a></h3><p>A tiny free function that asks Spotify and Steam what I'm listening to and playing right now, so the site can show it live.</p></div>
+      <div class="tool"><span class="kind">app</span><h3>Service worker</h3><p>The site can be installed like an app, and the tools keep working offline.</p></div>
     </div>
+
+    <section id="scores" hidden>
+      <div class="prose"><h2>Speed and quality</h2><p>Measured every Monday with <a href="https://developer.chrome.com/docs/lighthouse" target="_blank" rel="noopener">Lighthouse</a>, on phone settings, averaged over the homepage, Setup and Now.</p></div>
+      <div class="stats">
+        <div class="stat"><span class="num" id="lh-performance">—</span><span class="lbl">performance</span></div>
+        <div class="stat"><span class="num" id="lh-accessibility">—</span><span class="lbl">accessibility</span></div>
+        <div class="stat"><span class="num" id="lh-bestPractices">—</span><span class="lbl">best practices</span></div>
+        <div class="stat"><span class="num" id="lh-seo">—</span><span class="lbl">SEO</span></div>
+      </div>
+      <p class="note" id="lh-note"></p>
+    </section>
 
     <div class="prose">
       <h2>Design</h2>
@@ -87,6 +102,8 @@
       <h2>Things that run by themselves</h2>
       <ul>
         <li><strong>Lately, on the Now page:</strong> a <a href="https://github.com/features/actions" target="_blank" rel="noopener">GitHub Action</a> wakes up every morning, asks the Steam and Spotify APIs what I've been playing and listening to, and saves it to the repo only when something changed.</li>
+        <li><strong>Live, on every page:</strong> while I'm listening to music or in a game, a line above the footer says so, and the Now page shows the song's cover drawn in characters with a progress bar. It comes from a Cloudflare Worker, checked every 30 to 60 seconds.</li>
+        <li><strong>Speed scores:</strong> every Monday another Action runs Lighthouse against the live site and updates the scores above.</li>
         <li><strong>The sakura</strong> follows the calendar (blossom, leaves, autumn colours, snow), its moon is tonight's real moon phase, and the sky follows your clock from dawn to night.</li>
         <li><strong>The album wall and my games page</strong> come from the same morning update, from Spotify and Steam.</li>
         <li><strong>The changelog</strong> reads this repo's history live from the GitHub API whenever you open it.</li>
@@ -119,6 +136,15 @@
       if (!j?.count) return;
       document.getElementById("visits-n").textContent = j.count;
       document.getElementById("visits").hidden = false;
+    }).catch(() => {});
+
+    // weekly Lighthouse scores (data/lighthouse.json, written by .github/workflows/lighthouse.yml)
+    fetch("data/lighthouse.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      if (!d?.pages?.length) return;
+      for (const k of ["performance", "accessibility", "bestPractices", "seo"])
+        document.getElementById("lh-" + k).textContent = Math.round(d.pages.reduce((s, p) => s + p[k], 0) / d.pages.length);
+      document.getElementById("lh-note").textContent = "Out of 100. Last measured " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
+      document.getElementById("scores").hidden = false;
     }).catch(() => {});
   </script>
   <script src="palette.js" defer></script>

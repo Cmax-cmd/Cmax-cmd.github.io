@@ -309,6 +309,11 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 .cover-file { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cover-state { flex-shrink: 0; }
 .cover-state.live { color: var(--accent); }
+.cover-progress { height: 2px; background: var(--line); }
+.cover-progress span { display: block; height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+#lately-list li.live strong { color: var(--accent); }
+.live-line { margin-bottom: 8px !important; }
+.live-line a { color: var(--accent) !important; }
 .cover canvas { display: block; width: 100%; aspect-ratio: 1; height: auto; background: #070508; }
 .cover-controls { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
 .cover-detail { display: grid; grid-template-columns: auto 1fr 28px; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }

@@ -56,7 +56,8 @@
 
     const job = {};
     jobs.set(cv, job);
-    if (!animate || reduce) { for (let y = 0; y < rows; y++) row(y); return; }
+    // background tabs pause animation frames, so draw those in one go instead of stalling halfway
+    if (!animate || reduce || document.hidden) { for (let y = 0; y < rows; y++) row(y); return; }
     let y = 0;
     (function step() {
       if (jobs.get(cv) !== job) return; // a newer draw on this canvas took over
