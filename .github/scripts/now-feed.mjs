@@ -32,6 +32,7 @@ if (env.STEAM_API_KEY && env.STEAM_ID) {
       top: owned.filter((g) => g.playtime_forever > 0).sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, 10)
         .map((g) => ({ name: g.name, appid: g.appid, hours: Math.round(g.playtime_forever / 6) / 10 })),
     };
+  } catch (e) { console.log(`::warning title=Steam skipped::${e.message}`); }
 }
 
 if (env.LASTFM_API_KEY && env.LASTFM_USER) {
