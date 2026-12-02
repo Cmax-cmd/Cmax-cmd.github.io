@@ -20,6 +20,8 @@ Plain HTML, CSS and JavaScript. No build step, no framework.
 | `changelog.html` | This site's git history, read live from GitHub |
 | `guestbook.html` | Guestbook on GitHub Discussions (giscus) |
 | `making-of.html` | How this site is made: tools, credits, automations |
+| `listening.html` | Album wall: top albums of the month, drawn in characters |
+| `gaming.html` | Steam library: most played games and hours |
 | `mouse.html` | Polling rate, click speed, sensitivity converter |
 | `cutout.html` | Removes studio backgrounds from product photos, in the browser |
 | `project-sakura.html`, `project-invoices.html` | Write-ups |

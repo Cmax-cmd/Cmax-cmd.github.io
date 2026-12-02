@@ -23,7 +23,15 @@ if (env.STEAM_API_KEY && env.STEAM_ID) {
     const j = await getJson(`https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&count=3&format=json`);
     const games = (j.response?.games ?? []).map((g) => ({ name: g.name, hours: Math.round((g.playtime_2weeks ?? 0) / 6) / 10 }));
     if (games.length) out.playing = games;
-  } catch (e) { console.log(`::warning title=Steam skipped::${e.message}`); }
+    // the whole library, for the gaming page: most played games and the totals
+    const lib = await getJson(`https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&include_appinfo=1&format=json`);
+    const owned = lib.response?.games ?? [];
+    if (owned.length) out.games = {
+      count: owned.length,
+      totalHours: Math.round(owned.reduce((s, g) => s + (g.playtime_forever ?? 0), 0) / 60),
+      top: owned.filter((g) => g.playtime_forever > 0).sort((a, b) => b.playtime_forever - a.playtime_forever).slice(0, 10)
+        .map((g) => ({ name: g.name, appid: g.appid, hours: Math.round(g.playtime_forever / 6) / 10 })),
+    };
 }
 
 if (env.LASTFM_API_KEY && env.LASTFM_USER) {
@@ -65,6 +73,21 @@ if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.
     if (artists.length || t) out.listening = { topArtists: artists, period: "month", lastTrack: t ? {
       name: t.name, artist: t.artists.map((a) => a.name).join(", "), album: t.album?.name ?? "",
       cover: cover ?? null, url: t.external_urls?.spotify ?? null } : null };
+    // top albums of the last month, for the album wall: the albums behind the most played tracks
+    const tracks = await api("/me/top/tracks?time_range=short_term&limit=50");
+    const seen = new Set(), albums = [];
+    for (const tr of tracks.items ?? []) {
+      const al = tr.album;
+      if (!al || seen.has(al.id)) continue;
+      seen.add(al.id);
+      albums.push({
+        album: al.name, artist: al.artists.map((a) => a.name).join(", "),
+        cover: [...(al.images ?? [])].sort((a, b) => a.width - b.width).find((i) => i.width >= 300)?.url ?? al.images?.[0]?.url ?? null,
+        url: al.external_urls?.spotify ?? null,
+      });
+      if (albums.length === 12) break;
+    }
+    if (albums.length && out.listening) out.listening.topAlbums = albums;
   } catch (e) { console.log(`::warning title=Spotify skipped::${e.message}`); }
 }
 
@@ -73,7 +96,7 @@ const has = (...k) => k.every((x) => env[x]);
 console.log(`::notice title=Now feed::Steam ${has("STEAM_API_KEY", "STEAM_ID") ? "set up" : "not set up"}, ` +
   `Last.fm ${has("LASTFM_API_KEY", "LASTFM_USER") ? "set up" : "not set up"}, ` +
   `Spotify ${has("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN") ? "set up" : "not set up"}. ` +
-  `Got ${out.playing?.length ?? 0} games, ${out.listening?.topArtists?.length ?? 0} artists, ${out.listening?.lastTrack ? "a" : "no"} last track.`);
+  `Got ${out.playing?.length ?? 0} recent games, ${out.games?.count ?? 0} in the library, ${out.listening?.topArtists?.length ?? 0} artists, ${out.listening?.topAlbums?.length ?? 0} albums, ${out.listening?.lastTrack ? "a" : "no"} last track.`);
 
 if (!out.playing && !out.listening) { console.log("Nothing to write (no sources configured or reachable)."); process.exit(0); }
 
