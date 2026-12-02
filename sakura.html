@@ -80,6 +80,7 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
       <a class="back" href="./">← Home</a>
       <button id="regrow" type="button">Regrow<kbd>R</kbd></button>
       <button id="shake" type="button">Shake<kbd>Space</kbd></button>
+      <button id="season" type="button" title="Change the season">Season<kbd>S</kbd></button>
     </div>
     <div class="status"><div>drag to spin · tap to shake</div><div id="status">building · 0%</div></div>
   </footer>
@@ -100,7 +101,34 @@ const FONT = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
 const COL = ['#3e2822','#674435','#97684c','#c99470','#f3c9a2',
   '#a3245a','#d8407a','#ff6aa0','#ff9cc2','#ffc6dd','#fff0f6',
   '#2b2340','#4a3d62','#fff3df','#f28ab4','#ffd1e4','#6b3c5a','#ffffff'];
-const BARK = '.,-~:;=!*#$@', BLOS = '.:+*o%&@', PETAL = ['.', ',', "'", '`', '*', 'o', "'"];
+const BARK = '.,-~:;=!*#$@', BLOS = '.:+*o%&@';
+let PETAL = ['.', ',', "'", '`', '*', 'o', "'"];
+
+// Seasons follow the calendar (northern hemisphere); ?season=autumn overrides it.
+// crown: the six crown colours, deep → light (buckets 5-10); carpet: fallen things on the ground (bucket 14)
+const SEASONS = {
+  spring: { crown: ['#a3245a','#d8407a','#ff6aa0','#ff9cc2','#ffc6dd','#fff0f6'], carpet: '#f28ab4', fall: PETAL,
+            rate: 1, speed: 1, size: 1, growing: 'blooming', done: '<b>満開</b> full bloom', fallen: 'petals fallen' },
+  summer: { crown: ['#173d22','#235a30','#33783d','#4c9a4f','#79bf6a','#b5e39a'], carpet: '#3f7a40', fall: ["'", '`', ',', '.'],
+            rate: 0.12, speed: 1.2, size: 1.15, growing: 'leafing out', done: '<b>夏</b> summer leaves', fallen: 'leaves fallen' },
+  autumn: { crown: ['#5a1a10','#8f2a14','#c2471a','#e0702a','#f2a23a','#ffd27a'], carpet: '#c75a26', fall: ['*', "'", ',', '`', '~', '.'],
+            rate: 1.3, speed: 1.1, size: 0.85, growing: 'turning', done: '<b>紅葉</b> autumn leaves', fallen: 'leaves fallen' },
+  winter: { crown: ['#4a5262','#6c7788','#98a4b6','#c4cedc','#e4ebf3','#ffffff'], carpet: '#dfe7f0', fall: ['*', '.', '+', '.', '*'],
+            rate: 1.6, speed: 0.45, size: 0.55, snow: true, growing: 'snowing', done: '<b>雪</b> snow', fallen: 'snowflakes fallen' },
+};
+const ORDER = ['spring', 'summer', 'autumn', 'winter'];
+const asked = new URLSearchParams(location.search).get('season');
+let seasonName = SEASONS[asked] ? asked : ORDER[Math.floor(((new Date().getMonth() + 10) % 12) / 3)];
+let SEASON;
+function applySeason(name){
+  seasonName = name; SEASON = SEASONS[name];
+  SEASON.crown.forEach((c, i) => (COL[5 + i] = c));
+  COL[14] = SEASON.carpet;
+  PETAL = SEASON.fall;
+  const btn = document.getElementById('season');
+  if (btn) btn.firstChild.textContent = name[0].toUpperCase() + name.slice(1);
+}
+applySeason(seasonName);
 const MOONRAMP = '.:-=+*#%@';
 const D = 3.4, SCAN = 0.16, BUILD0 = 0.6;
 const LX = -0.5, LY = 0.66, LZ = -0.56; // key light, upper-left in front; the moon behind gives the rim
@@ -165,11 +193,13 @@ function gen(){
     d[2] * Math.cos(tilt) + (u[2] * Math.cos(az) + v[2] * Math.sin(az)) * Math.sin(tilt)]);
 
   function cluster(p, r){
+    r *= SEASON.size;
     const c = cX.length;
     cX.push(p[0]); cY.push(p[1] + r * 0.25); cZ.push(p[2]);
     const n = Math.round(Math.PI * r * r * 0.72 / (cwW * chW) * 1.5);
     for (let j = 0; j < n; j++){
       const u = norm([rng() - 0.5, rng() - 0.5, rng() - 0.5]), rr = r * Math.pow(rng(), 0.25);
+      if (SEASON.snow) u[1] = Math.abs(u[1]); // snow only settles on top of the branches
       add(cX[c] + u[0] * rr, cY[c] + u[1] * rr * 0.7, cZ[c] + u[2] * rr, u[0], u[1], u[2], 1, c, (rng() - 0.5) * 0.35);
     }
   }
@@ -365,7 +395,7 @@ function spawnPetal(burst){
   if (t < CB[c] + 0.4) return;
   petals.push({ x: PX[p], y: PY[p], z: PZ[p],
     vx: burst ? (Math.random() - 0.5) * 0.9 : 0, vy: burst ? Math.random() * 0.4 : 0, vz: burst ? (Math.random() - 0.5) * 0.9 : 0,
-    fall: 0.06 + Math.random() * 0.08, ph: Math.random() * 6, sp: 3 + Math.random() * 7, col: 7 + (Math.random() * 4 | 0) });
+    fall: (0.06 + Math.random() * 0.08) * SEASON.speed, ph: Math.random() * 6, sp: 3 + Math.random() * 7, col: 7 + (Math.random() * 4 | 0) });
 }
 
 function update(dt){
@@ -373,7 +403,7 @@ function update(dt){
   theta += (spin + rotVel) * dt;
   rotVel *= Math.exp(-dt * 1.6);
   gust *= Math.exp(-dt * 0.8);
-  const rate = clamp((t - (BUILD0 + maxY / SCAN * 0.6)) / 4, 0, 1) * (reduce ? 4 : 42);
+  const rate = clamp((t - (BUILD0 + maxY / SCAN * 0.6)) / 4, 0, 1) * (reduce ? 4 : 42) * SEASON.rate;
   spawnAcc += rate * dt;
   while (spawnAcc >= 1){ spawnAcc--; if (petals.length < 1400) spawnPetal(false); }
   const wa = t * 0.06, ws = 0.06 + 0.05 * Math.sin(t * 0.3) + gust * 0.25, swirl = 0.28 + gust * 0.8;
@@ -396,8 +426,8 @@ function setStatus(now, st){
   const deg = ((theta * 180 / Math.PI) % 360 + 360) % 360;
   let s;
   if (st.building) s = 'building · ' + Math.round(clamp(st.h / maxY, 0, 1) * 100) + '%';
-  else if (t < bloomEnd + 0.6) s = 'blooming · ' + Math.round(clamp(t / (bloomEnd + 0.6), 0, 1) * 100) + '%';
-  else s = '<b>満開</b> full bloom · θ ' + String(Math.round(deg)).padStart(3, '0') + '° · ' + fallen.toLocaleString() + ' petals fallen';
+  else if (t < bloomEnd + 0.6) s = SEASON.growing + ' · ' + Math.round(clamp(t / (bloomEnd + 0.6), 0, 1) * 100) + '%';
+  else s = SEASON.done + ' · θ ' + String(Math.round(deg)).padStart(3, '0') + '° · ' + fallen.toLocaleString() + ' ' + SEASON.fallen;
   statusEl.innerHTML = s;
 }
 
@@ -435,10 +465,17 @@ main.addEventListener('pointermove', e => {
 main.addEventListener('pointerup', () => { if (down && down.moved < 6) shake(); down = null; });
 main.addEventListener('pointercancel', () => { down = null; });
 document.getElementById('regrow').addEventListener('click', regrow);
+// cycle through the seasons; the same tree grows again in the new one
+document.getElementById('season').addEventListener('click', () => {
+  applySeason(ORDER[(ORDER.indexOf(seasonName) + 1) % 4]);
+  petals = []; gen();
+  t0 = performance.now() - (reduce ? (bloomEnd + 1) * 1000 : 0);
+});
 document.getElementById('shake').addEventListener('click', shake);
 addEventListener('keydown', e => {
   if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
   if (e.key === 'r' || e.key === 'R') regrow();
+  else if (e.key === 's' || e.key === 'S') document.getElementById('season').click();
   else if (e.key === ' '){ e.preventDefault(); shake(); }
 });
 let rt;

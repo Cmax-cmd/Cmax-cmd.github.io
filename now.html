@@ -64,7 +64,13 @@
 
       <section id="lately" hidden>
         <h2>Lately</h2>
-        <ul id="lately-list"></ul>
+        <div class="lately-grid">
+          <ul id="lately-list"></ul>
+          <figure class="cover" id="cover" hidden>
+            <pre id="cover-art"></pre>
+            <figcaption class="mono" id="cover-cap"></figcaption>
+          </figure>
+        </div>
         <p class="note" id="lately-note"></p>
       </section>
 
@@ -85,6 +91,35 @@
       if (d.playing?.length) li("Played:", d.playing.map((g) => g.name + (g.hours ? " (" + g.hours + " h)" : "")).join(", ") + " in the last two weeks.");
       if (d.listening?.topArtists?.length) li("Listening to:", d.listening.topArtists.join(", ") + (d.listening.period === "month" ? " lately." : " this week."));
       if (d.listening?.lastTrack) li("Last song:", d.listening.lastTrack.name + " by " + d.listening.lastTrack.artist + ".");
+      // the album cover, redrawn in characters in its own colours
+      const tr = d.listening?.lastTrack;
+      if (tr?.cover) {
+        const img = new Image();
+        img.onload = () => {
+          const cols = 44, rows = Math.round(cols * 0.55); // characters are taller than wide, so fewer rows keep it square
+          const c = document.createElement("canvas"); c.width = cols; c.height = rows;
+          const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0, cols, rows);
+          const px = g.getImageData(0, 0, cols, rows).data, RAMP = ".:-=+*#%@", pre = document.getElementById("cover-art");
+          for (let y = 0; y < rows; y++) {
+            for (let x = 0; x < cols; x++) {
+              const i = (y * cols + x) * 4, l = (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
+              const s = document.createElement("span");
+              s.textContent = RAMP[Math.min(RAMP.length - 1, Math.floor(l * RAMP.length))];
+              // lift dark colours so every character stays visible on the dark page; the character carries the darkness
+              const k = Math.max(1, 150 / Math.max(px[i], px[i + 1], px[i + 2], 1));
+              s.style.color = `rgb(${Math.min(255, px[i] * k) | 0},${Math.min(255, px[i + 1] * k) | 0},${Math.min(255, px[i + 2] * k) | 0})`;
+              pre.append(s);
+            }
+            pre.append("\n");
+          }
+          const fig = document.getElementById("cover");
+          fig.setAttribute("role", "img");
+          fig.setAttribute("aria-label", "Album cover of " + (tr.album || tr.name) + " by " + tr.artist + ", drawn in characters");
+          document.getElementById("cover-cap").textContent = (tr.album || tr.name) + " · " + tr.artist;
+          fig.hidden = false;
+        };
+        img.src = "data/cover.jpg?v=" + encodeURIComponent(d.updated);
+      }
       if (!list.children.length) return;
       document.getElementById("lately-note").textContent = "Last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
       document.getElementById("lately").hidden = false;
