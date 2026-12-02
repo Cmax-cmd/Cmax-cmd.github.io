@@ -477,7 +477,7 @@ export function build(k, d) {
   g.userData.labels = [
     { id: "cpu", title: "AMD Ryzen 7 7800X3D", sub: "8 cores · 3D V-Cache", anchor: anchor(cpuG, cpu.x - 0.005, cpu.y + 0.012, cpu.z) },
     { id: "gpu", title: "PowerColor Red Devil Spectral White", sub: "Radeon RX 9070 XT · 16 GB", anchor: anchor(gpu, -gW / 2, gT / 2, gL) },
-    { id: "ram", title: "Corsair Dominator Platinum RGB", sub: "32 GB DDR5", anchor: anchor(ramG, TRAY - 0.055, mbY(0.088) + 0.067, mbZ(0.1835)) },
+    { id: "ram", title: "Corsair Dominator Platinum RGB", sub: "64 GB DDR5", anchor: anchor(ramG, TRAY - 0.055, mbY(0.088) + 0.067, mbZ(0.1835)) },
     { id: "aio", title: "Lian Li HydroShift II LCD-S", sub: "360 mm AIO", anchor: anchor(pumpG, cpu.x - 0.042, cpu.y + 0.03, cpu.z + 0.03) },
     { id: "mobo", title: "Gigabyte X870E AORUS PRO X3D ICE", sub: "AM5 · white", anchor: anchor(g, TRAY - 0.006, mbY(0.27), mbZ(0.2)) },
     { id: "case", title: "be quiet! Light Base 600 LX", sub: "dual chamber · white", anchor: anchor(g, -HX, BASE, HZ) },

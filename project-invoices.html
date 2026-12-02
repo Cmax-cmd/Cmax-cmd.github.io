@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cmax — Invoice sorting with n8n</title>
+  <meta name="description" content="Case study: an n8n workflow that reads a shared accounting inbox and files every invoice into the right company's cloud folder, without AI." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="desk.html">3D Desk</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// projects / automation</p>
+      <h1>Invoice sorting with n8n</h1>
+      <p class="lede">Five companies share one accounting inbox. Every invoice used to be sorted by hand into the right company's cloud folder. Now a workflow does it, and a person only checks the few it isn't sure about.</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><span class="num">~660</span><span class="lbl">invoices filed, Jan–Nov 2026</span></div>
+      <div class="stat"><span class="num">90%</span><span class="lbl">matched to the right company</span></div>
+      <div class="stat"><span class="num">36% → 10%</span><span class="lbl">left for a person to check</span></div>
+      <div class="stat"><span class="num">0</span><span class="lbl">AI or paid APIs</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>The problem</h2>
+      <p>One accounting mailbox receives invoices for five companies: supplier PDFs, e-invoices as XML, and phone scans of receipts. An accountant opened each one, worked out which company it belonged to, and saved it into that company's folder by year and month. It's slow, and it's easy to file something twice or in the wrong place.</p>
+      <p>Two rules shaped the design: <strong>no AI</strong> (cost, and the results have to be explainable), and <strong>nothing leaves our own server</strong>.</p>
+
+      <h2>How it works</h2>
+<pre class="diagram">mail arrives ─▶ split attachments ─▶ <b>fingerprint</b> (SHA-256) ─▶ seen before? ─▶ skip
+                                         │
+                                         ▼
+                 PDF text ◀── needs OCR? ──▶ <b>OCR</b> (self-hosted)
+                 e-invoice XML                │
+                                         ▼
+                 <b>which company?</b>   <b>which date?</b>   <b>invoice number?</b>
+                                         │
+                  sure ─────────────────▶ Company / 2026 / 05 / Incoming
+                  not sure ─────────────▶ <b>_Review</b> folder for a person
+                                         │
+                                         ▼
+                 log row ─▶ weekly Excel overview · errors ─▶ push alert to phone</pre>
+
+      <h3>Finding the company without AI</h3>
+      <p>Each company gets a score from clues in the text: its VAT number and legal name count most, the sender's domain counts a little less, and weaker hints like the last digits of a company card add up too. The highest score wins, and if nothing stands out the file goes to review instead of a guess. That raised correct matches from <strong>71% to 90%</strong> on about 600 invoices whose company we already knew.</p>
+
+      <h3>Finding the right date</h3>
+      <p>Invoices print dates in every format: <code>05.09.2026</code>, <code>2026-09-05</code>, <code>26-SEP-2026</code>, <code>05/31/26</code>. The workflow tries each pattern, prefers dates next to labels like "invoice date", and throws out anything far from when the mail arrived. That last rule fixed invoices that were filed under 2006 because an old date appeared somewhere in the text.</p>
+
+      <h3>Never twice</h3>
+      <p>The same invoice often arrives in several mails. Every file gets a fingerprint of its content, so an identical PDF is skipped even when its name or the mail is different. Documents with the same company, type and invoice number but different bytes land in a separate duplicates folder.</p>
+
+      <h3>Built to be trusted</h3>
+      <ul>
+        <li>Everything ran in a test folder first, on all of 2026, while the accountant's own filing stayed untouched.</li>
+        <li>Each run was measured, the misses were sorted into causes, and each cause got a fix. The share left for review went from 36% to 15% to about 10%.</li>
+        <li>An hourly health check watches the server, the OCR service, disk, memory and backups, and sends an alert to my phone when something breaks.</li>
+      </ul>
+
+      <h2>What's left</h2>
+      <p>Most of what still lands in review is receipts with no company printed on them at all, which honestly needs a human. The next step is going live once the accountant has checked the rules.</p>
+      <p><strong>Stack:</strong> n8n, IMAP, Stirling-PDF for OCR, Nextcloud over WebDAV, a data table as the log, Docker on a small Linux server.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a></p>
+  </footer>
+
+</body>
+</html>

@@ -36,7 +36,7 @@ export const gear = [
     specs: { Layout: "75% with RGB knob", Switches: "Hall effect (magnetic)", Lighting: "Per-key RGB" },
     note: "My first Hall effect keyboard. I've had it for quite a while now and I still love it.",
     images: [
-      { src: "img/keyboard.jpg", credit: "my desk" },
+      { src: "img/keyboard.webp", credit: "Ktechs" },
     ],
     link: "",
   },
@@ -50,7 +50,6 @@ export const gear = [
     images: [
       { src: "img/mouse-official.webp", credit: "WLMOUSE" },
       { src: "img/mouse-official-2.webp", credit: "WLMOUSE" },
-      { src: "img/mouse.jpg", credit: "my desk" },
     ],
     link: "https://www.wlmouse.com/products/x-pro",
   },
@@ -90,7 +89,6 @@ export const gear = [
     note: "I've had it a long time, and it still gets the job done.",
     images: [
       { src: "img/mic-official.webp", credit: "FIFINE" },
-      { src: "img/mic.jpg", credit: "my desk" },
     ],
     link: "https://fifinemicrophone.com/collections/all-fifine-products-1/products/fifine-am8-microphone-official",
   },
@@ -103,17 +101,15 @@ export const gear = [
       CPU: "AMD Ryzen 7 7800X3D",
       GPU: "PowerColor Red Devil Spectral White RX 9070 XT",
       Motherboard: "Gigabyte X870E AORUS PRO X3D ICE",
-      RAM: "32 GB DDR5 Corsair Dominator Platinum RGB",
+      RAM: "64 GB DDR5 Corsair Dominator Platinum RGB",
       Cooler: "Lian Li HydroShift II LCD-S (white)",
       Case: "be quiet! Light Base 600 LX (white)",
       Cables: "Lian Li Strimer",
     },
     note: "The PC I always wanted to build when I was young. Now it's real.",
     images: [
-      { src: "img/pc.jpg", credit: "my desk" },
       { src: "img/case.webp", credit: "be quiet!" },
       { src: "img/gpu.webp", credit: "PowerColor" },
-      { src: "img/gpu-2.webp", credit: "PowerColor" },
       { src: "img/aio.webp", credit: "Lian Li" },
       { src: "img/motherboard.webp", credit: "GIGABYTE" },
       { src: "img/cpu.webp", credit: "AMD" },
@@ -140,7 +136,9 @@ export const gear = [
     name: "MOZA R5 + ES wheel",
     specs: { Base: "MOZA R5 direct drive", Torque: "5.5 Nm", Wheel: "MOZA ES", Use: "Forza" },
     note: "It sits beside the desk, and I clamp it on whenever I want to play Forza.",
-    images: [],
+    images: [
+      { src: "img/moza.webp", credit: "MOZA Racing" },
+    ],
     link: "https://mozaracing.com/",
   },
   {
@@ -150,18 +148,23 @@ export const gear = [
     name: "MOZA SR-P Lite pedals",
     specs: { Pedals: "Throttle + brake", Place: "Under the desk" },
     note: "They live under the desk, ready for the next race.",
-    images: [],
+    images: [
+      { src: "img/moza.webp", credit: "MOZA Racing" },
+    ],
     link: "https://mozaracing.com/",
   },
   {
     id: "chair",
     type: "chair",
     category: "Chair",
-    name: "Office chair",
-    specs: { Colour: "Black", Type: "Standard office chair" },
+    name: "derStuhl Offnet GH",
+    specs: { Colour: "Black", Back: "Mesh", "Seat height": "44–54 cm", "Max load": "130 kg" },
     note: "",
-    images: [],
-    link: "",
+    images: [
+      { src: "img/chair.png", credit: "derStuhl" },
+      { src: "img/chair-side.png", credit: "derStuhl" },
+    ],
+    link: "https://derstuhl.at/products/burostuhl-stoff-ledersitz-mesh-ruckenlehne-plastikgestell-offnet",
   },
 ];
 

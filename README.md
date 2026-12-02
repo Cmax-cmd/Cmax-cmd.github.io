@@ -1,6 +1,6 @@
 # My Setup — 3D gear showcase
 
-An interactive 3D desk (three.js) showing my peripherals. Click any item to zoom in and see its photo and specs.
+A dark-sakura homepage (`index.html`) with my gear, an ASCII sakura (`sakura.html`) and the original interactive 3D desk (`desk.html`, three.js).
 
 ## Edit your gear
 Change only `gear.js`:
@@ -9,7 +9,7 @@ Change only `gear.js`:
   monitor, pc, speakers, controller, webcam). Put photos in `img/` and set `image: "img/name.jpg"`.
 - Delete an entry to remove that item from the desk.
 
-Deep links work: `https://<username>.github.io/#keyboard` opens straight to the keyboard.
+Deep links work: `https://<username>.github.io/desk.html#keyboard` opens the 3D desk straight on the keyboard. The homepage gear cards are built from `gear.js` too.
 
 ## Files
 - `gear.js`: your gear (names, specs, photos, links). Edit this to change the cards.

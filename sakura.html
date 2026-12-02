@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="A 3D ASCII cherry tree that builds itself under a full moon, blooms and turns while petals swirl around it." />
+<meta name="theme-color" content="#04030a" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<title>Cmax — Sakura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-bleed 3D ASCII turntable under a great moon; specimen label top-left, controls along the bottom edge */
+:root{
+  --bg:#04030a; --haze:#1d0a1b; --moonglow:rgba(255,226,236,.10); --ink:#f3e9f0; --dim:#8d7f98; --petal:#ff9cc2;
+  --line:rgba(255,156,194,.32); --veil:rgba(4,3,10,.55);
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --kanji:"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:
+  radial-gradient(circle at 62% 32%,var(--moonglow) 0%,transparent 38%),
+  radial-gradient(ellipse 75% 60% at 50% 55%,var(--haze) 0%,var(--bg) 72%) var(--bg);
+  color:var(--ink);overflow:hidden;font-family:var(--mono)}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#g{filter:blur(9px) brightness(1.6);opacity:.95}
+#c{cursor:grab;touch-action:none}
+#c:active{cursor:grabbing}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 55%,rgba(0,0,0,.62) 100%)}
+.ui{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;
+  padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bare .ui,.bare .vignette{display:none}
+.bare body{background:transparent}
+.cap{display:flex;gap:14px;align-items:center}
+.kanji{font-family:var(--kanji);font-weight:600;font-size:46px;line-height:1;color:var(--petal);text-shadow:0 0 22px rgba(255,156,194,.6)}
+.name{font-style:italic;font-size:13px}
+.meta{font-size:11px;color:var(--dim);letter-spacing:.05em;margin-top:3px;font-variant-numeric:tabular-nums}
+.bar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.btns{display:flex;gap:8px}
+button,.back{pointer-events:auto;text-decoration:none;font:inherit;font-size:12px;color:var(--ink);background:var(--veil);border:1px solid var(--line);
+  padding:7px 12px;border-radius:2px;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:color .2s,border-color .2s}
+button:hover,.back:hover{border-color:var(--petal);color:var(--petal)}
+button:focus-visible,.back:focus-visible{outline:1px solid var(--petal);outline-offset:3px}
+kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
+.status{font-size:11px;color:var(--dim);letter-spacing:.06em;text-align:right;font-variant-numeric:tabular-nums;line-height:1.6}
+.status b{font-weight:600;color:var(--petal)}
+@media (hover:none){kbd{display:none}}
+</style>
+
+</head>
+<body>
+<canvas id="g" aria-hidden="true"></canvas>
+<canvas id="c" role="img" aria-label="A great 3D ASCII cherry tree building itself from the ground up under a full moon, blooming and turning slowly while petals swirl around it"></canvas>
+<div class="vignette"></div>
+<div class="ui">
+  <header class="cap">
+    <span class="kanji" aria-hidden="true">桜</span>
+    <div>
+      <div class="name">Prunus serrulata</div>
+      <div class="meta" id="meta">specimen no. 0000</div>
+    </div>
+  </header>
+  <footer class="bar">
+    <div class="btns">
+      <a class="back" href="./">← Home</a>
+      <button id="regrow" type="button">Regrow<kbd>R</kbd></button>
+      <button id="shake" type="button">Shake<kbd>Space</kbd></button>
+    </div>
+    <div class="status"><div>drag to spin · tap to shake</div><div id="status">building · 0%</div></div>
+  </footer>
+</div>
+
+<script>
+(() => {
+if (location.hash === '#bare') document.documentElement.classList.add('bare');
+const main = document.getElementById('c'), glow = document.getElementById('g');
+const ctx = main.getContext('2d'), gctx = glow.getContext('2d');
+const statusEl = document.getElementById('status'), metaEl = document.getElementById('meta');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FONT = '"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+
+// buckets: 0-4 bark (shadow → highlight) · 5-10 blossom (deep → white) · 11-12 ground · 13 build front
+// 14 petal carpet · 15/16 scan ring front/back · 17 blossom pop
+const COL = ['#3e2822','#674435','#97684c','#c99470','#f3c9a2',
+  '#a3245a','#d8407a','#ff6aa0','#ff9cc2','#ffc6dd','#fff0f6',
+  '#2b2340','#4a3d62','#fff3df','#f28ab4','#ffd1e4','#6b3c5a','#ffffff'];
+const BARK = '.,-~:;=!*#$@', BLOS = '.:+*o%&@', PETAL = ['.', ',', "'", '`', '*', 'o', "'"];
+const MOONRAMP = '.:-=+*#%@';
+const D = 3.4, SCAN = 0.16, BUILD0 = 0.6;
+const LX = -0.5, LY = 0.66, LZ = -0.56; // key light, upper-left in front; the moon behind gives the rim
+
+let W, H, dpr, fs, cw, ch, cols, rows, N, S;
+let zb, stamp, ck, cl, cchar, touched, fid = 0, moon = [];
+const buckets = COL.map(() => []);
+let NP, PX, PY, PZ, NX, NY, NZ, PK, PC, PT, CX, CY, CZ, CB, bloomPts, maxY, maxR, bloomEnd;
+let seed = (Math.random() * 9999) | 0;
+let t0 = performance.now(), last = t0, t = 0, theta = 0, rotVel = 0, gust = 0;
+let petals = [], fallen = 0, spawnAcc = 0, lastStatus = 0, stars = [];
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const ease = x => 1 - Math.pow(1 - x, 3);
+const easeBack = x => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+function size(){
+  dpr = Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  main.width = W * dpr; main.height = H * dpr;
+  glow.width = Math.ceil(W / 2); glow.height = Math.ceil(H / 2);
+  fs = Math.round(clamp(Math.min(W / 185, H / 68), 7, 12));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.font = '600 ' + fs + 'px ' + FONT; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  cw = ctx.measureText('M').width; ch = Math.round(fs * 1.15);
+  cols = Math.ceil(W / cw); rows = Math.ceil(H / ch); N = cols * rows;
+  zb = new Float32Array(N); stamp = new Int32Array(N); ck = new Uint8Array(N); cl = new Float32Array(N);
+  cchar = new Array(N).fill(''); touched = new Int32Array(N);
+  stars = [];
+  for (let k = 0; k < N * 0.003; k++){ const r = Math.random(); stars.push({ x: Math.random() * W, y: Math.random() * H * 0.75, c: r < 0.7 ? '.' : r < 0.92 ? '+' : '*', ph: Math.random() * 6.3, sp: 0.5 + Math.random() * 2 }); }
+  // a great moon rising behind the crown
+  moon = [];
+  const mx = W * 0.62, my = H * 0.32, mr = Math.min(W, H) * 0.27;
+  const craters = Array.from({ length: 9 }, () => ({ x: (Math.random() - 0.5) * 1.4, y: (Math.random() - 0.5) * 1.4, r: 0.07 + Math.random() * 0.18 }));
+  for (let gy = Math.max(0, Math.floor((my - mr) / ch)); gy <= Math.min(rows - 1, Math.ceil((my + mr) / ch)); gy++)
+    for (let gx = Math.max(0, Math.floor((mx - mr) / cw)); gx <= Math.min(cols - 1, Math.ceil((mx + mr) / cw)); gx++){
+      const dx = ((gx + 0.5) * cw - mx) / mr, dy = ((gy + 0.5) * ch - my) / mr, d2 = dx * dx + dy * dy;
+      if (d2 >= 1) continue;
+      let b = clamp(Math.sqrt(1 - d2) * 0.5 + 0.35 - dx * 0.12 - dy * 0.1, 0, 1);
+      for (const k of craters) if ((dx - k.x) ** 2 + (dy - k.y) ** 2 < k.r * k.r) b *= 0.7;
+      moon.push({ i: gy * cols + gx, c: MOONRAMP[b * 8.99 | 0], a: 0.1 + 0.32 * b });
+    }
+}
+function fit(){ S = Math.min((H - 150) * 0.9 / maxY, W * 0.94 / (2 * maxR)) * D; }
+
+function gen(){
+  const rng = mulberry32(seed);
+  // sample density follows the character grid, so small screens get fewer points
+  const estS = Math.min((H - 150) * 0.9 / 0.95, W * 0.94 / 1.5) * D;
+  const cwW = cw * D / estS, chW = ch * D / estS, step = cwW * 0.85, ringSp = cwW * 0.85;
+  const MAXD = cols < 130 ? 6 : 7;
+  const X = [], Y = [], Z = [], Nx = [], Ny = [], Nz = [], K = [], C = [], T = [];
+  const cX = [], cY = [], cZ = [];
+  const add = (x, y, z, nx, ny, nz, k, c, tint) => { X.push(x); Y.push(y); Z.push(z); Nx.push(nx); Ny.push(ny); Nz.push(nz); K.push(k); C.push(c); T.push(tint); };
+  const norm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const perp = d => norm(cross(d, Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+  const turn = (d, u, v, az, tilt) => norm([
+    d[0] * Math.cos(tilt) + (u[0] * Math.cos(az) + v[0] * Math.sin(az)) * Math.sin(tilt),
+    d[1] * Math.cos(tilt) + (u[1] * Math.cos(az) + v[1] * Math.sin(az)) * Math.sin(tilt),
+    d[2] * Math.cos(tilt) + (u[2] * Math.cos(az) + v[2] * Math.sin(az)) * Math.sin(tilt)]);
+
+  function cluster(p, r){
+    const c = cX.length;
+    cX.push(p[0]); cY.push(p[1] + r * 0.25); cZ.push(p[2]);
+    const n = Math.round(Math.PI * r * r * 0.72 / (cwW * chW) * 1.5);
+    for (let j = 0; j < n; j++){
+      const u = norm([rng() - 0.5, rng() - 0.5, rng() - 0.5]), rr = r * Math.pow(rng(), 0.25);
+      add(cX[c] + u[0] * rr, cY[c] + u[1] * rr * 0.7, cZ[c] + u[2] * rr, u[0], u[1], u[2], 1, c, (rng() - 0.5) * 0.35);
+    }
+  }
+  function branch(p, d, len, r, depth){
+    const n = Math.max(2, Math.ceil(len / step)), gnarl = depth <= 1;
+    const lift = depth === 1 ? 0.022 : depth === 2 ? 0.01 : 0;
+    for (let i = 0; i <= n; i++){
+      let rr = r * (1 - 0.36 * i / n);
+      if (depth === 0) rr *= 1 + 0.75 * Math.exp(-i * step / 0.05); // buttressed base
+      const u = perp(d), v = cross(d, u);
+      const m = Math.round(clamp(2 * Math.PI * rr / ringSp, 1, 110));
+      if (m < 3){
+        const a = rng() * 6.283;
+        add(p[0], p[1], p[2], u[0] * Math.cos(a) + v[0] * Math.sin(a), u[1] * Math.cos(a) + v[1] * Math.sin(a), u[2] * Math.cos(a) + v[2] * Math.sin(a), 0, -1, 0);
+      } else for (let j = 0; j < m; j++){
+        const a = j / m * 6.283;
+        const nx = u[0] * Math.cos(a) + v[0] * Math.sin(a), ny = u[1] * Math.cos(a) + v[1] * Math.sin(a), nz = u[2] * Math.cos(a) + v[2] * Math.sin(a);
+        const bump = gnarl ? 1 + 0.1 * Math.sin(a * 3 + i * step * 9 + depth) + 0.05 * Math.sin(a * 7 - i * step * 20) : 1;
+        const groove = gnarl && Math.sin(a * 13 + Math.sin(i * step * 25) * 2) > 0.5 ? -0.4 : (rng() - 0.5) * 0.15;
+        add(p[0] + nx * rr * bump, p[1] + ny * rr * bump, p[2] + nz * rr * bump, nx, ny, nz, 0, -1, groove);
+      }
+      if (i < n){
+        d = norm([d[0] + (rng() - 0.5) * 0.06, d[1] + (rng() - 0.5) * 0.06 + lift, d[2] + (rng() - 0.5) * 0.06]);
+        p = [p[0] + d[0] * step, p[1] + d[1] * step, p[2] + d[2] * step];
+      }
+      if (depth >= 3 && rng() < 0.05 * step / 0.006) cluster(p, 0.028 + rng() * 0.022);
+      if (depth >= 1 && depth < MAXD - 1 && i > 2 && i < n - 1 && rng() < 0.02 * step / 0.006)
+        branch(p, turn(d, u, v, rng() * 6.283, 0.7 + rng() * 0.4), len * 0.4, rr * 0.45, depth + 2);
+    }
+    if (depth >= MAXD || len < 0.022){ cluster(p, 0.05 + rng() * 0.035); return; }
+    if (depth >= 3 && rng() < 0.5) cluster(p, 0.034 + rng() * 0.022);
+    const u = perp(d), v = cross(d, u), az0 = rng() * 6.283;
+    const k = depth === 0 ? 4 + (rng() < 0.4 ? 1 : 0) : (rng() < 0.38 ? 3 : 2);
+    for (let j = 0; j < k; j++){
+      const az = az0 + j * 6.283 / k + (rng() - 0.5) * 0.45;
+      const tilt = depth === 0 ? 0.78 + rng() * 0.3 : 0.42 + rng() * 0.32;
+      let nd = turn(d, u, v, az, tilt);
+      if (depth >= 3) nd = norm([nd[0], nd[1] - 0.14, nd[2]]); // outer limbs droop like a parasol
+      if (nd[1] < -0.4) nd = norm([nd[0], -0.4, nd[2]]);
+      const nl = depth === 0 ? len * (1.15 + rng() * 0.3) : len * (0.66 + rng() * 0.14);
+      branch(p, nd, nl, depth === 0 ? r * 0.5 : r * 0.62, depth + 1);
+    }
+  }
+
+  branch([0, 0, 0], norm([(rng() - 0.5) * 0.15, 1, (rng() - 0.5) * 0.15]), 0.2 + rng() * 0.05, 0.085, 0);
+  // surface roots
+  for (let j = 0; j < 7; j++){
+    const a = j / 7 * 6.283 + rng() * 0.5, reach = 0.12 + rng() * 0.1;
+    for (let s = 0; s < 1; s += step / reach){
+      const rr = 0.035 * (1 - s) + 0.004, px = Math.cos(a) * (0.05 + s * reach), pz = Math.sin(a) * (0.05 + s * reach), py = 0.04 * (1 - s) * (1 - s);
+      const m = Math.max(4, Math.round(Math.PI * rr / ringSp));
+      for (let k = 0; k <= m; k++){ const b = k / m * Math.PI, nx = Math.cos(b) * -Math.sin(a), nz = Math.cos(b) * Math.cos(a), ny = Math.sin(b); add(px + nx * rr, py + ny * rr, pz + nz * rr, nx, ny, nz, 0, -1, 0); }
+    }
+  }
+
+  maxY = 0; maxR = 0;
+  for (let i = 0; i < X.length; i++){ if (Y[i] > maxY) maxY = Y[i]; const r = Math.hypot(X[i], Z[i]); if (r > maxR) maxR = r; }
+  // ground disc, with a carpet of fallen petals under the canopy
+  const gR = maxR * 1.15, gs = Math.max(cwW, 0.008) * 1.3;
+  for (let r = 0.03; r < gR; r += gs){
+    const n = Math.round(2 * Math.PI * r / gs);
+    for (let j = 0; j < n; j++){
+      const a = j / n * 6.283 + rng(), x = Math.cos(a) * r, z = Math.sin(a) * r;
+      if (rng() < 0.55 * (1 - r / gR)) add(x, 0, z, 0, 1, 0, 3, -1, rng());
+      else add(x, 0, z, 0, 1, 0, 2, -1, (1 - r / gR) * 0.75 + rng() * 0.25);
+    }
+  }
+
+  NP = X.length;
+  PX = Float32Array.from(X); PY = Float32Array.from(Y); PZ = Float32Array.from(Z);
+  NX = Float32Array.from(Nx); NY = Float32Array.from(Ny); NZ = Float32Array.from(Nz);
+  PK = Uint8Array.from(K); PC = Int32Array.from(C); PT = Float32Array.from(T);
+  CX = Float32Array.from(cX); CY = Float32Array.from(cY); CZ = Float32Array.from(cZ);
+  CB = new Float32Array(cX.length); bloomEnd = 0;
+  for (let c = 0; c < CB.length; c++){ CB[c] = BUILD0 + CY[c] / SCAN + 0.3 + rng() * 1.1; if (CB[c] > bloomEnd) bloomEnd = CB[c]; }
+  bloomPts = [];
+  for (let i = 0; i < NP; i++) if (PK[i] === 1) bloomPts.push(i);
+  fit();
+  metaEl.textContent = 'specimen no. ' + String(seed).padStart(4, '0') + ' · ' + NP.toLocaleString() + ' points';
+}
+
+function render(){
+  ctx.clearRect(0, 0, W, H);
+  fid++;
+  let tc = 0;
+  const h = (t - BUILD0) * SCAN, building = h < maxY + 0.02;
+  const bp = ease(clamp(h / maxY, 0, 1));
+  const zoom = (1.3 - 0.3 * bp) * (1 + 0.015 * Math.sin(t * 0.17)), yMid = maxY * (0.28 + 0.22 * bp);
+  const phi = 0.1 + 0.05 * Math.sin(t * 0.21); // low camera, looking slightly up into the crown
+  const cT = Math.cos(theta), sT = Math.sin(theta), cP = Math.cos(phi), sP = Math.sin(phi);
+  const Sz = S * zoom, cx0 = W / 2, cy0 = H / 2 + 10;
+  const sway = 0.028 * (1 + gust * 2.5), groundR = clamp(t / 1.4, 0, 1) * maxR * 1.2;
+  const carpetT = bloomEnd - 1.5;
+
+  // kind 0 bark / 1 blossom shade from their normal; flat >= 0 is a fixed brightness
+  const plot = (x, y, z, nx, ny, nz, kind, tint, flat) => {
+    const xr = x * cT + z * sT, zr = -x * sT + z * cT, yc = y - yMid;
+    const yr = yc * cP - zr * sP, zz = yc * sP + zr * cP;
+    const f = Sz / (D + zz), sx = cx0 + xr * f, sy = cy0 - yr * f;
+    if (sx < 0 || sy < 0) return;
+    const gx = (sx / cw) | 0, gy = (sy / ch) | 0;
+    if (gx >= cols || gy >= rows) return;
+    const i = gy * cols + gx;
+    if (stamp[i] === fid){ if (zb[i] <= zz) return; }
+    else { stamp[i] = fid; touched[tc++] = i; }
+    zb[i] = zz; ck[i] = kind;
+    if (flat >= 0){ cl[i] = flat; return; }
+    const nxr = nx * cT + nz * sT, nzr = -nx * sT + nz * cT, nyr = ny * cP - nzr * sP, nzz = ny * sP + nzr * cP;
+    const d = nxr * LX + nyr * LY + nzz * LZ, key = d > 0 ? d : 0, edge = 1 - Math.abs(nzz), rim = edge * edge;
+    cl[i] = kind === 1 ? 0.26 + 0.55 * key + 0.42 * rim + tint : (0.07 + 0.82 * key + 0.35 * rim) * (1 + tint);
+  };
+
+  for (let p = 0; p < NP; p++){
+    const k = PK[p];
+    let x = PX[p], y = PY[p], z = PZ[p], kind = k;
+    if (k === 2){ if (x * x + z * z <= groundR * groundR) plot(x, y, z, 0, 0, 0, 2, 0, PT[p]); continue; }
+    if (k === 3){
+      if (x * x + z * z > groundR * groundR) continue;
+      if (t > carpetT + PT[p] * 5) plot(x, y, z, 0, 0, 0, 14, 0, 1);
+      else plot(x, y, z, 0, 0, 0, 2, 0, 0.3);
+      continue;
+    }
+    if (k === 0){
+      if (y > h) continue;
+      if (building && h - y < 0.025) kind = 13;
+    } else {
+      const c = PC[p], age = t - CB[c];
+      if (age <= 0) continue;
+      if (age < 0.6){ const s = easeBack(age / 0.6); x = CX[c] + (x - CX[c]) * s; y = CY[c] + (y - CY[c]) * s; z = CZ[c] + (z - CZ[c]) * s; }
+      if (age < 0.28) kind = 17;
+    }
+    if (y > 0.3){ const sw = (y - 0.3) * (y - 0.3) * sway; x += Math.sin(t * 1.2 + y * 5 + z * 3) * sw; z += Math.cos(t * 1.0 + x * 4) * sw * 0.7; }
+    plot(x, y, z, NX[p], NY[p], NZ[p], kind, PT[p], -1);
+  }
+  if (building && h > 0){
+    const rr = maxR * 0.98;
+    for (let j = 0; j < 260; j++){ const a = j / 260 * 6.283 + t * 1.4; plot(Math.cos(a) * rr, h, Math.sin(a) * rr, 0, 0, 0, 15, 0, 1); }
+  }
+
+  for (const b of buckets) b.length = 0;
+  for (let j = 0; j < tc; j++){
+    const i = touched[j], k = ck[i], l = clamp(cl[i], 0, 0.999);
+    let b, c;
+    if (k === 0){ b = (l * 5) | 0; c = BARK[(l * 12) | 0]; }
+    else if (k === 1){ b = 5 + ((l * 6) | 0); c = BLOS[(l * 8) | 0]; }
+    else if (k === 2){ b = l > 0.55 ? 12 : 11; c = l > 0.7 ? ':' : l > 0.4 ? '.' : (l > 0.2 ? '`' : '.'); }
+    else if (k === 13){ b = 13; c = '#'; }
+    else if (k === 14){ b = 14; c = (i * 7) % 3 ? ',' : '.'; }
+    else if (k === 15){ const front = zb[i] < 0; b = front ? 15 : 16; c = front ? '=' : '-'; }
+    else { b = 17; c = '@'; }
+    cchar[i] = c; buckets[b].push(i);
+  }
+
+  const sa = clamp(t / 2, 0, 1);
+  ctx.fillStyle = '#8b8399';
+  for (const s of stars){ ctx.globalAlpha = sa * (0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph))); ctx.fillText(s.c, s.x, s.y); }
+  ctx.fillStyle = '#efe4dc';
+  for (const m of moon){
+    if (stamp[m.i] === fid) continue;
+    ctx.globalAlpha = sa * m.a;
+    ctx.fillText(m.c, (m.i % cols + 0.5) * cw, ((m.i / cols | 0) + 0.5) * ch);
+  }
+  ctx.globalAlpha = 1;
+  for (let b = 0; b < buckets.length; b++){
+    const L = buckets[b];
+    if (!L.length) continue;
+    ctx.fillStyle = COL[b];
+    for (const i of L) ctx.fillText(cchar[i], (i % cols + 0.5) * cw, ((i / cols | 0) + 0.5) * ch);
+  }
+
+  // petals: 3D particles, hidden when something nearer sits in their cell
+  for (const p of petals){
+    const xr = p.x * cT + p.z * sT, zr = -p.x * sT + p.z * cT, yc = p.y - yMid;
+    const yr = yc * cP - zr * sP, zz = yc * sP + zr * cP;
+    const f = Sz / (D + zz), sx = cx0 + xr * f, sy = cy0 - yr * f;
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) continue;
+    const i = ((sy / ch) | 0) * cols + ((sx / cw) | 0);
+    if (stamp[i] === fid && zb[i] < zz) continue;
+    ctx.globalAlpha = clamp(0.6 - zz * 0.6, 0.35, 1);
+    ctx.fillStyle = COL[p.col];
+    ctx.fillText(PETAL[(p.ph | 0) % PETAL.length], sx, sy);
+  }
+  ctx.globalAlpha = 1;
+
+  gctx.clearRect(0, 0, glow.width, glow.height);
+  gctx.drawImage(main, 0, 0, glow.width, glow.height);
+  return { building, h };
+}
+
+function spawnPetal(burst){
+  if (!bloomPts.length) return;
+  const p = bloomPts[Math.random() * bloomPts.length | 0], c = PC[p];
+  if (t < CB[c] + 0.4) return;
+  petals.push({ x: PX[p], y: PY[p], z: PZ[p],
+    vx: burst ? (Math.random() - 0.5) * 0.9 : 0, vy: burst ? Math.random() * 0.4 : 0, vz: burst ? (Math.random() - 0.5) * 0.9 : 0,
+    fall: 0.06 + Math.random() * 0.08, ph: Math.random() * 6, sp: 3 + Math.random() * 7, col: 7 + (Math.random() * 4 | 0) });
+}
+
+function update(dt){
+  const spin = reduce ? 0.05 : 0.17 + 0.38 * (1 - ease(clamp((t - BUILD0) * SCAN / maxY, 0, 1)));
+  theta += (spin + rotVel) * dt;
+  rotVel *= Math.exp(-dt * 1.6);
+  gust *= Math.exp(-dt * 0.8);
+  const rate = clamp((t - (BUILD0 + maxY / SCAN * 0.6)) / 4, 0, 1) * (reduce ? 4 : 42);
+  spawnAcc += rate * dt;
+  while (spawnAcc >= 1){ spawnAcc--; if (petals.length < 1400) spawnPetal(false); }
+  const wa = t * 0.06, ws = 0.06 + 0.05 * Math.sin(t * 0.3) + gust * 0.25, swirl = 0.28 + gust * 0.8;
+  for (let j = petals.length - 1; j >= 0; j--){
+    const p = petals[j];
+    const tvx = Math.cos(wa) * ws - p.z * swirl, tvz = Math.sin(wa) * ws + p.x * swirl, tvy = -p.fall + Math.sin(p.ph * 0.7) * 0.04;
+    const k = Math.min(1, dt * 1.4);
+    p.vx += (tvx - p.vx) * k; p.vy += (tvy - p.vy) * k; p.vz += (tvz - p.vz) * k;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.ph += p.sp * dt;
+    let gone = false;
+    if (p.y <= 0){ fallen++; gone = true; }
+    else if (p.x * p.x + p.z * p.z > 9) gone = true;
+    if (gone){ petals[j] = petals[petals.length - 1]; petals.pop(); }
+  }
+}
+
+function setStatus(now, st){
+  if (now - lastStatus < 200) return;
+  lastStatus = now;
+  const deg = ((theta * 180 / Math.PI) % 360 + 360) % 360;
+  let s;
+  if (st.building) s = 'building · ' + Math.round(clamp(st.h / maxY, 0, 1) * 100) + '%';
+  else if (t < bloomEnd + 0.6) s = 'blooming · ' + Math.round(clamp(t / (bloomEnd + 0.6), 0, 1) * 100) + '%';
+  else s = '<b>満開</b> full bloom · θ ' + String(Math.round(deg)).padStart(3, '0') + '° · ' + fallen.toLocaleString() + ' petals fallen';
+  statusEl.innerHTML = s;
+}
+
+function loop(now){
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now; t = (now - t0) / 1000;
+  update(dt);
+  setStatus(now, render());
+  requestAnimationFrame(loop);
+}
+
+function shake(){
+  gust = Math.min(gust + 1.4, 3);
+  rotVel += 1;
+  for (let k = 0; k < 220; k++) spawnPetal(true);
+}
+function regrow(){
+  seed = (Math.random() * 9999) | 0;
+  gen();
+  t0 = performance.now() - (reduce ? (bloomEnd + 1) * 1000 : 0);
+}
+
+let down = null;
+main.addEventListener('pointerdown', e => { down = { last: e.clientX, moved: 0 }; main.setPointerCapture(e.pointerId); });
+main.addEventListener('pointermove', e => {
+  if (!down) return;
+  const dx = e.clientX - down.last;
+  down.last = e.clientX; down.moved += Math.abs(dx);
+  theta += dx * 0.007; rotVel = rotVel * 0.6 + dx * 0.1;
+});
+main.addEventListener('pointerup', () => { if (down && down.moved < 6) shake(); down = null; });
+main.addEventListener('pointercancel', () => { down = null; });
+document.getElementById('regrow').addEventListener('click', regrow);
+document.getElementById('shake').addEventListener('click', shake);
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  if (e.key === 'r' || e.key === 'R') regrow();
+  else if (e.key === ' '){ e.preventDefault(); shake(); }
+});
+let rt;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); gen(); }, 200); });
+
+function start(){
+  size(); gen();
+  t0 = last = performance.now();
+  if (reduce) t0 -= (bloomEnd + 1) * 1000;
+  requestAnimationFrame(loop);
+}
+const fontReady = document.fonts ? document.fonts.load('600 12px "IBM Plex Mono"').catch(() => {}) : Promise.resolve();
+Promise.race([fontReady, new Promise(r => setTimeout(r, 1500))]).then(start);
+})();
+</script>
+</body>
+</html>
