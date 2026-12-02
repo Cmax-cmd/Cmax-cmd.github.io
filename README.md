@@ -14,10 +14,18 @@ Plain HTML, CSS and JavaScript. No build step, no framework.
 | `now.html` | What I'm building, playing and running this month |
 | `sakura.html` | A 3D cherry tree drawn in characters (`#bare` hides the buttons) |
 | `ascii-pc.html` | My PC as a spinning ASCII model |
-| `keyboard.html` | Keyboard tester with a 75% layout |
+| `keyboard.html` | Keyboard tester with a 75% layout and a typing test |
+| `hall-effect.html` | How Hall effect keys and rapid trigger work, interactive |
+| `ascii-cam.html` | Webcam or photo to live ASCII art |
+| `changelog.html` | This site's git history, read live from GitHub |
+| `guestbook.html` | Guestbook on GitHub Discussions (giscus) |
 | `mouse.html` | Polling rate, click speed, sensitivity converter |
 | `cutout.html` | Removes studio backgrounds from product photos, in the browser |
 | `project-sakura.html`, `project-invoices.html` | Write-ups |
+
+## Automation
+
+`.github/workflows/now-feed.yml` runs daily and writes `data/now.json` (recent Steam games, Last.fm listening) for the "Lately" part of the Now page. Set it up in Settings → Secrets and variables → Actions; the details are at the top of `.github/scripts/now-feed.mjs`.
 
 ## Editing the gear
 
