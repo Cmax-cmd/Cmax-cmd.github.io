@@ -370,8 +370,20 @@ html, body {
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out);
 }
-.toolbar button:active { transform: scale(0.95); }
-.toolbar button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.toolbar .tb-link {
+  font-size: 12px;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 6px 10px;
+  transition: color 160ms ease, transform 140ms var(--ease-out);
+}
+.toolbar .tb-link svg { stroke: var(--pink); }
+.toolbar button:active, .toolbar .tb-link:active { transform: scale(0.95); }
+.toolbar button:focus-visible, .toolbar .tb-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .toolbar .tb-link:hover { color: var(--text); } }
 .toolbar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .toolbar button[aria-pressed="true"] { color: var(--text); background: rgba(255, 255, 255, 0.06); border-color: var(--line); }
 .toolbar button[aria-pressed="true"] svg { stroke: var(--cyan); }

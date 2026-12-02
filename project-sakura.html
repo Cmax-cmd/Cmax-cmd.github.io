@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cmax — How the ASCII sakura works</title>
+  <meta name="description" content="How a 3D cherry tree gets drawn in characters: growing branches, projecting points, a depth buffer per character and a shading ramp." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="desk.html">3D Desk</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// projects / ascii sakura</p>
+      <h1>How the ASCII sakura works</h1>
+      <p class="lede">There are no images and no 3D library behind it. Around a hundred thousand points become characters on a grid, sixty times a second.</p>
+    </header>
+
+    <figure class="figure">
+      <iframe src="sakura.html#bare" title="The ASCII sakura, running" style="height:min(560px,70svh)" loading="lazy"></iframe>
+      <figcaption>Live, not a video · <a href="sakura.html" style="color:var(--accent)">open it full screen</a></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>1 · Grow a tree out of points</h2>
+      <p>The tree starts as one trunk that branches recursively. Each branch walks forward in small steps, wobbling a little, and at every step it drops a ring of points around itself, so the bark is a hollow tube made of dots. Every point keeps a <strong>normal</strong>, the direction its surface faces, which is what the lighting uses later.</p>
+      <p>At the end of a branch it splits into two to five children that tilt outward. Lower limbs curve up, outer ones droop, which gives the wide parasol shape a cherry tree has. Where a branch ends, a cluster of blossom points appears, packed toward the surface of a squashed sphere.</p>
+<pre class="diagram">trunk ──┬── limb ──┬── branch ──┬── twig ── <b>✿ cluster</b>
+        │          │            └── twig ── <b>✿ cluster</b>
+        │          └── branch ── <b>✿ cluster</b>
+        └── limb ── …        each step drops a ring of points:  ○ ○ ○</pre>
+
+      <h2>2 · Turn and project every point</h2>
+      <p>Each frame, every point is rotated around the trunk (the turntable), tilted toward the camera and divided by its distance, so far things get smaller. Wind is just a sine wave added to each point's position, stronger the higher up it sits.</p>
+
+      <h2>3 · One depth buffer per character</h2>
+      <p>The screen is a grid of character cells, not pixels. When several points land in the same cell, the one nearest the camera wins. That small trick is what makes the trunk hide the branches behind it and lets petals disappear when they fall behind the tree.</p>
+<pre class="diagram">cell (42, 17):   bark    z = 2.91
+                 <b>blossom z = 2.64  ← nearest, gets drawn</b>
+                 petal   z = 3.10</pre>
+
+      <h2>4 · Light becomes a character</h2>
+      <p>The winning point's normal is compared with a light from the upper left. Bright surfaces get dense characters, dark ones get light characters. Edges seen side-on get an extra rim glow, which makes the outline of the tree shine.</p>
+<pre class="diagram">dark  <b>. , - ~ : ; = ! * # $ @</b>  bright      bark
+dark  <b>. : + * o % &amp; @</b>          bright      blossoms</pre>
+      <p>The color comes from the same brightness value, picked from a few browns for bark and a few pinks for blossoms. Characters are drawn grouped by color, and a blurred copy of the canvas sits behind it for the glow.</p>
+
+      <h2>5 · The build and the bloom</h2>
+      <p>The growing effect is a height that rises over time: points below it are visible, the band right at the edge is drawn white-hot, and a ring of <code>=</code> characters spins around the tree at that height. Each blossom cluster has a bloom time based on its height, and it swells in with a small overshoot, which is why the canopy seems to pop open from the bottom up.</p>
+      <p>Petals are separate particles with their own physics: they fall, swirl around the trunk and pile up on the ground. Clicking the tree adds a gust and a burst of petals.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Cmax — ASCII PC</title>
+  <meta name="description" content="My white PC build as a spinning 3D model drawn in characters, with RGB fans that turn." />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+
+  <style>
+    .pc-stage { position: relative; height: min(72svh, 720px); margin-top: 32px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #070508; }
+    .pc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #pc-glow { filter: blur(8px) brightness(1.5); opacity: .8; }
+    #pc { cursor: grab; touch-action: none; }
+    #pc:active { cursor: grabbing; }
+    .pc-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="desk.html">3D Desk</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// ascii / pc</p>
+      <h1>ASCII PC</h1>
+      <p class="lede">My all-white build as a 3D model made of characters: glass case, motherboard, GPU, a radiator on top and three side fans that actually spin. Drag to turn it.</p>
+    </header>
+
+    <div class="pc-stage">
+      <canvas id="pc-glow" aria-hidden="true"></canvas>
+      <canvas id="pc" role="img" aria-label="A spinning ASCII drawing of a white PC case with glowing RGB fans"></canvas>
+    </div>
+    <div class="pc-bar">
+      <button class="btn" id="fans" type="button" aria-pressed="true">Fans on</button>
+      <button class="btn" id="rgb" type="button" aria-pressed="true">RGB on</button>
+      <a class="btn" href="setup.html#pc">See the real parts</a>
+    </div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a></p>
+  </footer>
+
+
+  <script>
+  (() => {
+    const cv = document.getElementById("pc"), gl = document.getElementById("pc-glow");
+    const ctx = cv.getContext("2d"), gctx = gl.getContext("2d");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const RAMP = ".,-~:;=!*#$@";
+    const WHITE = ["#3e3a40", "#6f6a72", "#a7a1aa", "#d8d2da", "#ffffff"];
+    const MOBO = ["#2b282d", "#45414a", "#615c66", "#7c7682"];
+    const HUES = 16, RING = Array.from({ length: HUES }, (_, i) => `hsl(${(i / HUES) * 360 + 180},95%,66%)`);
+    const LX = -0.45, LY = 0.6, LZ = -0.66;
+    const D = 3.2;
+
+    // geometry in metres-ish: case 0.46 wide, 0.92 tall, 0.86 deep
+    const CW = 0.46, CH = 0.92, CD = 0.86;
+    const P = []; // [x,y,z,nx,ny,nz,kind] kinds: 0 shell, 1 glass, 2 mobo, 3 gpu
+    const FANS = []; // {c, n, u, v, r}
+    const add = (x, y, z, nx, ny, nz, k) => P.push(x, y, z, nx, ny, nz, k);
+
+    function panel(o, a, b, n, step, kind, sparse) {
+      const la = Math.hypot(...a), lb = Math.hypot(...b);
+      for (let i = 0; i <= la / step; i++) for (let j = 0; j <= lb / step; j++) {
+        if (sparse && (i + j) % sparse) continue;
+        const s = (i * step) / la, t = (j * step) / lb;
+        add(o[0] + a[0] * s + b[0] * t, o[1] + a[1] * s + b[1] * t, o[2] + a[2] * s + b[2] * t, ...n, kind);
+      }
+    }
+    function box(x0, y0, z0, x1, y1, z1, step, kind) {
+      panel([x0, y0, z0], [x1 - x0, 0, 0], [0, y1 - y0, 0], [0, 0, -1], step, kind);
+      panel([x0, y0, z1], [x1 - x0, 0, 0], [0, y1 - y0, 0], [0, 0, 1], step, kind);
+      panel([x0, y0, z0], [0, 0, z1 - z0], [0, y1 - y0, 0], [-1, 0, 0], step, kind);
+      panel([x1, y0, z0], [0, 0, z1 - z0], [0, y1 - y0, 0], [1, 0, 0], step, kind);
+      panel([x0, y1, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0], [0, 1, 0], step, kind);
+      panel([x0, y0, z0], [x1 - x0, 0, 0], [0, 0, z1 - z0], [0, -1, 0], step, kind);
+    }
+    const x0 = -CW / 2, x1 = CW / 2, z0 = -CD / 2, z1 = CD / 2, st = 0.008;
+    // solid shell: back, top, bottom, right; glass: front and left
+    panel([x0, 0, z1], [CW, 0, 0], [0, CH, 0], [0, 0, 1], st, 0);
+    panel([x0, CH, z0], [CW, 0, 0], [0, 0, CD], [0, 1, 0], st, 0);
+    panel([x0, 0, z0], [CW, 0, 0], [0, 0, CD], [0, -1, 0], st, 0);
+    panel([x1, 0, z0], [0, 0, CD], [0, CH, 0], [1, 0, 0], st, 0);
+    panel([x0, 0, z0], [CW, 0, 0], [0, CH, 0], [0, 0, -1], st * 2.5, 1, 4);
+    panel([x0, 0, z0], [0, 0, CD], [0, CH, 0], [-1, 0, 0], st * 2.5, 1, 4);
+    // frame edges, so the glass corners read
+    for (const [a, b] of [[[x0,0,z0],[x0,CH,z0]], [[x0,0,z0],[x1,0,z0]], [[x0,CH,z0],[x1,CH,z0]], [[x0,0,z0],[x0,0,z1]], [[x0,CH,z0],[x0,CH,z1]], [[x0,0,z1],[x0,CH,z1]], [[x1,0,z0],[x1,CH,z0]]]) {
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]);
+      for (let s = 0; s <= len; s += st * 0.6) {
+        const f = s / len, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, z = a[2] + (b[2] - a[2]) * f;
+        add(x, y, z, Math.sign(x) || -1, y > CH / 2 ? 1 : -1, Math.sign(z) || -1, 0);
+      }
+    }
+    // motherboard on the back wall, GPU sticking out of it
+    panel([x0 + 0.06, 0.3, z1 - 0.03], [0.32, 0, 0], [0, 0.52, 0], [0, 0, -1], st, 2);
+    box(x0 + 0.04, 0.44, z1 - 0.33, x1 - 0.06, 0.5, z1 - 0.04, st, 3);
+    // three side fans on the right wall, radiator with three fans on top
+    const fan = (c, n, u, v) => FANS.push({ c, n, u, v, r: 0.1 });
+    for (let i = 0; i < 3; i++) fan([x1 - 0.03, 0.2 + i * 0.25, -0.12], [-1, 0, 0], [0, 0, 1], [0, 1, 0]);
+    box(x0 + 0.05, CH - 0.07, z0 + 0.06, x1 - 0.05, CH - 0.03, z1 - 0.1, st, 0);
+    for (let i = 0; i < 3; i++) fan([0, CH - 0.08, z0 + 0.18 + i * 0.22], [0, -1, 0], [1, 0, 0], [0, 0, 1]);
+    const PTS = Float32Array.from(P), NP = PTS.length / 7;
+
+    let W, H, cw, ch, cols, rows, N, zb, stamp, fid = 0, cl, ck, cc, touched, S;
+    function size() {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; gl.width = Math.ceil(W / 2); gl.height = Math.ceil(H / 2);
+      const fs = Math.round(Math.max(7, Math.min(12, Math.min(W / 120, H / 60))));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = "600 " + fs + "px 'IBM Plex Mono', ui-monospace, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      cw = ctx.measureText("M").width; ch = Math.round(fs * 1.15);
+      cols = Math.ceil(W / cw); rows = Math.ceil(H / ch); N = cols * rows;
+      zb = new Float32Array(N); stamp = new Int32Array(N); cl = new Float32Array(N); ck = new Uint8Array(N); cc = new Array(N); touched = new Int32Array(N);
+      S = Math.min(H * 0.7 / CH, W * 0.7 / 1.2) * D;
+    }
+
+    // the camera sways around the front-left corner, where both glass panels face it; dragging adds a free offset
+    let user = 0, vel = 0, t = 0, last = performance.now(), spin = 0, fansOn = true, rgbOn = true;
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+      user += vel * dt; vel *= Math.exp(-dt * 1.8);
+      const theta = -0.7 + (reduce ? 0 : 0.5 * Math.sin(t * 0.35)) + user;
+      if (fansOn && !reduce) spin += dt * 9;
+      const cT = Math.cos(theta), sT = Math.sin(theta), ph = 0.28, cP = Math.cos(ph), sP = Math.sin(ph);
+      fid++; let tc = 0;
+      const plot = (x, y, z, nx, ny, nz, kind, glass) => {
+        const xr = x * cT + z * sT, zr = -x * sT + z * cT, yc = y - CH / 2;
+        const yr = yc * cP - zr * sP, zz = yc * sP + zr * cP;
+        const f = S / (D + zz), sx = W / 2 + xr * f, sy = H / 2 - yr * f;
+        if (sx < 0 || sy < 0) return;
+        const gx = (sx / cw) | 0, gy = (sy / ch) | 0;
+        if (gx >= cols || gy >= rows) return;
+        const i = gy * cols + gx;
+        if (stamp[i] === fid) { if (glass || zb[i] <= zz) return; } else { stamp[i] = fid; touched[tc++] = i; }
+        zb[i] = zz; ck[i] = kind;
+        if (kind >= 10) { cl[i] = 1; return; }
+        const nxr = nx * cT + nz * sT, nzr = -nx * sT + nz * cT, nyr = ny * cP - nzr * sP, nzz = ny * sP + nzr * cP;
+        const d = nxr * LX + nyr * LY + nzz * LZ;
+        cl[i] = 0.12 + 0.78 * Math.max(0, d) + 0.25 * (1 - Math.abs(nzz)) ** 2;
+      };
+      for (let p = 0; p < NP; p++) {
+        const o = p * 7, k = PTS[o + 6];
+        if (k !== 1) plot(PTS[o], PTS[o + 1], PTS[o + 2], PTS[o + 3], PTS[o + 4], PTS[o + 5], k, false);
+      }
+      for (const F of FANS) {
+        const pt = (r, a) => [F.c[0] + (F.u[0] * Math.cos(a) + F.v[0] * Math.sin(a)) * r, F.c[1] + (F.u[1] * Math.cos(a) + F.v[1] * Math.sin(a)) * r, F.c[2] + (F.u[2] * Math.cos(a) + F.v[2] * Math.sin(a)) * r];
+        // RGB ring: kind 10 + hue bucket
+        for (let a = 0; a < 6.283; a += 0.035) for (const rr of [F.r * 0.93, F.r]) {
+          const q = pt(rr, a), hue = rgbOn ? ((a / 6.283 + t * 0.25) % 1) : 0;
+          plot(q[0], q[1], q[2], 0, 0, 0, rgbOn ? 10 + ((hue * HUES) | 0) : 4, false);
+        }
+        // seven swept blades and the hub
+        for (let b = 0; b < 7; b++) for (let r = 0.022; r < F.r * 0.88; r += 0.004) {
+          for (let w = 0; w < 0.32; w += 0.07) {
+            const q = pt(r, spin + (b / 7) * 6.283 + w + r * 4);
+            plot(q[0], q[1], q[2], F.n[0], F.n[1], F.n[2], 4, false);
+          }
+        }
+        for (let r = 0; r < 0.022; r += 0.005) for (let a = 0; a < 6.283; a += 0.3) { const q = pt(r, a); plot(q[0], q[1], q[2], F.n[0], F.n[1], F.n[2], 0, false); }
+      }
+      // glass last: only fills cells nothing else claimed, so you can see inside
+      for (let p = 0; p < NP; p++) {
+        const o = p * 7;
+        if (PTS[o + 6] === 1) plot(PTS[o], PTS[o + 1], PTS[o + 2], PTS[o + 3], PTS[o + 4], PTS[o + 5], 1, true);
+      }
+
+      ctx.clearRect(0, 0, W, H);
+      const buckets = new Map();
+      for (let j = 0; j < tc; j++) {
+        const i = touched[j], k = ck[i], l = Math.min(0.999, Math.max(0, cl[i]));
+        let col, c;
+        if (k === 0 || k === 3 || k === 4) { col = WHITE[(l * 5) | 0]; c = RAMP[(l * 12) | 0]; }
+        else if (k === 2) { col = MOBO[(l * 4) | 0]; c = RAMP[(l * 9) | 0]; }
+        else if (k === 1) { col = "#2c3442"; c = "."; }
+        else { col = RING[k - 10]; c = "@"; }
+        if (!buckets.has(col)) buckets.set(col, []);
+        cc[i] = c; buckets.get(col).push(i);
+      }
+      for (const [col, list] of buckets) {
+        ctx.fillStyle = col;
+        for (const i of list) ctx.fillText(cc[i], (i % cols + 0.5) * cw, ((i / cols | 0) + 0.5) * ch);
+      }
+      gctx.clearRect(0, 0, gl.width, gl.height);
+      gctx.drawImage(cv, 0, 0, gl.width, gl.height);
+      requestAnimationFrame(frame);
+    }
+
+    let down = null;
+    cv.addEventListener("pointerdown", (e) => { down = e.clientX; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", (e) => { if (down === null) return; const dx = e.clientX - down; down = e.clientX; user += dx * 0.008; vel = vel * 0.5 + dx * 0.08; });
+    cv.addEventListener("pointerup", () => { down = null; });
+    const toggle = (id, label, set) => document.getElementById(id).addEventListener("click", (e) => {
+      const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      e.currentTarget.setAttribute("aria-pressed", String(on)); e.currentTarget.textContent = label + (on ? " on" : " off"); set(on);
+    });
+    toggle("fans", "Fans", (v) => (fansOn = v));
+    toggle("rgb", "RGB", (v) => (rgbOn = v));
+    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(size, 150); });
+    const go = () => { size(); requestAnimationFrame(frame); };
+    document.fonts ? document.fonts.ready.then(go) : go();
+  })();
+  </script>
+</body>
+</html>
