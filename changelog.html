@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Changelog</title>
+  <meta name="description" content="Every change to this site, straight from its git history." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Changelog" />
+  <meta property="og:description" content="Every change to this site, straight from its git history." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/changelog.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapfamily=IBM+Plex+Sans:wght@400;500;600https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapfamily=Shippori+Mincho:wght@600;800https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapdisplay=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    .log { margin-top: 32px; display: flex; flex-direction: column; gap: 32px; max-width: 760px; }
+    .day h2 { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); margin-bottom: 12px; }
+    .change { padding: 16px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .change + .change { margin-top: 8px; }
+    .change h3 { font-size: 16px; font-weight: 500; line-height: 24px; }
+    .change ul { margin: 8px 0 0; padding-left: 20px; color: var(--text-2); font-size: 14px; line-height: 22px; }
+    .change .meta { margin-top: 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .change .meta a { color: var(--muted); }
+    .change .meta a:hover { color: var(--accent); }
+  </style>
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// changelog</p>
+      <h1>Changelog</h1>
+      <p class="lede">Every change to this site, read live from its <a href="https://github.com/Cmax-cmd/Cmax-cmd.github.io/commits/main" target="_blank" rel="noopener" style="color:var(--accent)">git history</a>.</p>
+    </header>
+    <div class="log" id="log"><p class="note">Loading changes…</p></div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+  </footer>
+
+
+  <script>
+  (async () => {
+    const log = document.getElementById("log");
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    try {
+      const res = await fetch("https://api.github.com/repos/Cmax-cmd/Cmax-cmd.github.io/commits?per_page=50");
+      if (!res.ok) throw new Error(res.status === 403 ? "GitHub's limit for anonymous requests is used up for now" : "GitHub answered " + res.status);
+      const commits = (await res.json()).filter((c) => !/\[bot\]$/.test(c.author?.login || c.commit.author.name));
+      log.textContent = "";
+      let day = null, group = null;
+      for (const c of commits) {
+        const d = new Date(c.commit.author.date);
+        const key = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+        if (key !== day) { day = key; group = el("section", "day"); group.append(el("h2", null, key)); log.append(group); }
+        // first line is the title; "- " lines become bullets; attribution lines are left out
+        const lines = c.commit.message.split("\n").filter((l) => l.trim() && !/^(Co-Authored-By|Claude-Session):/i.test(l));
+        const card = el("article", "change");
+        card.append(el("h3", null, lines[0]));
+        const bullets = [];
+        for (const l of lines.slice(1)) {
+          if (/^\s*-\s/.test(l)) bullets.push(l.replace(/^\s*-\s/, ""));
+          else if (bullets.length) bullets[bullets.length - 1] += " " + l.trim();
+        }
+        if (bullets.length) { const ul = el("ul"); for (const b of bullets) ul.append(el("li", null, b)); card.append(ul); }
+        const meta = el("p", "meta");
+        const a = el("a", null, c.sha.slice(0, 7)); a.href = c.html_url; a.target = "_blank"; a.rel = "noopener";
+        meta.append(d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " · ", a);
+        card.append(meta);
+        group.append(card);
+      }
+      if (!commits.length) log.append(el("p", "note", "No changes yet."));
+    } catch (e) {
+      log.textContent = "";
+      const p = el("p", "note", "Couldn't load the history (" + e.message + "). ");
+      const a = el("a", null, "See it on GitHub"); a.href = "https://github.com/Cmax-cmd/Cmax-cmd.github.io/commits/main"; a.style.color = "var(--accent)";
+      p.append(a); log.append(p);
+    }
+  })();
+  </script>
+</body>
+</html>

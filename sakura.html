@@ -58,6 +58,10 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
 @media (hover:none){kbd{display:none}}
 </style>
 
+  <script>
+    // count visits only when opened directly, not when embedded on the homepage or in the write-up
+    if (window.parent === window) { const gc = document.createElement("script"); gc.async = true; gc.src = "//gc.zgo.at/count.js"; gc.dataset.goatcounter = "https://cmax-cmd.goatcounter.com/count"; document.head.append(gc); }
+  </script>
 </head>
 <body>
 <canvas id="g" aria-hidden="true"></canvas>

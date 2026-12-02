@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Guestbook</title>
+  <meta name="description" content="Leave a note. Sign in with GitHub and say hi, ask about my setup, or suggest a project." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Guestbook" />
+  <meta property="og:description" content="Leave a note. Sign in with GitHub and say hi, ask about my setup, or suggest a project." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/guestbook.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapfamily=IBM+Plex+Sans:wght@400;500;600https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapfamily=Shippori+Mincho:wght@600;800https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght;500;600&family=IBM+Plex+Sans:wght;500;600&family=Shippori+Mincho:wght;800&display=swapdisplay=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+  <style>
+    .guestbook { margin-top: 32px; max-width: 760px; }
+    .soon { padding: 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+    .soon pre { margin: 0 0 12px; font-family: var(--mono); font-size: 13px; line-height: 1.3; color: var(--accent); }
+  </style>
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// guestbook</p>
+      <h1>Guestbook</h1>
+      <p class="lede">Say hi, ask about my setup, or suggest something I should build. You sign in with GitHub, and your note is saved as a discussion in this site's repo.</p>
+    </header>
+    <div class="guestbook" id="gb"></div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+  </footer>
+
+
+  <script>
+    // IDs from https://giscus.app/api/discussions/categories?repo=Cmax-cmd/Cmax-cmd.github.io
+    // Notes live in one discussion called "Guestbook" in the Announcements category (only giscus and I can start discussions there).
+    const GISCUS = { repoId: "R_kgDOV803GQ", categoryId: "DIC_kwDOV803Gc4DMegm" };
+
+    const gb = document.getElementById("gb");
+    if (GISCUS.repoId && GISCUS.categoryId) {
+      const s = document.createElement("script");
+      s.src = "https://giscus.app/client.js";
+      Object.entries({
+        repo: "Cmax-cmd/Cmax-cmd.github.io", "repo-id": GISCUS.repoId,
+        category: "Announcements", "category-id": GISCUS.categoryId,
+        mapping: "specific", term: "Guestbook", strict: "1",
+        "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
+        theme: "transparent_dark", lang: "en", loading: "lazy",
+      }).forEach(([k, v]) => s.setAttribute("data-" + k, v));
+      s.crossOrigin = "anonymous"; s.async = true;
+      gb.append(s);
+    } else {
+      gb.innerHTML = '<div class="soon"><pre aria-hidden="true">  ✿  .  ✿\n .  ✿  .</pre><p class="note" style="margin:0">The guestbook opens soon. Until then, say hi on <a href="https://github.com/Cmax-cmd" style="color:var(--accent)">GitHub</a>.</p></div>';
+    }
+  </script>
+</body>
+</html>

@@ -44,7 +44,13 @@
     .kb-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
     .log { margin: 16px 0 0; font-family: var(--mono); font-size: 13px; color: var(--text-2); min-height: 20px; }
     .missing { margin: 8px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6; }
+    .words { margin-top: 8px; padding: 16px; border-radius: 12px; background: var(--raised); font-family: var(--mono); font-size: 18px; line-height: 1.8; color: var(--muted); min-height: 96px; overflow-wrap: anywhere; }
+    .words .ok { color: var(--text); }
+    .words .bad { color: #e5484d; text-decoration: underline; }
+    .words .cur { box-shadow: -2px 0 0 var(--accent); }
   </style>
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
   <nav class="nav" aria-label="Main">
@@ -85,10 +91,26 @@
     </div>
     <p class="log" id="log">Waiting for a key</p>
     <p class="missing" id="missing"></p>
-    <p class="note">The browser only sees a key as down or up. Hall effect tricks like adjustable actuation and rapid trigger happen inside the keyboard, so they can't be measured here. Fn never reaches the browser either.</p>
+    <p class="note">The browser only sees a key as down or up. Hall effect tricks like adjustable actuation and rapid trigger happen inside the keyboard, so they can't be measured here. Fn never reaches the browser either. <a href="hall-effect.html" style="color:var(--accent)">How Hall effect keys work</a>.</p>
+
+    <section class="panel" id="typing" aria-labelledby="typing-h" style="margin-top:48px">
+      <h2 id="typing-h">Typing test</h2>
+      <p>30 seconds of common English words. The board above lights up as you type.</p>
+      <div class="words" id="words"></div>
+      <div class="kb-actions">
+        <button class="btn btn-solid" id="ty-start" type="button">Start typing test</button>
+        <span class="note" style="margin:0">Starts on your first key. Esc stops it.</span>
+      </div>
+      <div class="readout" aria-live="polite">
+        <div><span class="num" id="ty-time">30</span><span class="lbl">seconds left</span></div>
+        <div><span class="num" id="ty-wpm">—</span><span class="lbl">words per minute</span></div>
+        <div><span class="num" id="ty-acc">—</span><span class="lbl">accuracy</span></div>
+        <div><span class="num" id="ty-best">—</span><span class="lbl">your best</span></div>
+      </div>
+    </section>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a></p>
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
   </footer>
 
 
@@ -132,8 +154,73 @@
       const left = keys.filter((k) => !done.has(k)).map((k) => k.textContent || "Space");
       $("missing").textContent = left.length && left.length < keys.length ? "Not tested yet: " + left.join("  ") : left.length ? "" : "Every key works.";
     }
+    // ---- typing test: armed by the button, timer starts on the first key
+    const WORDS = ("the of and to in is you that it he was for on are as with his they at be this have from or one had by word but not what all were we when your can said there use an each which she do how their if will up other about out many then them these so some her would make like him into time has look two more write go see number no way could people my than first water been call who oil its now find long down day did get come made may part over new sound take only little work know place year live me back give most very after thing our just name good sentence man think say great where help through much before line right too mean old any same tell boy follow came want show also around form three small set put end does another well large must big even such because turn here why ask went men read need land different home us move try kind hand picture again change off play spell air away animal house point page letter mother answer found study still learn should world high every near add food between own below country plant last school father keep tree never start city earth eye light thought head under story saw left few while along might close something seem next hard open example begin life always those both paper together got group often run").split(" ");
+    const ty = { armed: false, running: false, text: "", typed: "", t0: 0, timer: null, best: 0 };
+    try { ty.best = +localStorage.getItem("wpm-best") || 0; } catch {}
+    if (ty.best) $("ty-best").textContent = ty.best;
+    function tyNew() {
+      const w = []; for (let i = 0; i < 60; i++) w.push(WORDS[(Math.random() * WORDS.length) | 0]);
+      ty.text = w.join(" "); ty.typed = "";
+      tyRender();
+    }
+    function tyRender() {
+      const el = $("words"); el.textContent = "";
+      const n = Math.min(ty.text.length, ty.typed.length + 140);
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement("span");
+        s.textContent = ty.text[i];
+        if (i < ty.typed.length) s.className = ty.typed[i] === ty.text[i] ? "ok" : "bad";
+        else if (i === ty.typed.length && ty.armed) s.className = "cur";
+        el.append(s);
+      }
+    }
+    function tyStats() {
+      const mins = Math.max(1 / 60, (performance.now() - ty.t0) / 60000);
+      let ok = 0; for (let i = 0; i < ty.typed.length; i++) if (ty.typed[i] === ty.text[i]) ok++;
+      return { wpm: Math.round(ok / 5 / mins), acc: ty.typed.length ? Math.round((ok / ty.typed.length) * 100) : 100 };
+    }
+    function tyStop(finished) {
+      clearInterval(ty.timer); ty.armed = ty.running = false;
+      $("ty-start").textContent = "Start typing test";
+      if (finished) {
+        const s = tyStats();
+        $("ty-wpm").textContent = s.wpm; $("ty-acc").textContent = s.acc + "%";
+        if (s.wpm > ty.best) { ty.best = s.wpm; try { localStorage.setItem("wpm-best", s.wpm); } catch {} $("ty-best").textContent = s.wpm; }
+      }
+      tyRender();
+    }
+    $("ty-start").addEventListener("click", (e) => {
+      e.currentTarget.blur();
+      if (ty.armed) { tyStop(false); return; }
+      tyNew(); ty.armed = true; ty.running = false;
+      $("ty-time").textContent = "30"; $("ty-wpm").textContent = "—"; $("ty-acc").textContent = "—";
+      $("ty-start").textContent = "Stop";
+      tyRender();
+    });
+    function tyKey(e) {
+      if (!ty.armed) return;
+      if (e.key === "Escape") { tyStop(false); return; }
+      if (!ty.running && (e.key.length === 1 || e.key === "Backspace")) {
+        ty.running = true; ty.t0 = performance.now();
+        ty.timer = setInterval(() => {
+          const left = Math.max(0, 30 - (performance.now() - ty.t0) / 1000);
+          $("ty-time").textContent = Math.ceil(left);
+          const s = tyStats(); $("ty-wpm").textContent = s.wpm; $("ty-acc").textContent = s.acc + "%";
+          if (left === 0) tyStop(true);
+        }, 200);
+      }
+      if (e.key === "Backspace") ty.typed = ty.typed.slice(0, -1);
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) ty.typed += e.key;
+      else return;
+      if (ty.typed.length >= ty.text.length) { ty.text += " " + WORDS.slice().sort(() => Math.random() - 0.5).slice(0, 30).join(" "); }
+      tyRender();
+    }
+    tyNew();
+
     addEventListener("keydown", (e) => {
       e.preventDefault();
+      tyKey(e);
       const k = byCode.get(ALIAS[e.code] || e.code);
       $("log").textContent = (e.repeat ? "repeat  " : "down    ") + e.code + "  (" + JSON.stringify(e.key) + ")" + (k ? "" : "  not on this layout");
       if (!k) return;

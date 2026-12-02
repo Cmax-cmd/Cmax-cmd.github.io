@@ -1,0 +1,72 @@
+// Builds data/now.json for the Now page from Steam and Last.fm. Runs in a GitHub Action (Node 20, built-in fetch).
+//
+// Set these in the repo: Settings → Secrets and variables → Actions
+//   secrets:   STEAM_API_KEY  (https://steamcommunity.com/dev/apikey)
+//              LASTFM_API_KEY (https://www.last.fm/api/account/create)
+//   variables: STEAM_ID       (your 17-digit SteamID64; the Steam profile's "Game details" must be public)
+//              LASTFM_USER    (your Last.fm username; Spotify can scrobble to Last.fm in its settings)
+// Either source can be left out. With neither, nothing is written.
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+
+const env = process.env;
+const out = {};
+
+async function getJson(url) {
+  const res = await fetch(url, { headers: { "user-agent": "cmax-now-feed" } });
+  if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
+  return res.json();
+}
+
+if (env.STEAM_API_KEY && env.STEAM_ID) {
+  try {
+    const j = await getJson(`https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&count=3&format=json`);
+    const games = (j.response?.games ?? []).map((g) => ({ name: g.name, hours: Math.round((g.playtime_2weeks ?? 0) / 6) / 10 }));
+    if (games.length) out.playing = games;
+  } catch (e) { console.warn("Steam skipped:", e.message); }
+}
+
+if (env.LASTFM_API_KEY && env.LASTFM_USER) {
+  const base = `https://ws.audioscrobbler.com/2.0/?api_key=${env.LASTFM_API_KEY}&user=${encodeURIComponent(env.LASTFM_USER)}&format=json`;
+  try {
+    const top = await getJson(`${base}&method=user.gettopartists&period=7day&limit=3`);
+    const artists = (top.topartists?.artist ?? []).map((a) => a.name);
+    const recent = await getJson(`${base}&method=user.getrecenttracks&limit=1`);
+    const t = [].concat(recent.recenttracks?.track ?? [])[0];
+    if (artists.length || t) out.listening = { topArtists: artists, lastTrack: t ? { name: t.name, artist: t.artist?.["#text"] ?? "" } : null };
+  } catch (e) { console.warn("Last.fm skipped:", e.message); }
+}
+
+// Spotify, if Last.fm isn't used. Needs a refresh token with the scopes
+// user-read-recently-played and user-top-read (one-time login, see spotify-login.ps1 in the README).
+if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.SPOTIFY_REFRESH_TOKEN) {
+  try {
+    const tok = await fetch("https://accounts.spotify.com/api/token", {
+      method: "POST",
+      headers: {
+        authorization: "Basic " + Buffer.from(`${env.SPOTIFY_CLIENT_ID}:${env.SPOTIFY_CLIENT_SECRET}`).toString("base64"),
+        "content-type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: env.SPOTIFY_REFRESH_TOKEN }),
+    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("token answered " + r.status))));
+    const api = (path) => fetch("https://api.spotify.com/v1" + path, { headers: { authorization: "Bearer " + tok.access_token } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(path + " answered " + r.status))));
+    const top = await api("/me/top/artists?time_range=short_term&limit=3");
+    const recent = await api("/me/player/recently-played?limit=1");
+    const t = recent.items?.[0]?.track;
+    const artists = (top.items ?? []).map((a) => a.name);
+    if (artists.length || t) out.listening = { topArtists: artists, period: "month", lastTrack: t ? { name: t.name, artist: t.artists.map((a) => a.name).join(", ") } : null };
+  } catch (e) { console.warn("Spotify skipped:", e.message); }
+}
+
+if (!out.playing && !out.listening) { console.log("Nothing to write (no sources configured or reachable)."); process.exit(0); }
+
+// only rewrite the file when the content changed, so the repo doesn't get a commit every day
+let previous = {};
+try { previous = JSON.parse(await readFile("data/now.json", "utf8")); } catch {}
+const { updated, ...prevContent } = previous;
+if (JSON.stringify(prevContent) === JSON.stringify(out)) { console.log("No change."); process.exit(0); }
+
+await mkdir("data", { recursive: true });
+await writeFile("data/now.json", JSON.stringify({ updated: new Date().toISOString(), ...out }, null, 2) + "\n");
+console.log("Wrote data/now.json:", JSON.stringify(out));
