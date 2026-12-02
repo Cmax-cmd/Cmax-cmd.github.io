@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T12:38:08.011Z",
+  "updated": "2026-12-02T12:53:37.017Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -22,8 +22,10 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Look Back at It",
-      "artist": "A Boogie Wit da Hoodie"
+      "name": "Make No Sense",
+      "artist": "YoungBoy Never Broke Again",
+      "album": "AI YoungBoy 2",
+      "cover": "https://i.scdn.co/image/ab67616d000048514a92eb0e4fcbe2fb6e1208e5"
     }
   }
 }
