@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T12:53:37.017Z",
+  "updated": "2026-12-02T13:07:48.917Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -22,10 +22,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Make No Sense",
-      "artist": "YoungBoy Never Broke Again",
-      "album": "AI YoungBoy 2",
-      "cover": "https://i.scdn.co/image/ab67616d000048514a92eb0e4fcbe2fb6e1208e5"
+      "name": "Us Against the World",
+      "artist": "Strandz",
+      "album": "Us Against the World",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02694245bf49eff816b2a8226b",
+      "url": "https://open.spotify.com/track/4TaS4giQQK01vKzBB40AEY"
     }
   }
 }
