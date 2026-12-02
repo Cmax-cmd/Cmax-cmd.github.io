@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T12:34:33.989Z",
+  "updated": "2026-12-02T12:38:08.011Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -13,5 +13,17 @@
       "name": "FPV Drone Simulator",
       "hours": 0.1
     }
-  ]
+  ],
+  "listening": {
+    "topArtists": [
+      "Kanye West",
+      "Fetty Wap",
+      "Bobby Vandamme"
+    ],
+    "period": "month",
+    "lastTrack": {
+      "name": "Look Back at It",
+      "artist": "A Boogie Wit da Hoodie"
+    }
+  }
 }
