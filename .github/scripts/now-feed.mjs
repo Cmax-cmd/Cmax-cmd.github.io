@@ -23,7 +23,7 @@ if (env.STEAM_API_KEY && env.STEAM_ID) {
     const j = await getJson(`https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&count=3&format=json`);
     const games = (j.response?.games ?? []).map((g) => ({ name: g.name, hours: Math.round((g.playtime_2weeks ?? 0) / 6) / 10 }));
     if (games.length) out.playing = games;
-  } catch (e) { console.warn("Steam skipped:", e.message); }
+  } catch (e) { console.log(`::warning title=Steam skipped::${e.message}`); }
 }
 
 if (env.LASTFM_API_KEY && env.LASTFM_USER) {
@@ -34,7 +34,7 @@ if (env.LASTFM_API_KEY && env.LASTFM_USER) {
     const recent = await getJson(`${base}&method=user.getrecenttracks&limit=1`);
     const t = [].concat(recent.recenttracks?.track ?? [])[0];
     if (artists.length || t) out.listening = { topArtists: artists, lastTrack: t ? { name: t.name, artist: t.artist?.["#text"] ?? "" } : null };
-  } catch (e) { console.warn("Last.fm skipped:", e.message); }
+  } catch (e) { console.log(`::warning title=Last.fm skipped::${e.message}`); }
 }
 
 // Spotify, if Last.fm isn't used. Needs a refresh token with the scopes
@@ -56,8 +56,15 @@ if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.
     const t = recent.items?.[0]?.track;
     const artists = (top.items ?? []).map((a) => a.name);
     if (artists.length || t) out.listening = { topArtists: artists, period: "month", lastTrack: t ? { name: t.name, artist: t.artists.map((a) => a.name).join(", ") } : null };
-  } catch (e) { console.warn("Spotify skipped:", e.message); }
+  } catch (e) { console.log(`::warning title=Spotify skipped::${e.message}`); }
 }
+
+// one line on the run page saying what was set up and what came back (names only, never values)
+const has = (...k) => k.every((x) => env[x]);
+console.log(`::notice title=Now feed::Steam ${has("STEAM_API_KEY", "STEAM_ID") ? "set up" : "not set up"}, ` +
+  `Last.fm ${has("LASTFM_API_KEY", "LASTFM_USER") ? "set up" : "not set up"}, ` +
+  `Spotify ${has("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN") ? "set up" : "not set up"}. ` +
+  `Got ${out.playing?.length ?? 0} games, ${out.listening?.topArtists?.length ?? 0} artists, ${out.listening?.lastTrack ? "a" : "no"} last track.`);
 
 if (!out.playing && !out.listening) { console.log("Nothing to write (no sources configured or reachable)."); process.exit(0); }
 
