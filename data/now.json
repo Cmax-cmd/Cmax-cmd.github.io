@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T13:07:48.917Z",
+  "updated": "2026-12-02T13:31:06.109Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -14,6 +14,62 @@
       "hours": 0.1
     }
   ],
+  "games": {
+    "count": 49,
+    "totalHours": 485,
+    "top": [
+      {
+        "name": "Counter-Strike 2",
+        "appid": 730,
+        "hours": 140.7
+      },
+      {
+        "name": "Wallpaper Engine",
+        "appid": 431960,
+        "hours": 125.1
+      },
+      {
+        "name": "Grand Theft Auto V Legacy",
+        "appid": 271590,
+        "hours": 68.6
+      },
+      {
+        "name": "Yakuza 0",
+        "appid": 638970,
+        "hours": 55.7
+      },
+      {
+        "name": "DEVOUR",
+        "appid": 1274570,
+        "hours": 15.2
+      },
+      {
+        "name": "Bloons TD 6",
+        "appid": 960090,
+        "hours": 13.1
+      },
+      {
+        "name": "The Forest",
+        "appid": 242760,
+        "hours": 12.9
+      },
+      {
+        "name": "Streamer Life Simulator 2",
+        "appid": 2890830,
+        "hours": 8.9
+      },
+      {
+        "name": "Lossless Scaling",
+        "appid": 993090,
+        "hours": 8.4
+      },
+      {
+        "name": "Phasmophobia",
+        "appid": 739630,
+        "hours": 6.7
+      }
+    ]
+  },
   "listening": {
     "topArtists": [
       "Kanye West",
@@ -27,6 +83,80 @@
       "album": "Us Against the World",
       "cover": "https://i.scdn.co/image/ab67616d00001e02694245bf49eff816b2a8226b",
       "url": "https://open.spotify.com/track/4TaS4giQQK01vKzBB40AEY"
-    }
+    },
+    "topAlbums": [
+      {
+        "album": "Fetty Wap (Deluxe)",
+        "artist": "Fetty Wap",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02df7c1e1c441dd172ea8f29f9",
+        "url": "https://open.spotify.com/album/2gKQvajkEEaDtkqJ8FJ4uw"
+      },
+      {
+        "album": "808s & Heartbreak",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
+        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
+      },
+      {
+        "album": "Rachel",
+        "artist": "Dayarga",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0259d992919c9ba4b6d0e672aa",
+        "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
+      },
+      {
+        "album": "GOVA",
+        "artist": "Bobby Vandamme",
+        "cover": "https://i.scdn.co/image/ab67616d00001e020e9d63fd3c0b45e30291ceb1",
+        "url": "https://open.spotify.com/album/4yeuPlDecjfycHYXWlfk6v"
+      },
+      {
+        "album": "ESTRUS",
+        "artist": "Tove Lo",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
+        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
+      },
+      {
+        "album": "Девочка, стоп!",
+        "artist": "Арсен Шахунц",
+        "cover": "https://i.scdn.co/image/ab67616d00001e023c251d9ae48bd8502602f773",
+        "url": "https://open.spotify.com/album/5Bw4bwTXU5LMzJPegWw8MC"
+      },
+      {
+        "album": "AMA DOREN",
+        "artist": "Bobby Vandamme",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025c32ef6fbf103da1c6671058",
+        "url": "https://open.spotify.com/album/05pc4LDuUnuroq0J9yFmUO"
+      },
+      {
+        "album": "AI YoungBoy 2",
+        "artist": "YoungBoy Never Broke Again",
+        "cover": "https://i.scdn.co/image/ab67616d00001e024a92eb0e4fcbe2fb6e1208e5",
+        "url": "https://open.spotify.com/album/1nzUj7VkiaytMmf2KrhK2L"
+      },
+      {
+        "album": "Playboys im AMG",
+        "artist": "Azet",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02477ad535b7d7dec4c0fcf863",
+        "url": "https://open.spotify.com/album/352ocuWsww6xXPgUDmXFqq"
+      },
+      {
+        "album": "Жиганская",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+      },
+      {
+        "album": "Graduation",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
+        "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
+      },
+      {
+        "album": "The College Dropout",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0225b055377757b3cdd6f26b78",
+        "url": "https://open.spotify.com/album/4Uv86qWpGTxf7fU7lG5X6F"
+      }
+    ]
   }
 }
