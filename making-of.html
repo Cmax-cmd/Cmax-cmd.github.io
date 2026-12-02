@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Making of</title>
+  <meta name="description" content="How this site is made: plain HTML, CSS and JavaScript on GitHub Pages, built with Claude Code, with the tools, credits and automations behind it." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Making of" />
+  <meta property="og:description" content="How this site is made: plain HTML, CSS and JavaScript on GitHub Pages, built with Claude Code, with the tools, credits and automations behind it." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/making-of.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 16px 0 8px; }
+    .tool { padding: 16px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .tool h3 { font-size: 15px; font-weight: 500; margin: 0 0 4px; }
+    .tool h3 a { color: var(--text); }
+    .tool h3 a:hover { color: var(--accent); }
+    .tool p { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
+    .tool .kind { display: block; margin-bottom: 4px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+    .timeline { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column; gap: 12px; }
+    .timeline li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; }
+    .timeline .when { font-family: var(--mono); font-size: 13px; line-height: 24px; color: var(--accent); }
+    @media (max-width: 520px) { .timeline li { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="making-of.html" aria-current="page">Making of</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// making of</p>
+      <h1>How this site is made</h1>
+      <p class="lede">No framework, no build step, no template. Just files in a GitHub repo, a few free services, and a lot of back and forth with an AI in my terminal.</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><span class="num">15</span><span class="lbl">pages</span></div>
+      <div class="stat"><span class="num">~3,500</span><span class="lbl">lines of HTML, CSS and JS</span></div>
+      <div class="stat"><span class="num">0</span><span class="lbl">frameworks or build tools</span></div>
+      <div class="stat"><span class="num">34 KB</span><span class="lbl">homepage code before images</span></div>
+    </div>
+
+    <div class="prose">
+      <h2>My assistant</h2>
+      <p>I built this site with <strong>Claude Code</strong>, Anthropic's AI coding assistant, running in a terminal on my PC. The ideas, the look and what goes on each page are mine; Claude helped as an assistant along the way, with writing code, checking pages with screenshots and explaining how things work. Most features started as a sentence from me, like "make the tree more majestic" or "the Home key isn't on the keyboard", and ended as a commit.</p>
+    </div>
+
+    <div class="prose"><h2>The stack</h2></div>
+    <div class="stack">
+      <div class="tool"><span class="kind">code</span><h3>HTML, CSS, JavaScript</h3><p>Every page is a plain file. One shared stylesheet, and my gear lives in one data file that the pages read.</p></div>
+      <div class="tool"><span class="kind">hosting</span><h3><a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages ↗</a></h3><p>Free hosting straight from the repo. A push goes live in about a minute.</p></div>
+      <div class="tool"><span class="kind">fonts</span><h3><a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts ↗</a></h3><p>Shippori Mincho for headlines, IBM Plex Sans for text, IBM Plex Mono for labels and the ASCII art.</p></div>
+      <div class="tool"><span class="kind">graphics</span><h3>Canvas 2D</h3><p>The sakura, the ASCII PC and the ASCII camera are drawn character by character on a canvas. No 3D library.</p></div>
+      <div class="tool"><span class="kind">guestbook</span><h3><a href="https://giscus.app" target="_blank" rel="noopener">giscus ↗</a></h3><p>Guestbook notes are stored as GitHub Discussions in this repo, so there's no server to run.</p></div>
+      <div class="tool"><span class="kind">stats</span><h3><a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter ↗</a></h3><p>Privacy-friendly visitor counts. No cookies, no tracking across sites.</p></div>
+    </div>
+
+    <div class="prose">
+      <h2>Design</h2>
+      <p>The look is a dark plum night with one blossom pink, built around the <a href="sakura.html">ASCII sakura</a>. The idea of a hub with cards and dated badges came from <a href="https://aasdunderscore.github.io" target="_blank" rel="noopener">aasd's easy access</a>.</p>
+      <p>The final polish came from <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop</a> by Damir Sokolovsky (<a href="https://x.com/heydamir" target="_blank" rel="noopener">@heydamir</a>), a design skill for Claude. It removed what makes a page look AI-generated: gradient text, glows, shouty uppercase labels and bouncy hovers. It also put everything on a 4 px grid. Used under CC BY 4.0.</p>
+      <p>The product photos on my <a href="setup.html">Setup page</a> are official shots, credited on each card. I cut their backgrounds out with my own <a href="cutout.html">photo cutter</a>, the same one you can use here.</p>
+
+      <h2>Things that run by themselves</h2>
+      <ul>
+        <li><strong>Lately, on the Now page:</strong> a <a href="https://github.com/features/actions" target="_blank" rel="noopener">GitHub Action</a> wakes up every morning, asks the Steam and Spotify APIs what I've been playing and listening to, and saves it to the repo only when something changed.</li>
+        <li><strong>The changelog</strong> reads this repo's history live from the GitHub API whenever you open it.</li>
+        <li><strong>A monthly reminder</strong> from a scheduled Claude routine nudges me on my phone to update the <a href="now.html">Now page</a>.</li>
+      </ul>
+
+      <h2>How it's checked</h2>
+      <ul>
+        <li>Every page gets screenshotted in a headless browser, at desktop width and inside a 390 px phone frame, before it goes live.</li>
+        <li>A script follows every internal link and anchor, and another loads each page and fails on any JavaScript error.</li>
+        <li>The <a href="https://github.com/Cmax-cmd/n8n-snippets" target="_blank" rel="noopener">n8n snippets</a> have 28 tests.</li>
+      </ul>
+
+      <h2>How it got here</h2>
+      <ol class="timeline">
+        <li><span class="when">26 Nov 2026</span><span>The first version: my whole desk as a 3D scene in three.js, every piece of gear modelled in code.</span></li>
+        <li><span class="when">2 Dec 2026</span><span>An ASCII cherry tree I wanted for fun turned into the identity of the site. The 3D desk went away for a dark sakura design, a proper Setup page, projects, tools and this page.</span></li>
+        <li><span class="when">Since then</span><span>Every change is in the <a href="changelog.html">changelog</a>.</span></li>
+      </ol>
+
+      <p>All of it was built on the <a href="setup.html#pc">white Ryzen PC</a> and typed on the <a href="setup.html#keyboard">SU75 Pro</a>. The source is open on <a href="https://github.com/Cmax-cmd/Cmax-cmd.github.io" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+  </footer>
+</body>
+</html>
