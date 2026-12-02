@@ -19,6 +19,7 @@ Plain HTML, CSS and JavaScript. No build step, no framework.
 | `ascii-cam.html` | Webcam or photo to live ASCII art |
 | `changelog.html` | This site's git history, read live from GitHub |
 | `guestbook.html` | Guestbook on GitHub Discussions (giscus) |
+| `making-of.html` | How this site is made: tools, credits, automations |
 | `mouse.html` | Polling rate, click speed, sensitivity converter |
 | `cutout.html` | Removes studio backgrounds from product photos, in the browser |
 | `project-sakura.html`, `project-invoices.html` | Write-ups |

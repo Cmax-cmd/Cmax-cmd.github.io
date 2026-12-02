@@ -289,7 +289,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 .figure { margin: 24px 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
 .figure img, .figure iframe { display: block; width: 100%; max-width: 100%; border: 0; }
 .figure figcaption { padding: 8px 16px; font-family: var(--mono); font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
-.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 12px; margin: 24px 0; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 12px; margin: 24px 0; }
 .stat { padding: 16px 20px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .stat .num { display: block; font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat .lbl { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
@@ -329,7 +329,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 @media (max-width: 820px) {
   :root { --gutter-l: max(16px, env(safe-area-inset-left)); --gutter-r: max(16px, env(safe-area-inset-right)); }
   .menu { justify-content: flex-end; }
-  .menu li:has(a[href="sakura.html"]), .gh span { display: none; }
+  .menu li:has(a[href="sakura.html"]), .menu li:has(a[href="./"]), .gh span { display: none; }
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 112px; gap: 0; }
   .hero h1 { font-size: 56px; }
   .hero-tree { height: 400px; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); }
