@@ -29,6 +29,10 @@
     }
     .stage.checker { background: repeating-conic-gradient(#2a252b 0 25%, #1c181d 0 50%) 0 0 / 20px 20px; }
     .stage.light { background: #f1ecef; }
+    .stage.magenta { background: #ff00ff; }
+    .stage canvas.erase, .stage canvas.restore, .stage canvas.shape { cursor: crosshair; touch-action: none; }
+    .check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-2); cursor: pointer; }
+    .check input { accent-color: var(--accent); width: 16px; height: 16px; }
     .stage.drag { border-color: var(--accent); }
     .stage canvas { max-width: 100%; max-height: 70svh; display: block; }
     .stage .empty { text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 24px; }
@@ -88,18 +92,43 @@
           </div>
         </div>
         <label class="field">Tolerance <span class="mono" id="tol-v">24</span><input id="tol" type="range" min="2" max="80" value="24"></label>
-        <p class="note" style="margin:0">Background <span class="swatch" id="bg-swatch"></span> <span class="mono" id="bg-v">auto</span>. Click the photo to pick it yourself.</p>
+        <p class="note" style="margin:0">Background <span class="swatch" id="bg-swatch"></span> <span class="mono" id="bg-v">auto</span></p>
+
+        <div class="field">Shadows
+          <div class="seg" id="shadows" role="group" aria-label="Shadows">
+            <button type="button" data-v="remove" aria-pressed="true" title="Cut the floor shadow away">Remove</button>
+            <button type="button" data-v="keep" aria-pressed="false" title="Keep it as a soft black shadow, for dark pages">Keep soft</button>
+          </div>
+        </div>
+        <label class="field">Smooth edges <span class="mono" id="smooth-v">1 px</span><input id="smooth" type="range" min="0" max="4" value="1"></label>
+        <label class="check"><input type="checkbox" id="specks" checked> Remove loose specks</label>
+
+        <div class="field">Tool
+          <div class="seg" id="tool" role="group" aria-label="Tool">
+            <button type="button" data-v="pick" aria-pressed="true" title="Click the photo to choose the background colour">Pick background</button>
+            <button type="button" data-v="erase" aria-pressed="false" title="Paint away leftovers, like a dark shadow">Erase</button>
+            <button type="button" data-v="restore" aria-pressed="false" title="Paint back parts that were cut by mistake">Restore</button>
+            <button type="button" data-v="shape" aria-pressed="false" title="Click the corners of a box or case; everything inside stays">Shape</button>
+          </div>
+        </div>
+        <label class="field" id="brush-f" hidden>Brush size <span class="mono" id="brush-v">24 px</span><input id="brush" type="range" min="4" max="120" value="24"></label>
+        <p class="note" id="tool-hint" style="margin:0">Click the photo to pick the background colour yourself.</p>
+        <div class="seg">
+          <button type="button" id="undo" title="Ctrl+Z">Undo</button>
+          <button type="button" id="reset">Reset edits</button>
+        </div>
 
         <div class="field">Preview on
           <div class="seg" id="view-bg" role="group" aria-label="Preview background">
             <button type="button" data-bg="" aria-pressed="true">Dark</button>
             <button type="button" data-bg="checker" aria-pressed="false">Checker</button>
             <button type="button" data-bg="light" aria-pressed="false">Light</button>
+            <button type="button" data-bg="magenta" aria-pressed="false" title="Leftovers stand out against magenta">Magenta</button>
           </div>
         </div>
 
         <a class="btn" id="dl" download="cutout.png" aria-disabled="true" style="pointer-events:none;opacity:.5">Download PNG</a>
-        <p class="note" style="margin:0">Works best on product shots with an even background. Shadows turn into soft dark shadows, so they look right on dark pages.</p>
+        <p class="note" style="margin:0">Works best on product shots with an even background. Dark product on a dark background? Use <strong>Shape</strong> for boxes, or <strong>Restore</strong>. The download is cropped to the product.</p>
       </div>
     </div>
   </main>
@@ -108,10 +137,18 @@
   </footer>
 
 
+  <script src="cutout-core.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
     const view = $("view"), vctx = view.getContext("2d");
-    let src = null, mode = "flood", bgPick = null, timer;
+    let src = null, det = null, bgPick = null, mode = "flood", shadows = "remove", tool = "pick";
+    let edits = null, shape = [], shapeOpen = [], history = [], result = null, timer, frame = 0;
+    const HINTS = {
+      pick: "Click the photo to pick the background colour yourself.",
+      erase: "Paint over leftovers to remove them.",
+      restore: "Paint over parts of the product that were cut by mistake.",
+      shape: "Click each corner of the product. Click the first point again (or press Enter) to close the shape. Esc starts over.",
+    };
 
     function load(file) {
       if (!file || !file.type.startsWith("image/")) return;
@@ -122,82 +159,128 @@
         c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
         src = c.getContext("2d").getImageData(0, 0, c.width, c.height);
-        bgPick = null; URL.revokeObjectURL(img.src);
+        bgPick = null; edits = new Uint8Array(c.width * c.height); shape = []; shapeOpen = []; history = [];
+        URL.revokeObjectURL(img.src);
         $("empty").hidden = true; view.hidden = false;
-        run();
+        view.width = c.width; view.height = c.height;
+        redetect();
       };
       img.src = URL.createObjectURL(file);
     }
 
-    function run() {
+    // the slow step: only when background, tolerance or mode change
+    function redetect() {
       if (!src) return;
-      const W = src.width, H = src.height, inp = src.data;
-      const px = new Uint8ClampedArray(inp);
-      const tol = +$("tol").value;
-      let bg = bgPick;
-      if (!bg) {
-        const rs = [], gs = [], bs = [];
-        const smp = (x, y) => { const i = (y * W + x) * 4; rs.push(inp[i]); gs.push(inp[i + 1]); bs.push(inp[i + 2]); };
-        for (let x = 0; x < W; x += 2) { smp(x, 0); smp(x, H - 1); }
-        for (let y = 0; y < H; y += 2) { smp(0, y); smp(W - 1, y); }
-        const med = (a) => a.sort((m, n) => m - n)[a.length >> 1];
-        bg = [med(rs), med(gs), med(bs)];
-      }
-      $("bg-swatch").style.background = "rgb(" + bg + ")";
-      $("bg-v").textContent = (bgPick ? "picked " : "auto ") + bg.join(",");
-      const dist = (i) => Math.max(Math.abs(inp[i] - bg[0]), Math.abs(inp[i + 1] - bg[1]), Math.abs(inp[i + 2] - bg[2]));
-
-      // flood fill from the edges through background-coloured pixels
-      const limit = mode === "white" ? tol : tol + 64, seen = new Uint8Array(W * H), stack = [];
-      const push = (k) => { if (!seen[k] && dist(k * 4) <= limit) { seen[k] = 1; stack.push(k); } };
-      for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x); }
-      for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1); }
-      while (stack.length) {
-        const k = stack.pop(), x = k % W;
-        if (x > 0) push(k - 1); if (x < W - 1) push(k + 1);
-        if (k >= W) push(k - W); if (k < W * (H - 1)) push(k + W);
-      }
-      // gaps inside the product, if they are big enough to be background
-      if (mode === "holes") {
-        const comp = new Uint8Array(W * H), min = Math.max(200, (W * H) / 2000);
-        for (let s0 = 0; s0 < W * H; s0++) {
-          if (seen[s0] || comp[s0] || dist(s0 * 4) > limit) continue;
-          const list = [s0]; comp[s0] = 1;
-          for (let n = 0; n < list.length; n++) {
-            const k = list[n], x = k % W;
-            for (const nk of [x > 0 ? k - 1 : -1, x < W - 1 ? k + 1 : -1, k >= W ? k - W : -1, k < W * (H - 1) ? k + W : -1])
-              if (nk >= 0 && !seen[nk] && !comp[nk] && dist(nk * 4) <= limit) { comp[nk] = 1; list.push(nk); }
-          }
-          if (list.length >= min) for (const k of list) seen[k] = 1;
-        }
-      }
-      // background goes transparent; shadows become soft black
-      let x0 = W, y0 = H, x1 = -1, y1 = -1;
-      for (let k = 0; k < W * H; k++) {
-        const i = k * 4;
-        if (seen[k]) {
-          const dd = dist(i);
-          const a = mode === "white" || dd <= tol ? 0 : Math.min(1, ((dd - tol) / 255) * 6.4);
-          px[i] = px[i + 1] = px[i + 2] = 0; px[i + 3] = Math.round(a * 153);
-        } else { const x = k % W, y = (k / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      }
-      if (x1 < 0) { x0 = 0; y0 = 0; x1 = W - 1; y1 = H - 1; }
-      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04);
-      x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
-      const full = document.createElement("canvas"); full.width = W; full.height = H;
-      full.getContext("2d").putImageData(new ImageData(px, W, H), 0, 0);
-      view.width = x1 - x0 + 1; view.height = y1 - y0 + 1;
+      det = Cutout.detect(src, { bg: bgPick, tol: +$("tol").value, mode });
+      $("bg-swatch").style.background = "rgb(" + det.bg + ")";
+      $("bg-v").textContent = (bgPick ? "picked " : "auto ") + det.bg.join(",");
+      render();
+    }
+    function render() {
+      if (!det) return;
+      result = Cutout.compose(src, det, { shadows, specks: $("specks").checked, smooth: +$("smooth").value, shape: shape.length ? shape : null, edits });
       vctx.clearRect(0, 0, view.width, view.height);
-      vctx.drawImage(full, x0, y0, view.width, view.height, 0, 0, view.width, view.height);
-      view.dataset.x0 = x0; view.dataset.y0 = y0;
-      view.toBlob((b) => {
+      vctx.drawImage(result.canvas, 0, 0);
+      drawShape();
+      clearTimeout(timer); timer = setTimeout(exportPng, 300);
+    }
+    const later = (fn) => { clearTimeout(later.t); later.t = setTimeout(fn, 120); };
+    const soon = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; render(); }); };
+
+    // the outline being drawn, and the finished one while the Shape tool is on
+    function drawShape() {
+      const pts = shapeOpen.length ? shapeOpen : tool === "shape" ? shape : [];
+      if (!pts.length) return;
+      const k = view.width / view.getBoundingClientRect().width || 1;
+      vctx.save(); vctx.strokeStyle = "#ff9cc2"; vctx.fillStyle = "#ff9cc2"; vctx.lineWidth = 2 * k;
+      vctx.beginPath(); pts.forEach(([x, y], i) => (i ? vctx.lineTo(x, y) : vctx.moveTo(x, y)));
+      if (!shapeOpen.length) vctx.closePath();
+      vctx.stroke();
+      for (const [x, y] of pts) { vctx.beginPath(); vctx.arc(x, y, 4 * k, 0, 7); vctx.fill(); }
+      vctx.restore();
+    }
+
+    function exportPng() {
+      if (!result) return;
+      Cutout.cropped(result).toBlob((b) => {
         const a = $("dl");
         if (a.href) URL.revokeObjectURL(a.href);
         a.href = URL.createObjectURL(b);
         a.removeAttribute("aria-disabled"); a.style.pointerEvents = ""; a.style.opacity = "";
       }, "image/png");
     }
-    const later = () => { clearTimeout(timer); timer = setTimeout(run, 120); };
+
+    // undo keeps the last 20 hand edits (brush strokes and shapes)
+    const save = () => { history.push({ edits: edits.slice(), shape: shape.slice() }); if (history.length > 20) history.shift(); };
+    function undo() {
+      if (shapeOpen.length) { shapeOpen.pop(); render(); return; }
+      const h = history.pop(); if (!h) return;
+      edits = h.edits; shape = h.shape; render();
+    }
+
+    // ---- pointer: pick, brush, shape
+    const at = (e) => {
+      const r = view.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * view.width, (e.clientY - r.top) / r.height * view.height, view.width / r.width];
+    };
+    function paint(x, y, k) {
+      const rad = (+$("brush").value / 2) * k, v = tool === "erase" ? 1 : 2, W = src.width, H = src.height;
+      for (let yy = Math.max(0, y - rad | 0); yy <= Math.min(H - 1, y + rad); yy++)
+        for (let xx = Math.max(0, x - rad | 0); xx <= Math.min(W - 1, x + rad); xx++)
+          if ((xx - x) ** 2 + (yy - y) ** 2 <= rad * rad) edits[yy * W + xx] = v;
+    }
+    let painting = false, last = null;
+    view.addEventListener("pointerdown", (e) => {
+      if (!src) return;
+      const [x, y, k] = at(e);
+      if (tool === "pick") {
+        const i = ((y | 0) * src.width + (x | 0)) * 4;
+        bgPick = [src.data[i], src.data[i + 1], src.data[i + 2]];
+        redetect();
+      } else if (tool === "shape") {
+        const first = shapeOpen[0];
+        if (first && shapeOpen.length >= 3 && Math.hypot(x - first[0], y - first[1]) < 14 * k) closeShape();
+        else { shapeOpen.push([x, y]); render(); }
+      } else {
+        save(); painting = true; last = [x, y]; view.setPointerCapture(e.pointerId);
+        paint(x, y, k); soon();
+      }
+    });
+    view.addEventListener("pointermove", (e) => {
+      if (!painting) return;
+      const [x, y, k] = at(e), steps = Math.ceil(Math.hypot(x - last[0], y - last[1]) / Math.max(1, +$("brush").value * k / 4));
+      for (let s = 1; s <= steps; s++) paint(last[0] + (x - last[0]) * s / steps, last[1] + (y - last[1]) * s / steps, k);
+      last = [x, y]; soon();
+    });
+    const stop = () => { painting = false; };
+    view.addEventListener("pointerup", stop); view.addEventListener("pointercancel", stop);
+    function closeShape() { if (shapeOpen.length < 3) return; save(); shape = shapeOpen; shapeOpen = []; render(); }
+
+    addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); undo(); }
+      else if (e.key === "Enter" && shapeOpen.length) closeShape();
+      else if (e.key === "Escape" && shapeOpen.length) { shapeOpen = []; render(); }
+    });
+
+    // ---- controls
+    const seg = (id, fn) => $(id).addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      for (const x of $(id).children) x.setAttribute("aria-pressed", String(x === b));
+      fn(b.dataset.v ?? b.dataset.mode ?? b.dataset.bg);
+    });
+    seg("mode", (v) => { mode = v; later(redetect); });
+    seg("shadows", (v) => { shadows = v; render(); });
+    seg("tool", (v) => {
+      tool = v; view.className = v; $("brush-f").hidden = !(v === "erase" || v === "restore");
+      $("tool-hint").textContent = HINTS[v]; if (v !== "shape") shapeOpen = []; render();
+    });
+    seg("view-bg", (v) => { stage.className = "stage" + (v ? " " + v : ""); });
+    $("tol").addEventListener("input", () => { $("tol-v").textContent = $("tol").value; later(redetect); });
+    $("smooth").addEventListener("input", () => { $("smooth-v").textContent = $("smooth").value + " px"; later(render); });
+    $("brush").addEventListener("input", () => { $("brush-v").textContent = $("brush").value + " px"; });
+    $("specks").addEventListener("change", render);
+    $("undo").addEventListener("click", undo);
+    $("reset").addEventListener("click", () => { if (!src) return; save(); edits = new Uint8Array(src.width * src.height); shape = []; shapeOpen = []; render(); });
 
     $("file").addEventListener("change", (e) => load(e.target.files[0]));
     const stage = $("stage");
@@ -205,28 +288,6 @@
     stage.addEventListener("dragleave", () => stage.classList.remove("drag"));
     stage.addEventListener("drop", (e) => { e.preventDefault(); stage.classList.remove("drag"); load(e.dataTransfer.files[0]); });
     addEventListener("paste", (e) => { const f = [...e.clipboardData.files][0]; if (f) load(f); });
-    $("tol").addEventListener("input", () => { $("tol-v").textContent = $("tol").value; later(); });
-    $("mode").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      mode = b.dataset.mode;
-      for (const x of $("mode").children) x.setAttribute("aria-pressed", String(x === b));
-      later();
-    });
-    $("view-bg").addEventListener("click", (e) => {
-      const b = e.target.closest("button"); if (!b) return;
-      stage.className = "stage" + (b.dataset.bg ? " " + b.dataset.bg : "");
-      for (const x of $("view-bg").children) x.setAttribute("aria-pressed", String(x === b));
-    });
-    // pick the background colour from the original photo
-    view.addEventListener("click", (e) => {
-      if (!src) return;
-      const r = view.getBoundingClientRect();
-      const x = Math.floor(((e.clientX - r.left) / r.width) * view.width) + +view.dataset.x0;
-      const y = Math.floor(((e.clientY - r.top) / r.height) * view.height) + +view.dataset.y0;
-      const i = (y * src.width + x) * 4;
-      bgPick = [src.data[i], src.data[i + 1], src.data[i + 2]];
-      run();
-    });
   </script>
   <script src="palette.js" defer></script>
 </body>
