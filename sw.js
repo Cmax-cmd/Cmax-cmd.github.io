@@ -6,7 +6,7 @@ const CACHE = "cmax-v1";
 const PRECACHE = [
   "/", "/setup.html", "/projects.html", "/now.html", "/sakura.html",
   "/keyboard.html", "/mouse.html", "/cutout.html", "/ascii-cam.html", "/hall-effect.html", "/ascii-pc.html",
-  "/home.css", "/palette.js", "/ascii-cover.js", "/gear.js", "/favicon.svg", "/404.html",
+  "/home.css", "/palette.js", "/ascii-cover.js", "/cutout-core.js", "/gear.js", "/favicon.svg", "/404.html",
 ];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
