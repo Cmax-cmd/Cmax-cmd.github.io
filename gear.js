@@ -1,10 +1,9 @@
 // ============================================================
 //  YOUR GEAR — edit this file only. Everything else reads it.
 // ============================================================
-//  type   : which 3D model to show. One of:
-//           keyboard, mouse, mousepad, iem, headset, mic, monitor,
-//           pc, speakers, controller, webcam, wheel, pedals, chair
-//  images : photos for the card: [{ src: "img/x.webp", credit: "Maker" }]. Empty = placeholder icon.
+//  id     : short name, also the link anchor (setup.html#mouse).
+//  images : official product photos: [{ src: "img/x.webp", credit: "Maker" }].
+//           Empty = an ASCII drawing if there is one for this id.
 //  link   : product page, optional.
 //  specs  : any label/value pairs you like, shown in the card.
 // ============================================================
@@ -18,7 +17,6 @@ export const owner = {
 export const gear = [
   {
     id: "monitor",
-    type: "monitor",
     category: "Monitor",
     name: "ASUS ROG Strix OLED XG27ACDNG",
     specs: { Size: '26.5"', Panel: "QD-OLED", Resolution: "2560 × 1440", Refresh: "360 Hz", Response: "0.03 ms GtG", "HDR peak": "1000 nits" },
@@ -30,7 +28,6 @@ export const gear = [
   },
   {
     id: "keyboard",
-    type: "keyboard",
     category: "Keyboard",
     name: "SU75 Pro",
     specs: { Layout: "75% with RGB knob", Switches: "Hall effect (magnetic)", Lighting: "Per-key RGB" },
@@ -42,7 +39,6 @@ export const gear = [
   },
   {
     id: "mouse",
-    type: "mouse",
     category: "Mouse",
     name: "WLmouse Beast X Pro",
     specs: { Weight: "39 g", Sensor: "PixArt PAW3950 HS", DPI: "up to 30,000", Polling: "up to 8000 Hz (wireless)", Shell: "Open-frame" },
@@ -55,11 +51,8 @@ export const gear = [
   },
   {
     id: "mousepad",
-    type: "mousepad",
     category: "Mousepad",
     name: "Artisan FX Type-99 (L)",
-    size: [0.42, 0.33],
-    logo: "FX TYPE-99",
     specs: { Size: "420 × 330 mm", Thickness: "~4 mm", "Made in": "Japan" },
     note: "I'm a big Artisan fan, and this pad is why.",
     images: [
@@ -69,10 +62,8 @@ export const gear = [
   },
   {
     id: "iem",
-    type: "iem",
     category: "IEMs",
     name: "TRUTHEAR x Crinacle ZERO:RED",
-    plugged: true, // cable runs to the monitor headphone jack
     specs: { Drivers: "Dual dynamic (10 mm + 7.8 mm)", Impedance: "17.5 Ω", Connector: "0.78 mm 2-pin", Plug: "3.5 mm" },
     note: "My second pair of these. I've been using this exact model for about four years.",
     images: [
@@ -82,7 +73,6 @@ export const gear = [
   },
   {
     id: "mic",
-    type: "mic",
     category: "Microphone",
     name: "FIFINE AmpliGame AM8 + boom arm",
     specs: { Type: "Dynamic", Pattern: "Cardioid", Outputs: "USB-C + XLR", Response: "50 Hz – 16 kHz", Lighting: "RGB" },
@@ -94,7 +84,6 @@ export const gear = [
   },
   {
     id: "pc",
-    type: "pc",
     category: "PC",
     name: "All-white Ryzen 7800X3D build",
     specs: {
@@ -119,7 +108,6 @@ export const gear = [
   },
   {
     id: "controller",
-    type: "controller",
     category: "Controller",
     name: "Sony DualSense",
     specs: { Color: "Black", Features: "Haptics, adaptive triggers", Connection: "USB-C / Bluetooth" },
@@ -131,7 +119,6 @@ export const gear = [
   },
   {
     id: "wheel",
-    type: "wheel",
     category: "Sim racing",
     name: "MOZA R5 + ES wheel",
     specs: { Base: "MOZA R5 direct drive", Torque: "5.5 Nm", Wheel: "MOZA ES", Use: "Forza" },
@@ -143,7 +130,6 @@ export const gear = [
   },
   {
     id: "pedals",
-    type: "pedals",
     category: "Sim racing",
     name: "MOZA SR-P Lite pedals",
     specs: { Pedals: "Throttle + brake", Place: "Under the desk" },
@@ -155,7 +141,6 @@ export const gear = [
   },
   {
     id: "chair",
-    type: "chair",
     category: "Chair",
     name: "derStuhl Offnet GH",
     specs: { Colour: "Black", Back: "Mesh", "Seat height": "44–54 cm", "Max load": "130 kg" },

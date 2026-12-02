@@ -1,9 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
+  <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="description" content="A 3D ASCII cherry tree that builds itself under a full moon, blooms and turns while petals swirl around it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Sakura" />
+  <meta property="og:description" content="A 3D ASCII cherry tree that builds itself under a full moon, blooms and turns while petals swirl around it." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/sakura.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#04030a" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <title>Cmax — Sakura</title>
@@ -34,7 +40,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
   padding-block:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-bottom,0px));
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .bare .ui,.bare .vignette{display:none}
-.bare body{background:transparent}
+/* see-through only when embedded in another page, like the homepage hero */
+.framed body{background:transparent}
 .cap{display:flex;gap:14px;align-items:center}
 .kanji{font-family:var(--kanji);font-weight:600;font-size:46px;line-height:1;color:var(--petal);text-shadow:0 0 22px rgba(255,156,194,.6)}
 .name{font-style:italic;font-size:13px}
@@ -77,6 +84,7 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
 <script>
 (() => {
 if (location.hash === '#bare') document.documentElement.classList.add('bare');
+if (location.hash === '#bare' && window.parent !== window) document.documentElement.classList.add('framed');
 const main = document.getElementById('c'), glow = document.getElementById('g');
 const ctx = main.getContext('2d'), gctx = glow.getContext('2d');
 const statusEl = document.getElementById('status'), metaEl = document.getElementById('meta');
@@ -389,7 +397,11 @@ function setStatus(now, st){
   statusEl.innerHTML = s;
 }
 
+// skip the work while the tree is scrolled out of view (it sits in the homepage hero)
+let onScreen = true;
+if ('IntersectionObserver' in window) new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }).observe(main);
 function loop(now){
+  if (!onScreen) { last = now; requestAnimationFrame(loop); return; }
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now; t = (now - t0) / 1000;
   update(dt);
@@ -431,6 +443,9 @@ addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { siz
 function start(){
   size(); gen();
   t0 = last = performance.now();
+  // ?at=30 starts 30 s in, fully grown (for link previews and screenshots)
+  const at = parseFloat(new URLSearchParams(location.search).get('at'));
+  if (at > 0) t0 -= at * 1000;
   if (reduce) t0 -= (bloomEnd + 1) * 1000;
   requestAnimationFrame(loop);
 }
