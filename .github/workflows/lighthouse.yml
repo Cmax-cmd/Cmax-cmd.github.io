@@ -1,0 +1,60 @@
+# Once a week, measure the live site with Lighthouse (phone settings) and save the scores
+# to data/lighthouse.json. The Making of page shows them.
+name: Lighthouse scores
+
+on:
+  schedule:
+    - cron: "40 6 * * 1"   # Mondays 06:40 UTC
+  workflow_dispatch:
+  push:                    # and when this check itself changes
+    branches: [main]
+    paths: [".github/workflows/lighthouse.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Give GitHub Pages time to publish a fresh push
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: Measure
+        run: |
+          export CHROME_PATH="$(which google-chrome)"
+          mkdir -p lh
+          for page in "" setup.html now.html; do
+            name="${page:-index.html}"
+            npx --yes lighthouse@12 "https://cmax-cmd.github.io/$page" --quiet \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox" \
+              --output=json --output-path="lh/$name.json" || echo "::warning::Lighthouse failed on $name"
+          done
+      - name: Save scores
+        run: |
+          node -e '
+            const fs = require("fs");
+            const pages = fs.readdirSync("lh").map((f) => {
+              const r = JSON.parse(fs.readFileSync("lh/" + f));
+              const s = (k) => Math.round(r.categories[k].score * 100);
+              return { page: f.replace(/\.json$/, ""), performance: s("performance"), accessibility: s("accessibility"), bestPractices: s("best-practices"), seo: s("seo") };
+            });
+            if (!pages.length) process.exit(1);
+            fs.mkdirSync("data", { recursive: true });
+            fs.writeFileSync("data/lighthouse.json", JSON.stringify({ updated: new Date().toISOString(), pages }, null, 2) + "\n");
+            console.log(pages);
+          '
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/lighthouse.json
+          if git diff --cached --quiet; then echo "No change"; else
+            git commit -m "Update Lighthouse scores"
+            git pull --rebase && git push   # the daily feed may have pushed in the meantime
+          fi

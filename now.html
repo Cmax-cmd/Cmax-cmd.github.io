@@ -12,6 +12,8 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -48,7 +50,7 @@
     <div class="prose">
       <h2>Building</h2>
       <ul>
-        <li><strong>This site.</strong> It is becoming a home for my <a href="projects.html">projects</a>: a keyboard tester, a mouse lab, a photo cutter and two ASCII pieces.</li>
+        <li><strong>This site.</strong> It is becoming a home for my <a href="projects.html">projects</a>: tools for keyboards, mice and photos, an ASCII camera, a seasonal ASCII sakura, and pages that show what I'm listening to and playing as it happens.</li>
         <li><strong>The invoice automation goes live.</strong> All of 2026 ran through it in test mode. Once the accountant has checked the rules, it starts filing for real. <a href="project-invoices.html">Case study</a>.</li>
       </ul>
 
@@ -69,6 +71,7 @@
           <figure class="cover" id="cover" hidden>
             <div class="cover-bar mono"><span class="cover-state" id="cover-state">Last played</span><span class="cover-file" id="cover-file">cover.txt</span></div>
             <canvas id="cover-art" role="img"></canvas>
+            <div class="cover-progress" id="cover-progress" hidden><span></span></div>
             <div class="cover-controls">
               <label class="cover-detail mono">Detail <input id="cover-detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="cover-detail-v">56</span></label>
               <div class="cover-style" id="cover-style" role="group" aria-label="Style">
@@ -84,7 +87,7 @@
         <p class="lately-more mono"><a href="listening.html">Album wall →</a><a href="gaming.html">My games →</a></p>
       </section>
 
-      <p class="note">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>: a snapshot of what I'm focused on. The "Lately" part updates itself every day.</p>
+      <p class="note">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>: a snapshot of what I'm focused on. "Lately" updates itself every morning, and while I'm listening to music or in a game it shows that live.</p>
     </div>
   </main>
   <script src="ascii-cover.js"></script>
@@ -139,27 +142,42 @@
       document.getElementById("lately").hidden = false;
     }).catch(() => {}).finally(pollLive);
 
-    // ---- live: a Cloudflare Worker (cmax-now) asks Spotify what's playing right now
+    // ---- live: a Cloudflare Worker (cmax-now) asks Spotify and Steam what's on right now
     const LIVE = "https://cmax-now.cristiancrismari2000.workers.dev/";
+    const newLi = (where) => { const el = document.createElement("li"); el.append(document.createElement("strong"), ""); document.getElementById("lately-list")[where](el); return el; };
+    let gameLi = null, prog = null; // prog: { at, pos, len } for the bar under the cover
     function setLive(on) {
       liveOn = on;
       const s = document.getElementById("cover-state");
       s.textContent = on ? "● Playing now" : "Last played";
       s.classList.toggle("live", on);
       if (songLi) songLi.firstChild.textContent = on ? "Playing now:" : "Last song:";
+      document.getElementById("cover-progress").hidden = !on;
+      if (!on) prog = null;
     }
+    (function tick() { // the bar runs on between polls, so it moves smoothly
+      if (prog) document.querySelector("#cover-progress span").style.width = Math.min(100, (prog.pos + Date.now() - prog.at) / prog.len * 100) + "%";
+      setTimeout(tick, 1000);
+    })();
     function pollLive() {
       if (document.hidden) return setTimeout(pollLive, 30000);
       fetch(LIVE).then((r) => (r.ok ? r.json() : null)).then((n) => {
-        if (n?.playing && n.title) {
-          if (!songLi) { const el = document.createElement("li"); el.append(document.createElement("strong"), ""); document.getElementById("lately-list").append(el); songLi = el; }
+        if (!n) return;
+        if (n.game) {
+          gameLi ??= newLi("prepend");
+          gameLi.firstChild.textContent = "In game now:"; gameLi.lastChild.textContent = " " + n.game.name + ".";
+          gameLi.classList.add("live");
+        } else if (gameLi) { gameLi.remove(); gameLi = null; }
+        if (n.playing && n.title) {
+          songLi ??= newLi("append");
           setLive(true);
           showTrack({ name: n.title, artist: n.artist, album: n.album, cover: n.cover, url: n.url });
-          document.getElementById("lately").hidden = false;
+          if (n.duration) prog = { at: Date.now(), pos: n.progress || 0, len: n.duration };
         } else if (liveOn) {
           setLive(false);
           if (dailyTrack) showTrack(dailyTrack);
         }
+        if (n.game || liveOn) document.getElementById("lately").hidden = false;
       }).catch(() => {}).finally(() => setTimeout(pollLive, 30000));
     }
   </script>

@@ -1,5 +1,7 @@
 // On every page: Ctrl+K / ⌘K opens a quick search to jump anywhere,
-// and the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) starts a petal storm.
+// the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) starts a petal storm,
+// a "♪ now playing" line shows above the footer while I'm listening or in a game,
+// and sw.js is registered so the site can be installed and the tools work offline.
 (() => {
   const PAGES = [
     ["Home", "./", "start index"],
@@ -118,4 +120,31 @@
       if (age < 7) requestAnimationFrame(frame); else cv.remove();
     })(t0);
   }
+
+  // ---- live line: what's playing on Spotify / open on Steam, from the cmax-now Worker.
+  // The Now page polls on its own (it shows much more), so it's skipped there, and so are footer-less pages like the sakura.
+  // Other pages can listen for the "cmax-live" event (the games page does).
+  const LIVE = "https://cmax-now.cristiancrismari2000.workers.dev/";
+  const footer = document.querySelector(".footer");
+  if (footer && !document.getElementById("cover")) (function poll() {
+    if (document.hidden) return setTimeout(poll, 60000);
+    fetch(LIVE).then((r) => (r.ok ? r.json() : null)).then((n) => {
+      if (!n) return;
+      dispatchEvent(new CustomEvent("cmax-live", { detail: n }));
+      let line = footer.querySelector(".live-line");
+      const parts = [];
+      if (n.playing && n.title) parts.push(["♪ ", n.title + " · " + n.artist]);
+      if (n.game) parts.push(["● in ", n.game.name]);
+      if (!parts.length) { line?.remove(); return; }
+      if (!line) { line = document.createElement("p"); line.className = "mono live-line"; footer.prepend(line); }
+      line.textContent = "";
+      parts.forEach(([pre, text], i) => {
+        if (i) line.append(" · ");
+        const a = document.createElement("a"); a.href = "now.html"; a.textContent = pre + text; line.append(a);
+      });
+    }).catch(() => {}).finally(() => setTimeout(poll, 60000));
+  })();
+
+  // ---- installable site: the service worker keeps pages for offline use
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
 })();
