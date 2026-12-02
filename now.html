@@ -95,7 +95,7 @@
     if (days > 45) document.getElementById("stale").hidden = false;
 
     // ---- album cover, redrawn in characters (shared renderer: ascii-cover.js)
-    let songLi = null, coverImg = null, shownCover = "";
+    let songLi = null, coverImg = null, shownCover = "", dailyTrack = null, liveOn = false;
     let { detail, style } = AsciiCover.prefs();
     const cv = document.getElementById("cover-art");
     const redraw = (animate) => coverImg && AsciiCover.draw(cv, coverImg, { size: 320, detail, style, animate });
@@ -133,12 +133,35 @@
       const li = (label, text) => { const el = document.createElement("li"); const b = document.createElement("strong"); b.textContent = label; el.append(b, " " + text); list.append(el); };
       if (d.playing?.length) li("Played:", d.playing.map((g) => g.name + (g.hours ? " (" + g.hours + " h)" : "")).join(", ") + " in the last two weeks.");
       if (d.listening?.topArtists?.length) li("Listening to:", d.listening.topArtists.join(", ") + (d.listening.period === "month" ? " lately." : " this week."));
-      if (d.listening?.lastTrack) { li("Last song:", ""); songLi = list.lastElementChild; showTrack(d.listening.lastTrack); }
+      if (d.listening?.lastTrack) { li("Last song:", ""); songLi = list.lastElementChild; dailyTrack = d.listening.lastTrack; showTrack(dailyTrack); }
       if (!list.children.length) return;
       document.getElementById("lately-note").textContent = "Last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
       document.getElementById("lately").hidden = false;
+    }).catch(() => {}).finally(pollLive);
 
-    }).catch(() => {});
+    // ---- live: a Cloudflare Worker (cmax-now) asks Spotify what's playing right now
+    const LIVE = "https://cmax-now.cristiancrismari2000.workers.dev/";
+    function setLive(on) {
+      liveOn = on;
+      const s = document.getElementById("cover-state");
+      s.textContent = on ? "● Playing now" : "Last played";
+      s.classList.toggle("live", on);
+      if (songLi) songLi.firstChild.textContent = on ? "Playing now:" : "Last song:";
+    }
+    function pollLive() {
+      if (document.hidden) return setTimeout(pollLive, 30000);
+      fetch(LIVE).then((r) => (r.ok ? r.json() : null)).then((n) => {
+        if (n?.playing && n.title) {
+          if (!songLi) { const el = document.createElement("li"); el.append(document.createElement("strong"), ""); document.getElementById("lately-list").append(el); songLi = el; }
+          setLive(true);
+          showTrack({ name: n.title, artist: n.artist, album: n.album, cover: n.cover, url: n.url });
+          document.getElementById("lately").hidden = false;
+        } else if (liveOn) {
+          setLive(false);
+          if (dailyTrack) showTrack(dailyTrack);
+        }
+      }).catch(() => {}).finally(() => setTimeout(pollLive, 30000));
+    }
   </script>
   <footer class="footer">
     <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
