@@ -48,7 +48,12 @@ if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.
         "content-type": "application/x-www-form-urlencoded",
       },
       body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: env.SPOTIFY_REFRESH_TOKEN }),
-    }).then((r) => (r.ok ? r.json() : Promise.reject(new Error("token answered " + r.status))));
+    }).then(async (r) => {
+      if (r.ok) return r.json();
+      // Spotify's reason, e.g. invalid_client or invalid_grant (never contains the secrets)
+      const why = await r.json().catch(() => ({}));
+      throw new Error(`token answered ${r.status}: ${why.error ?? "?"} ${why.error_description ?? ""}`.trim());
+    });
     const api = (path) => fetch("https://api.spotify.com/v1" + path, { headers: { authorization: "Bearer " + tok.access_token } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(path + " answered " + r.status))));
     const top = await api("/me/top/artists?time_range=short_term&limit=3");
