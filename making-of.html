@@ -56,10 +56,11 @@
     </header>
 
     <div class="stats">
-      <div class="stat"><span class="num">15</span><span class="lbl">pages</span></div>
+      <div class="stat"><span class="num">17</span><span class="lbl">pages</span></div>
       <div class="stat"><span class="num">~3,500</span><span class="lbl">lines of HTML, CSS and JS</span></div>
       <div class="stat"><span class="num">0</span><span class="lbl">frameworks or build tools</span></div>
       <div class="stat"><span class="num">34 KB</span><span class="lbl">homepage code before images</span></div>
+      <div class="stat" id="visits" hidden><span class="num" id="visits-n">—</span><span class="lbl">visits so far, counted by GoatCounter</span></div>
     </div>
 
     <div class="prose">
@@ -86,6 +87,8 @@
       <h2>Things that run by themselves</h2>
       <ul>
         <li><strong>Lately, on the Now page:</strong> a <a href="https://github.com/features/actions" target="_blank" rel="noopener">GitHub Action</a> wakes up every morning, asks the Steam and Spotify APIs what I've been playing and listening to, and saves it to the repo only when something changed.</li>
+        <li><strong>The sakura</strong> follows the calendar (blossom, leaves, autumn colours, snow), its moon is tonight's real moon phase, and the sky follows your clock from dawn to night.</li>
+        <li><strong>The album wall and my games page</strong> come from the same morning update, from Spotify and Steam.</li>
         <li><strong>The changelog</strong> reads this repo's history live from the GitHub API whenever you open it.</li>
         <li><strong>A monthly reminder</strong> from a scheduled Claude routine nudges me on my phone to update the <a href="now.html">Now page</a>.</li>
       </ul>
@@ -108,7 +111,16 @@
     </div>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
+  <script>
+    // public visitor total from GoatCounter; stays hidden until "visitor counts on your website" is allowed there
+    fetch("https://cmax-cmd.goatcounter.com/counter/TOTAL.json").then((r) => (r.ok ? r.json() : null)).then((j) => {
+      if (!j?.count) return;
+      document.getElementById("visits-n").textContent = j.count;
+      document.getElementById("visits").hidden = false;
+    }).catch(() => {});
+  </script>
+  <script src="palette.js" defer></script>
 </body>
 </html>

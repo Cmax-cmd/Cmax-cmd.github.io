@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Album wall</title>
+  <meta name="description" content="My most played albums of the last month, from Spotify, redrawn in characters. Updated every morning." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Album wall" />
+  <meta property="og:description" content="My most played albums of the last month, from Spotify, redrawn in characters. Updated every morning." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/listening.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="making-of.html">Making of</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+  <main>
+    <header class="page-head">
+      <p class="kicker mono">// listening</p>
+      <h1>Album wall</h1>
+      <p class="lede">The albums I've played most over the last month, straight from Spotify and redrawn in characters. It updates itself every morning.</p>
+    </header>
+
+    <div class="wall-controls">
+      <label class="cover-detail mono">Detail <input id="detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="detail-v">56</span></label>
+      <div class="cover-style" id="style" role="group" aria-label="Style">
+        <button type="button" data-style="color" aria-pressed="true">Color</button>
+        <button type="button" data-style="mono" aria-pressed="false">Mono</button>
+        <button type="button" data-style="sakura" aria-pressed="false">Sakura</button>
+      </div>
+    </div>
+
+    <div class="wall" id="wall"></div>
+    <p class="note" id="wall-note">Loading albums…</p>
+  </main>
+  <footer class="footer">
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+  </footer>
+
+  <script src="ascii-cover.js"></script>
+  <script>
+    let { detail, style } = AsciiCover.prefs();
+    const tiles = []; // { canvas, img }
+    const drawAll = (animate) => tiles.forEach((t) => t.img && AsciiCover.draw(t.canvas, t.img, { size: 240, detail, style, animate }));
+
+    const detailEl = document.getElementById("detail"), styleEl = document.getElementById("style");
+    detailEl.value = detail; document.getElementById("detail-v").textContent = detail;
+    for (const b of styleEl.children) b.setAttribute("aria-pressed", String(b.dataset.style === style));
+    detailEl.addEventListener("input", () => {
+      detail = +detailEl.value; document.getElementById("detail-v").textContent = detail;
+      AsciiCover.savePrefs({ detail, style }); drawAll(false);
+    });
+    styleEl.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      style = b.dataset.style;
+      for (const x of styleEl.children) x.setAttribute("aria-pressed", String(x === b));
+      AsciiCover.savePrefs({ detail, style }); drawAll(false);
+    });
+
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    fetch("data/now.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const albums = d?.listening?.topAlbums ?? [];
+      const note = document.getElementById("wall-note");
+      if (!albums.length) { note.textContent = "The wall fills in after the next morning update."; return; }
+      note.textContent = "From my Spotify top tracks · last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
+      const wall = document.getElementById("wall");
+      albums.forEach((al, i) => {
+        const fig = el("figure", "tile");
+        const canvas = el("canvas");
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "Album cover of " + al.album + " by " + al.artist + ", drawn in characters");
+        const cap = el("figcaption");
+        const a = el("a"); a.append(el("span", "rank", String(i + 1).padStart(2, "0")), al.album);
+        if (al.url) { a.href = al.url; a.target = "_blank"; a.rel = "noopener"; }
+        cap.append(a, al.artist);
+        fig.append(canvas, cap);
+        wall.append(fig);
+        const tile = { canvas, img: null };
+        tiles.push(tile);
+        if (al.cover) AsciiCover.load(al.cover).then((img) => { tile.img = img; AsciiCover.draw(canvas, img, { size: 240, detail, style, animate: true }); }).catch(() => {});
+      });
+    }).catch(() => { document.getElementById("wall-note").textContent = "Couldn't load the albums right now."; });
+  </script>
+  <script src="palette.js" defer></script>
+</body>
+</html>

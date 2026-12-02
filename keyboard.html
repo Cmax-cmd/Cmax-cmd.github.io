@@ -40,7 +40,8 @@
     .key.gap { visibility: hidden; padding: 0; border: 0; }
     .key.knob { border-radius: 50%; justify-content: center; align-items: center; }
     .key.done { color: var(--text); background: #2a2029; border-color: rgba(255, 156, 194, 0.25); }
-    .key.down { color: var(--on-accent); background: var(--accent); border-color: var(--accent); transform: translateY(1px); }
+    /* pressed always wins, also over the heatmap colours */
+    .key.down { color: var(--on-accent) !important; background: var(--accent) !important; border-color: var(--accent); transform: translateY(1px); }
     .kb-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
     .log { margin: 16px 0 0; font-family: var(--mono); font-size: 13px; color: var(--text-2); min-height: 20px; }
     .missing { margin: 8px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.6; }
@@ -108,10 +109,11 @@
         <div><span class="num" id="ty-acc">—</span><span class="lbl">accuracy</span></div>
         <div><span class="num" id="ty-best">—</span><span class="lbl">your best</span></div>
       </div>
+      <p class="note" id="ty-heat"></p>
     </section>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
 
@@ -181,10 +183,31 @@
       let ok = 0; for (let i = 0; i < ty.typed.length; i++) if (ty.typed[i] === ty.text[i]) ok++;
       return { wpm: Math.round(ok / 5 / mins), acc: ty.typed.length ? Math.round((ok / ty.typed.length) * 100) : 100 };
     }
+    // ---- heatmap of the last test: brighter = pressed more, red outline = mistakes
+    const heat = new Map(), miss = new Map();
+    function clearHeat() {
+      heat.clear(); miss.clear();
+      keys.forEach((k) => { k.style.background = ""; k.style.color = ""; k.style.boxShadow = ""; });
+      $("ty-heat").textContent = "";
+    }
+    function showHeat() {
+      const max = Math.max(1, ...heat.values());
+      for (const [k, n] of heat) {
+        const a = n / max;
+        k.style.background = `rgba(255,156,194,${(0.12 + 0.75 * a).toFixed(2)})`;
+        k.style.color = a > 0.5 ? "var(--on-accent)" : "var(--text)";
+      }
+      for (const [k] of miss) k.style.boxShadow = "inset 0 0 0 2px #e5484d";
+      const worst = [...miss].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => (k.textContent || "Space") + " ×" + n);
+      $("ty-heat").textContent = heat.size
+        ? "Heatmap on the board: brighter keys were pressed more, red outlines mark mistakes." + (worst.length ? " Most missed: " + worst.join(", ") + "." : " No mistakes.")
+        : "";
+    }
     function tyStop(finished) {
       clearInterval(ty.timer); ty.armed = ty.running = false;
       $("ty-start").textContent = "Start typing test";
       if (finished) {
+        showHeat();
         const s = tyStats();
         $("ty-wpm").textContent = s.wpm; $("ty-acc").textContent = s.acc + "%";
         if (s.wpm > ty.best) { ty.best = s.wpm; try { localStorage.setItem("wpm-best", s.wpm); } catch {} $("ty-best").textContent = s.wpm; }
@@ -194,7 +217,7 @@
     $("ty-start").addEventListener("click", (e) => {
       e.currentTarget.blur();
       if (ty.armed) { tyStop(false); return; }
-      tyNew(); ty.armed = true; ty.running = false;
+      tyNew(); clearHeat(); ty.armed = true; ty.running = false;
       $("ty-time").textContent = "30"; $("ty-wpm").textContent = "—"; $("ty-acc").textContent = "—";
       $("ty-start").textContent = "Stop";
       tyRender();
@@ -212,7 +235,15 @@
         }, 200);
       }
       if (e.key === "Backspace") ty.typed = ty.typed.slice(0, -1);
-      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) ty.typed += e.key;
+      else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        // heatmap: count every press on its key, and every wrong one as a miss
+        const k = byCode.get(ALIAS[e.code] || e.code);
+        if (k) {
+          heat.set(k, (heat.get(k) || 0) + 1);
+          if (e.key !== ty.text[ty.typed.length]) miss.set(k, (miss.get(k) || 0) + 1);
+        }
+        ty.typed += e.key;
+      }
       else return;
       if (ty.typed.length >= ty.text.length) { ty.text += " " + WORDS.slice().sort(() => Math.random() - 0.5).slice(0, 30).join(" "); }
       tyRender();
@@ -240,12 +271,13 @@
     addEventListener("blur", () => { held.clear(); keys.forEach((k) => k.classList.remove("down")); render(); });
     $("reset").addEventListener("click", (e) => {
       e.currentTarget.blur();
-      held.clear(); done.clear(); peak = 0;
+      held.clear(); done.clear(); peak = 0; clearHeat();
       keys.forEach((k) => k.classList.remove("down", "done"));
       $("log").textContent = "Waiting for a key";
       render();
     });
     render();
   </script>
+  <script src="palette.js" defer></script>
 </body>
 </html>

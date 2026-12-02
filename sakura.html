@@ -81,6 +81,7 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
       <button id="regrow" type="button">Regrow<kbd>R</kbd></button>
       <button id="shake" type="button">Shake<kbd>Space</kbd></button>
       <button id="season" type="button" title="Change the season">Season<kbd>S</kbd></button>
+      <button id="share" type="button" title="Copy a link to this exact tree">Share</button>
     </div>
     <div class="status"><div>drag to spin · tap to shake</div><div id="status">building · 0%</div></div>
   </footer>
@@ -137,7 +138,32 @@ let W, H, dpr, fs, cw, ch, cols, rows, N, S;
 let zb, stamp, ck, cl, cchar, touched, fid = 0, moon = [];
 const buckets = COL.map(() => []);
 let NP, PX, PY, PZ, NX, NY, NZ, PK, PC, PT, CX, CY, CZ, CB, bloomPts, maxY, maxR, bloomEnd;
-let seed = (Math.random() * 9999) | 0;
+// a tree can be shared: sakura.html#4821 grows specimen 4821 again
+const sharedSeed = (location.hash.match(/^#(\d{1,4})$/) || [])[1];
+let seed = sharedSeed ? +sharedSeed : (Math.random() * 9999) | 0;
+
+// tonight's real moon: 0 = new, 0.5 = full (mean synodic month from a known new moon)
+const MOON = (() => {
+  const p = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % 29.530588853 + 29.530588853) % 29.530588853 / 29.530588853;
+  const name = p < 0.03 || p > 0.97 ? 'new moon' : p < 0.22 ? 'waxing crescent' : p < 0.28 ? 'first quarter' : p < 0.47 ? 'waxing gibbous'
+    : p < 0.53 ? 'full moon' : p < 0.72 ? 'waning gibbous' : p < 0.78 ? 'last quarter' : 'waning crescent';
+  return { phase: p, name };
+})();
+
+// the sky follows the visitor's clock (?time=dusk overrides): stars and moon fade by day
+const SKY = (() => {
+  const h = new Date().getHours(), asked = new URLSearchParams(location.search).get('time');
+  const name = ['dawn', 'day', 'dusk', 'night'].includes(asked) ? asked : h >= 5 && h < 8 ? 'dawn' : h >= 8 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'dusk' : 'night';
+  const looks = {
+    dawn:  { haze: '#1a2140', bg: '#05060e', glow: 'rgba(190,210,255,.08)', stars: 0.4,  moon: 0.7 },
+    day:   { haze: '#24203a', bg: '#0a0912', glow: 'rgba(230,230,255,.06)', stars: 0.12, moon: 0.45 },
+    dusk:  { haze: '#3a1322', bg: '#0a0508', glow: 'rgba(255,190,170,.09)', stars: 0.55, moon: 0.85 },
+    night: { haze: '#1d0a1b', bg: '#04030a', glow: 'rgba(255,226,236,.10)', stars: 1,    moon: 1 },
+  }[name];
+  const root = document.documentElement.style;
+  root.setProperty('--haze', looks.haze); root.setProperty('--bg', looks.bg); root.setProperty('--moonglow', looks.glow);
+  return { name, ...looks };
+})();
 let t0 = performance.now(), last = t0, t = 0, theta = 0, rotVel = 0, gust = 0;
 let petals = [], fallen = 0, spawnAcc = 0, lastStatus = 0, stars = [];
 
@@ -170,7 +196,10 @@ function size(){
       if (d2 >= 1) continue;
       let b = clamp(Math.sqrt(1 - d2) * 0.5 + 0.35 - dx * 0.12 - dy * 0.1, 0, 1);
       for (const k of craters) if ((dx - k.x) ** 2 + (dy - k.y) ** 2 < k.r * k.r) b *= 0.7;
-      moon.push({ i: gy * cols + gx, c: MOONRAMP[b * 8.99 | 0], a: 0.1 + 0.32 * b });
+      // tonight's phase: the dark side keeps only a faint earthshine
+      const xn = dx / Math.sqrt(1 - dy * dy || 1e-6), k = Math.cos(2 * Math.PI * MOON.phase);
+      const lit = MOON.phase < 0.5 ? xn > k : xn < -k;
+      moon.push(lit ? { i: gy * cols + gx, c: MOONRAMP[b * 8.99 | 0], a: 0.1 + 0.32 * b } : { i: gy * cols + gx, c: '.', a: 0.05 });
     }
 }
 function fit(){ S = Math.min((H - 150) * 0.9 / maxY, W * 0.94 / (2 * maxR)) * D; }
@@ -278,7 +307,7 @@ function gen(){
   bloomPts = [];
   for (let i = 0; i < NP; i++) if (PK[i] === 1) bloomPts.push(i);
   fit();
-  metaEl.textContent = 'specimen no. ' + String(seed).padStart(4, '0') + ' · ' + NP.toLocaleString() + ' points';
+  metaEl.textContent = 'specimen no. ' + String(seed).padStart(4, '0') + ' · ' + MOON.name + ' · ' + SKY.name;
 }
 
 function render(){
@@ -355,11 +384,11 @@ function render(){
 
   const sa = clamp(t / 2, 0, 1);
   ctx.fillStyle = '#8b8399';
-  for (const s of stars){ ctx.globalAlpha = sa * (0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph))); ctx.fillText(s.c, s.x, s.y); }
+  for (const s of stars){ ctx.globalAlpha = sa * SKY.stars * (0.12 + 0.4 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph))); ctx.fillText(s.c, s.x, s.y); }
   ctx.fillStyle = '#efe4dc';
   for (const m of moon){
     if (stamp[m.i] === fid) continue;
-    ctx.globalAlpha = sa * m.a;
+    ctx.globalAlpha = sa * SKY.moon * m.a;
     ctx.fillText(m.c, (m.i % cols + 0.5) * cw, ((m.i / cols | 0) + 0.5) * ch);
   }
   ctx.globalAlpha = 1;
@@ -450,6 +479,7 @@ function shake(){
 }
 function regrow(){
   seed = (Math.random() * 9999) | 0;
+  if (location.hash !== '#bare') history.replaceState(null, '', location.pathname + location.search + '#' + seed);
   gen();
   t0 = performance.now() - (reduce ? (bloomEnd + 1) * 1000 : 0);
 }
@@ -465,6 +495,14 @@ main.addEventListener('pointermove', e => {
 main.addEventListener('pointerup', () => { if (down && down.moved < 6) shake(); down = null; });
 main.addEventListener('pointercancel', () => { down = null; });
 document.getElementById('regrow').addEventListener('click', regrow);
+// copy a link to this exact tree (and season)
+document.getElementById('share').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  const url = location.origin + location.pathname + '?season=' + seasonName + '#' + seed;
+  try { await navigator.clipboard.writeText(url); btn.textContent = 'Link copied'; }
+  catch { btn.textContent = '#' + seed; }
+  setTimeout(() => { btn.textContent = 'Share'; }, 1800);
+});
 // cycle through the seasons; the same tree grows again in the new one
 document.getElementById('season').addEventListener('click', () => {
   applySeason(ORDER[(ORDER.indexOf(seasonName) + 1) % 4]);
@@ -494,5 +532,6 @@ const fontReady = document.fonts ? document.fonts.load('600 12px "IBM Plex Mono"
 Promise.race([fontReady, new Promise(r => setTimeout(r, 1500))]).then(start);
 })();
 </script>
+  <script src="palette.js" defer></script>
 </body>
 </html>

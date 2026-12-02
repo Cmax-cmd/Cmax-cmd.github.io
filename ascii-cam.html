@@ -87,6 +87,7 @@
         </div>
         <div class="row-btns">
           <a class="btn" id="save" download="ascii.png" aria-disabled="true" style="pointer-events:none;opacity:.5">Save image</a>
+          <a class="btn btn-solid" id="postcard" download="ascii-postcard.png" aria-disabled="true" style="pointer-events:none;opacity:.5">Save postcard</a>
           <button class="btn" id="copy" type="button" disabled>Copy text</button>
         </div>
         <p class="note" id="msg" style="margin:0" aria-live="polite"></p>
@@ -94,7 +95,7 @@
     </div>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a></p>
+    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
 
@@ -148,7 +149,7 @@
       }
       lastText = text;
       $("copy").disabled = false;
-      const a = $("save"); a.removeAttribute("aria-disabled"); a.style.pointerEvents = ""; a.style.opacity = "";
+      for (const id of ["save", "postcard"]) { const a = $(id); a.removeAttribute("aria-disabled"); a.style.pointerEvents = ""; a.style.opacity = ""; }
     }
     function loop() { if (video && !still) draw(); requestAnimationFrame(loop); }
     function show() { $("empty").hidden = true; out.hidden = false; }
@@ -197,6 +198,23 @@
       // render the current frame into the link right before the browser follows it
       $("save").href = out.toDataURL("image/png");
     });
+    // postcard: the picture in a frame, with the date and the site's address underneath
+    $("postcard").addEventListener("click", () => {
+      const pad = 48, foot = 72, w = out.width + pad * 2, h = out.height + pad * 2 + foot;
+      const pc = document.createElement("canvas"); pc.width = w; pc.height = h;
+      const g = pc.getContext("2d");
+      g.fillStyle = "#0b080c"; g.fillRect(0, 0, w, h);
+      g.drawImage(out, pad, pad);
+      g.strokeStyle = "#ff9cc2"; g.lineWidth = 2; g.strokeRect(pad - 12, pad - 12, out.width + 24, out.height + 24);
+      const y = pad + out.height + 52;
+      g.font = "600 30px 'Shippori Mincho', serif"; g.fillStyle = "#ff9cc2"; g.textBaseline = "middle";
+      g.fillText("桜", pad - 12, y);
+      g.font = "500 18px 'IBM Plex Mono', monospace"; g.fillStyle = "#f1e9ee";
+      g.fillText("cmax-cmd.github.io/ascii-cam", pad + 30, y);
+      g.textAlign = "right"; g.fillStyle = "#8f828b";
+      g.fillText(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }), w - pad + 12, y);
+      $("postcard").href = pc.toDataURL("image/png");
+    });
     $("copy").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(lastText); $("msg").textContent = "Copied. Paste it into a monospace font to see it right."; }
       catch { $("msg").textContent = "Copying was blocked by the browser."; }
@@ -204,5 +222,6 @@
     loop();
   })();
   </script>
+  <script src="palette.js" defer></script>
 </body>
 </html>

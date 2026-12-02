@@ -6,6 +6,7 @@
 //           Empty = an ASCII drawing if there is one for this id.
 //  link   : product page, optional.
 //  specs  : any label/value pairs you like, shown in the card.
+//  verdict: would I buy it again? { rebuy: "yes" | "upgrade" | "no", why: "..." }, optional.
 // ============================================================
 
 export const owner = {
@@ -21,6 +22,7 @@ export const gear = [
     name: "ASUS ROG Strix OLED XG27ACDNG",
     specs: { Size: '26.5"', Panel: "QD-OLED", Resolution: "2560 × 1440", Refresh: "360 Hz", Response: "0.03 ms GtG", "HDR peak": "1000 nits" },
     note: "One of the best things I've ever bought.",
+    verdict: { rebuy: "yes", why: "So worth it. I can't go back to non-OLED panels or anything under 360 Hz." },
     images: [
       { src: "img/monitor.webp", credit: "ASUS ROG" },
     ],
@@ -32,6 +34,7 @@ export const gear = [
     name: "SU75 Pro",
     specs: { Layout: "75% with RGB knob", Switches: "Hall effect (magnetic)", Lighting: "Per-key RGB" },
     note: "My first Hall effect keyboard. I've had it for quite a while now and I still love it.",
+    verdict: { rebuy: "upgrade", why: "I'm thinking about getting the SU75 Pro V2." },
     images: [
       { src: "img/keyboard.webp", credit: "Ktechs" },
     ],
@@ -66,6 +69,7 @@ export const gear = [
     name: "TRUTHEAR x Crinacle ZERO:RED",
     specs: { Drivers: "Dual dynamic (10 mm + 7.8 mm)", Impedance: "17.5 Ω", Connector: "0.78 mm 2-pin", Plug: "3.5 mm" },
     note: "My second pair of these. I've been using this exact model for about four years.",
+    verdict: { rebuy: "yes", why: "They fit me perfectly for what I need." },
     images: [
       { src: "img/iem.webp", credit: "TRUTHEAR" },
     ],
