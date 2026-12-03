@@ -156,7 +156,7 @@
       if (!on) prog = null;
     }
     (function tick() { // the bar runs on between polls, so it moves smoothly
-      if (prog) document.querySelector("#cover-progress span").style.width = Math.min(100, (prog.pos + Date.now() - prog.at) / prog.len * 100) + "%";
+      if (prog) document.querySelector("#cover-progress span").style.transform = `scaleX(${Math.min(1, (prog.pos + Date.now() - prog.at) / prog.len)})`;
       setTimeout(tick, 1000);
     })();
     function pollLive() {
