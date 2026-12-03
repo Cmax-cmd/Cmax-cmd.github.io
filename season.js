@@ -1,0 +1,11 @@
+// Loaded in <head> on every page, before anything paints: the accent and the tab icon follow
+// the season like the sakura does. Frosty pink in winter, warmer in autumn, the usual pink otherwise.
+(() => {
+  const m = new Date().getMonth();
+  const a = m === 11 || m < 2 ? "#f3c5dd" : m > 7 && m < 11 ? "#ffab94" : "";
+  if (!a) return;
+  document.documentElement.style.setProperty("--accent", a);
+  const icon = document.querySelector('link[rel="icon"]');
+  if (icon) icon.href = "data:image/svg+xml," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b080c"/><g transform="translate(32 33)" fill="${a}"><path id="p" d="M0 -3 C-7 -9 -8 -19 -3 -24 L0 -21 L3 -24 C8 -19 7 -9 0 -3Z"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/><circle r="4" fill="#fff4f8"/></g></svg>`);
+})();

@@ -2,11 +2,11 @@
 // Online, everything comes fresh from the network (and the copy here is refreshed);
 // the stored copy is only used when the network fails. Live data (Spotify/Steam,
 // GitHub API, visitor counts) is never stored.
-const CACHE = "cmax-v1";
+const CACHE = "cmax-v2";
 const PRECACHE = [
   "/", "/setup.html", "/projects.html", "/now.html", "/sakura.html",
   "/keyboard.html", "/mouse.html", "/cutout.html", "/ascii-cam.html", "/hall-effect.html", "/ascii-pc.html",
-  "/home.css", "/palette.js", "/ascii-cover.js", "/cutout-core.js", "/gear.js", "/favicon.svg", "/404.html",
+  "/home.css", "/palette.js", "/season.js", "/desk-map.js", "/ascii-cover.js", "/cutout-core.js", "/gear.js", "/favicon.svg", "/404.html",
 ];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
