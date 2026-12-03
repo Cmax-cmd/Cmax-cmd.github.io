@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Monitor test</title>
+  <meta name="description" content="Check a monitor in the browser: dead and stuck pixels, near-black and near-white steps, OLED uniformity and motion blur." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Monitor test" />
+  <meta property="og:description" content="Check a monitor in the browser: dead and stuck pixels, near-black and near-white steps, OLED uniformity and motion blur." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/monitor.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-monitor.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="home.css" />
+  <script src="season.js"></script>
+
+  <style>
+    .fill { position: fixed; inset: 0; z-index: 2000; cursor: none; }
+    .fill p { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); margin: 0; padding: 6px 10px; border-radius: 6px;
+      font-family: var(--mono); font-size: 12px; color: #8f828b; background: rgba(0, 0, 0, 0.6); transition: opacity 600ms var(--ease); }
+    .fill.quiet p { opacity: 0; }
+    .steps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 2px; margin-top: 8px; }
+    .steps div { aspect-ratio: 1; display: grid; place-items: end center; padding-bottom: 2px; font-family: var(--mono); font-size: 9px; color: #555; }
+    .steps.light div { color: #aaa; }
+    .track { position: relative; height: 96px; margin-top: 8px; border-radius: 8px; overflow: hidden; background: #070508; }
+    .track pre { position: absolute; top: 50%; left: 0; margin: 0; transform: translate3d(0, -50%, 0); font-family: var(--mono); font-size: 14px; line-height: 1.1; color: var(--accent); will-change: transform; }
+    .colors { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .colors button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line-strong); cursor: pointer; }
+  </style>
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="making-of.html">Making of</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <a class="crumb" href="projects.html">Projects</a>
+      <h1>Monitor test</h1>
+      <p class="lede">The checks I ran on my OLED when it arrived: pixels that don't light, how far down into black it can see, and how sharp things stay when they move.</p>
+    </header>
+    
+    <div class="tool-grid">
+      <section class="panel" aria-labelledby="px-h">
+        <h2 id="px-h">Dead pixels and uniformity</h2>
+        <p>Pick a colour to fill the whole screen. Look for dots that don't match, and on the greys for patches or burned-in shapes. Click or press → for the next colour, Esc to leave.</p>
+        <div class="colors" id="colors"></div>
+      </section>
+    
+      <section class="panel" aria-labelledby="bl-h">
+        <h2 id="bl-h">Black and white level</h2>
+        <p>Each square is one step brighter than the last. On a well set-up screen you can tell all of them apart. If the first few merge, blacks are being crushed.</p>
+        <div class="steps" id="dark"></div>
+        <div class="steps light" id="light"></div>
+      </section>
+    
+      <section class="panel" aria-labelledby="mo-h">
+        <h2 id="mo-h">Motion</h2>
+        <p>The text moves at a fixed speed. The sharper it stays, the less blur the screen adds. Faster screens keep the characters readable.</p>
+        <div class="seg" id="speed" role="group" aria-label="Speed">
+          <button type="button" data-v="480" aria-pressed="false">480 px/s</button>
+          <button type="button" data-v="960" aria-pressed="true">960 px/s</button>
+          <button type="button" data-v="1920" aria-pressed="false">1920 px/s</button>
+        </div>
+        <div class="track" id="track"><pre id="runner" aria-hidden="true"> .:*%@%*:.
+*@%&amp;@&amp;%@&amp;%@*
+   \ || /   cmax</pre></div>
+        <p class="note" id="fps" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+  </footer>
+
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    
+    // ---- full-screen colours
+    const COLORS = [["Black", "#000"], ["White", "#fff"], ["Red", "#f00"], ["Green", "#0f0"], ["Blue", "#00f"], ["Dark grey", "#1a1a1a"], ["Grey 50 %", "#808080"]];
+    let fill = null, ci = 0, quietT = 0;
+    function show(i) {
+      ci = (i + COLORS.length) % COLORS.length;
+      if (!fill) {
+        fill = document.createElement("div"); fill.className = "fill"; fill.append(document.createElement("p"));
+        fill.addEventListener("click", () => show(ci + 1));
+        document.body.append(fill);
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      }
+      fill.style.background = COLORS[ci][1];
+      fill.querySelector("p").textContent = COLORS[ci][0] + " · click or → for next · Esc to leave";
+      fill.classList.remove("quiet"); clearTimeout(quietT); quietT = setTimeout(() => fill?.classList.add("quiet"), 1800);
+    }
+    function hide() { fill?.remove(); fill = null; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }
+    COLORS.forEach(([name, c], i) => {
+      const b = document.createElement("button"); b.type = "button"; b.style.background = c; b.title = name; b.setAttribute("aria-label", "Fill the screen with " + name);
+      b.addEventListener("click", () => show(i)); $("colors").append(b);
+    });
+    addEventListener("keydown", (e) => {
+      if (!fill) return;
+      if (e.key === "Escape") hide();
+      else if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); show(ci + 1); }
+      else if (e.key === "ArrowLeft") show(ci - 1);
+    });
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && fill) hide(); });
+    
+    // ---- near-black and near-white steps (0-15 and 240-255)
+    for (let v = 0; v < 16; v++) {
+      const d = document.createElement("div"); d.style.background = `rgb(${v},${v},${v})`; d.textContent = v; $("dark").append(d);
+      const w = 240 + v, l = document.createElement("div"); l.style.background = `rgb(${w},${w},${w})`; l.style.color = "#555"; l.textContent = w; $("light").append(l);
+    }
+    
+    // ---- motion: one transform per frame, timed by the real frame clock
+    // with reduced motion on, it waits for a speed to be picked
+    let speed = 960, x = 0, last = 0, frames = 0, fpsT = 0, running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("speed").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      speed = +b.dataset.v; running = true;
+      for (const o of $("speed").children) o.setAttribute("aria-pressed", String(o === b));
+    });
+    const runner = $("runner"), track = $("track");
+    (function frame(t) {
+      if (!running) { last = 0; return requestAnimationFrame(frame); }
+      if (last) {
+        const dt = (t - last) / 1000, w = track.clientWidth + runner.offsetWidth;
+        x = (x + speed * dt) % w;
+        runner.style.transform = `translate3d(${Math.round(x - runner.offsetWidth)}px, -50%, 0)`;
+        frames++;
+        if (t - fpsT > 1000) { $("fps").textContent = "Your screen is drawing about " + Math.round(frames * 1000 / (t - fpsT)) + " frames per second here."; frames = 0; fpsT = t; }
+      } else fpsT = t;
+      last = t;
+      requestAnimationFrame(frame);
+    })(performance.now());
+  </script>
+  <script src="palette.js" defer></script>
+</body>
+</html>

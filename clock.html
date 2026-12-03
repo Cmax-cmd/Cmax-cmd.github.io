@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — ASCII clock</title>
+  <meta name="description" content="The ASCII sakura with the time in big block letters. Full screen, made to be a live desktop wallpaper." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — ASCII clock" />
+  <meta property="og:description" content="The ASCII sakura with the time in big block letters. Full screen, made to be a live desktop wallpaper." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/clock.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-clock.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="home.css" />
+  <script src="season.js"></script>
+  <style>
+    /* full screen, nothing else: the tree behind, the time in front */
+    html, body { height: 100%; overflow: hidden; }
+    .tree { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+    .time { position: fixed; left: max(48px, 5vw); bottom: max(40px, 6vh); margin: 0; pointer-events: none; }
+    .time pre { margin: 0; font-family: var(--mono); font-size: clamp(6px, 1.3vw, 18px); line-height: 1.05; color: var(--accent); }
+    .time p { margin: 16px 0 0; font-family: var(--mono); font-size: clamp(12px, 1.1vw, 16px); color: var(--text-2); }
+    .how { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; gap: 16px; align-items: baseline; font-size: 13px; color: var(--muted); transition: opacity 600ms var(--ease); }
+    .how a { color: var(--text-2); }
+    .how a:hover { color: var(--accent); }
+    .how code { font-family: var(--mono); color: var(--text-2); }
+    .bare .how, .quiet .how { opacity: 0; pointer-events: none; }
+  </style>
+  <script>if (location.hash === "#bare") document.documentElement.classList.add("bare");</script>
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <iframe class="tree" src="sakura.html?at=60#bare" title="ASCII sakura" tabindex="-1" aria-hidden="true"></iframe>
+  <div class="time" aria-live="off"><pre id="clock" aria-label=""></pre><p id="date"></p></div>
+  <div class="how">
+    <a class="crumb" href="projects.html" style="margin:0">Projects</a>
+    <span>As a desktop wallpaper: add <code>cmax-cmd.github.io/clock.html#bare</code> to an app that shows web pages as wallpapers, like Lively Wallpaper.</span>
+  </div>
+
+  <script src="block-font.js"></script>
+  <script>
+    const clock = document.getElementById("clock"), date = document.getElementById("date");
+    function tick() {
+      const now = new Date();
+      const hm = now.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      clock.textContent = blockText(hm, "█");
+      clock.setAttribute("aria-label", hm);
+      date.textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+      setTimeout(tick, 60000 - (Date.now() % 60000) + 50); // on the minute
+    }
+    tick();
+    // the help line fades after a few seconds and comes back when the mouse moves
+    let quiet = 0;
+    const wake = () => { document.documentElement.classList.remove("quiet"); clearTimeout(quiet); quiet = setTimeout(() => document.documentElement.classList.add("quiet"), 4000); };
+    addEventListener("pointermove", wake); wake();
+  </script>
+</body>
+</html>

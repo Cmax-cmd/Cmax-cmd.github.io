@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Gamepad tester</title>
+  <meta name="description" content="Test a controller or sim wheel in the browser: live sticks with drift readout, triggers, every button and every raw axis." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Gamepad tester" />
+  <meta property="og:description" content="Test a controller or sim wheel in the browser: live sticks with drift readout, triggers, every button and every raw axis." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/gamepad.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-gamepad.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="home.css" />
+  <script src="season.js"></script>
+
+  <style>
+    .pads { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+    .empty[hidden] { display: none; }
+    .empty { display: grid; place-items: center; min-height: 240px; border-radius: 16px; border: 1px dashed var(--line-strong); text-align: center; color: var(--text-2); }
+    .gp h2 { font-size: 18px; font-weight: 500; margin-bottom: 2px; }
+    .gp .sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); }
+    .sticks { display: flex; flex-wrap: wrap; gap: 24px; }
+    .stick { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+    .stick canvas { width: 160px; height: 160px; }
+    .stick b { font-family: var(--mono); font-weight: 400; color: var(--text-2); font-variant-numeric: tabular-nums; }
+    .bars { display: grid; grid-template-columns: max-content 1fr 64px; gap: 6px 12px; align-items: center; margin-top: 16px; font-size: 13px; color: var(--muted); }
+    .bar { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; position: relative; }
+    .bar i { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+    .bars b { font-family: var(--mono); font-weight: 400; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+    .btns span { min-width: 44px; padding: 6px 8px; border-radius: 6px; text-align: center; font-size: 12px; color: var(--text-2); background: var(--raised); border: 1px solid var(--line); }
+    .btns span.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+    .btns span.seen:not(.on) { border-color: rgba(255, 156, 194, 0.4); }
+  </style>
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+      <li><a href="making-of.html">Making of</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <a class="crumb" href="projects.html">Projects</a>
+      <h1>Gamepad tester</h1>
+      <p class="lede">Plug in a controller or a wheel and press any button. Sticks show where they sit at rest, so drift shows up as a dot that won't stay in the middle.</p>
+    </header>
+    
+    <div class="pads" id="pads"><div class="empty" id="empty"><p>No controller yet. Connect one and press a button,<br>browsers only show a pad after its first press.</p></div></div>
+    <p class="note">Works with anything the browser sees as a gamepad: DualSense, Xbox pads, and wheels like my MOZA R5, which show up as raw axes. Nothing is uploaded.</p>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+  </footer>
+
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    // names for the standard layout, PlayStation first because that's my pad
+    const NAMES = ["✕ / A", "○ / B", "□ / X", "△ / Y", "L1", "R1", "L2", "R2", "Create", "Options", "L3", "R3", "Up", "Down", "Left", "Right", "PS", "Touchpad"];
+    const views = new Map();
+    
+    function build(gp) {
+      const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+      const card = el("section", "panel gp");
+      card.append(el("h2", null, gp.id.replace(/\s*\(.*\)\s*$/, "") || "Controller"), el("p", "sub", gp.mapping === "standard" ? "Standard layout" : "Raw layout: axes and buttons as the device reports them"));
+      const v = { card, sticks: [], axes: [], btns: [], seen: new Set() };
+      if (gp.mapping === "standard") {
+        const row = el("div", "sticks");
+        for (const name of ["Left stick", "Right stick"]) {
+          const s = el("div", "stick"), c = el("canvas"), r = el("b", null, "0.00");
+          c.width = c.height = 160 * (devicePixelRatio || 1);
+          s.append(c, el("span", null, name), r); row.append(s); v.sticks.push({ c, r, trail: [] });
+        }
+        card.append(row);
+      }
+      const bars = el("div", "bars");
+      gp.axes.forEach((_, i) => { const bar = el("div", "bar"), fill = el("i"), val = el("b", null, "0.00"); bar.append(fill); bars.append(el("span", null, "Axis " + i), bar, val); v.axes.push({ fill, val }); });
+      if (gp.mapping === "standard") [6, 7].forEach((i) => { const bar = el("div", "bar"), fill = el("i"), val = el("b", null, "0.00"); bar.append(fill); bars.append(el("span", null, NAMES[i]), bar, val); v.axes.push({ fill, val, button: i }); });
+      card.append(bars);
+      const btns = el("div", "btns");
+      gp.buttons.forEach((_, i) => { const b = el("span", null, gp.mapping === "standard" && NAMES[i] ? NAMES[i] : "B" + i); btns.append(b); v.btns.push(b); });
+      card.append(btns);
+      if (gp.vibrationActuator) {
+        const rb = el("button", "btn", "Rumble"); rb.type = "button"; rb.style.marginTop = "16px";
+        rb.addEventListener("click", () => navigator.getGamepads()[gp.index]?.vibrationActuator?.playEffect("dual-rumble", { duration: 400, strongMagnitude: 0.8, weakMagnitude: 0.4 }).catch(() => {}));
+        card.append(rb);
+      }
+      $("pads").append(card);
+      return v;
+    }
+    
+    function drawStick({ c, r, trail }, x, y) {
+      const g = c.getContext("2d"), s = c.width, m = s / 2, rad = s * 0.42;
+      trail.push([x, y]); if (trail.length > 40) trail.shift();
+      g.clearRect(0, 0, s, s);
+      g.strokeStyle = "rgba(241,233,238,0.16)"; g.lineWidth = s / 160;
+      g.beginPath(); g.arc(m, m, rad, 0, Math.PI * 2); g.stroke();
+      g.beginPath(); g.arc(m, m, rad * 0.05 + 1, 0, Math.PI * 2); g.stroke(); // the 0.05 drift ring
+      g.strokeStyle = "rgba(255,156,194,0.35)"; g.beginPath();
+      trail.forEach(([tx, ty], i) => (i ? g.lineTo : g.moveTo).call(g, m + tx * rad, m + ty * rad)); g.stroke();
+      g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#ff9cc2";
+      g.beginPath(); g.arc(m + x * rad, m + y * rad, s / 22, 0, Math.PI * 2); g.fill();
+      const mag = Math.hypot(x, y);
+      r.textContent = mag.toFixed(2) + (mag > 0.02 && mag < 0.15 ? "  drift?" : "");
+    }
+    
+    (function loop() {
+      const pads = [...navigator.getGamepads()].filter(Boolean);
+      $("empty").hidden = pads.length > 0;
+      for (const gp of pads) {
+        const v = views.get(gp.index) || (views.set(gp.index, build(gp)), views.get(gp.index));
+        v.sticks.forEach((st, i) => drawStick(st, gp.axes[i * 2] || 0, gp.axes[i * 2 + 1] || 0));
+        v.axes.forEach((a, i) => {
+          const val = a.button != null ? gp.buttons[a.button]?.value || 0 : gp.axes[i] || 0;
+          // axes run -1..1 from the middle, triggers 0..1 from the left
+          if (a.button != null) { a.fill.style.left = "0"; a.fill.style.width = val * 100 + "%"; }
+          else { a.fill.style.left = Math.min(50, 50 + val * 50) + "%"; a.fill.style.width = Math.abs(val) * 50 + "%"; }
+          a.val.textContent = val.toFixed(2);
+        });
+        gp.buttons.forEach((b, i) => { const on = b.pressed || b.value > 0.5; v.btns[i].classList.toggle("on", on); if (on) v.btns[i].classList.add("seen"); });
+      }
+      for (const [i, v] of views) if (!pads.some((p) => p.index === i)) { v.card.remove(); views.delete(i); }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+  <script src="palette.js" defer></script>
+</body>
+</html>
