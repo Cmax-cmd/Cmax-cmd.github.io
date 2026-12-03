@@ -175,7 +175,7 @@
       card.id = g.id;
       const gallery = el("div", "gallery");
       const main = el("div", "gallery-main");
-      const credit = el("p", "credit mono");
+      const credit = el("p", "credit");
       if (g.images?.length) {
         const im = el("img"); im.alt = g.name; im.loading = "lazy";
         const show = (i) => { im.src = g.images[i].src; credit.textContent = "photo · " + g.images[i].credit; };
@@ -216,11 +216,11 @@
       const specs = el("dl", "specs");
       for (const [k, v] of Object.entries(g.specs || {})) {
         const row = el("div");
-        row.append(el("dt", "mono", k), el("dd", null, v));
+        row.append(el("dt", null, k), el("dd", null, v));
         specs.append(row);
       }
       body.append(specs);
-      const actions = el("div", "gear-actions mono");
+      const actions = el("div", "gear-actions");
       if (g.link) { const a = el("a", null, "Product page ↗"); a.href = g.link; a.target = "_blank"; a.rel = "noopener"; actions.append(a); }
       body.append(actions);
 
