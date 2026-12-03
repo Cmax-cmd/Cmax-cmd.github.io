@@ -18,6 +18,11 @@
     ["Keyboard tester", "keyboard.html", "keys typing test wpm heatmap su75"],
     ["Mouse lab", "mouse.html", "polling rate click speed sensitivity cm/360"],
     ["Photo cutter", "cutout.html", "background remove transparent png"],
+    ["Monitor test", "monitor.html", "dead pixel oled black level motion blur screen"],
+    ["Reaction time", "reaction.html", "reflex ms click test"],
+    ["Gamepad tester", "gamepad.html", "controller dualsense stick drift wheel moza"],
+    ["ASCII clock", "clock.html", "time wallpaper desktop sakura"],
+    ["ASCII banner maker", "banner.html", "text big letters figlet discord readme"],
     ["How Hall effect keys work", "hall-effect.html", "magnetic rapid trigger actuation"],
     ["How the sakura works", "project-sakura.html", "write-up ascii engine"],
     ["Invoice sorting", "project-invoices.html", "n8n automation case study ocr"],
@@ -149,8 +154,8 @@
     const map = document.createElement("nav"); map.className = "sitemap"; map.setAttribute("aria-label", "All pages");
     for (const [title, hrefs] of [
       ["About me", ["setup.html", "now.html", "listening.html", "gaming.html"]],
-      ["Tools", ["keyboard.html", "mouse.html", "cutout.html", "ascii-cam.html"]],
-      ["Projects", ["projects.html", "sakura.html", "ascii-pc.html", "hall-effect.html", "project-invoices.html"]],
+      ["Tools", ["keyboard.html", "mouse.html", "monitor.html", "gamepad.html", "reaction.html", "cutout.html"]],
+      ["ASCII and more", ["projects.html", "sakura.html", "clock.html", "banner.html", "ascii-cam.html", "ascii-pc.html", "hall-effect.html", "project-invoices.html"]],
       ["This site", ["making-of.html", "changelog.html", "guestbook.html"]],
     ]) {
       const col = document.createElement("div");

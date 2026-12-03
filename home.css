@@ -515,3 +515,13 @@ p.verdict-tag { margin: 8px 0 0; align-self: flex-start; }
 .sitemap a { font-size: 15px; color: var(--text-2); }
 .sitemap a:hover { color: var(--accent); }
 @media (max-width: 720px) { .sitemap { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- segmented choice (tool pages) ---------- */
+.seg { display: flex; gap: 4px; flex-wrap: wrap; }
+.seg button {
+  height: 32px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  font: inherit; font-size: 13px; color: var(--text-2); background: var(--raised); border: 1px solid var(--line);
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+}
+.seg button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+.seg button:active { transform: scale(0.97); }
