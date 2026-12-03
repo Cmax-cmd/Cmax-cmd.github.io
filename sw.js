@@ -2,7 +2,7 @@
 // Online, everything comes fresh from the network (and the copy here is refreshed);
 // the stored copy is only used when the network fails. Live data (Spotify/Steam,
 // GitHub API, visitor counts) is never stored.
-const CACHE = "cmax-v2";
+const CACHE = "cmax-v3";
 const PRECACHE = [
   "/", "/setup.html", "/projects.html", "/now.html", "/sakura.html",
   "/keyboard.html", "/mouse.html", "/cutout.html", "/ascii-cam.html", "/hall-effect.html", "/ascii-pc.html",
@@ -35,7 +35,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  e.respondWith(fetch(req).then((res) => {
+  // no-cache: always ask GitHub whether the file changed (a cheap 304 when it hasn't), so a push shows up right away
+  e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: req.mode === "navigate" })
