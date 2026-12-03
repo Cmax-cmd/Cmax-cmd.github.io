@@ -134,20 +134,13 @@ export function deskMap(root) {
   let seen = false;
   try { seen = sessionStorage.getItem("desk-drawn") === "1"; sessionStorage.setItem("desk-drawn", "1"); } catch {}
   if (seen || reduce || !("IntersectionObserver" in window)) return;
-  rows.forEach((r) => r.classList.add("wait"));
-  // never leave the desk half drawn (a throttled background tab, say): show it all after a moment
-  const reveal = () => rows.forEach((r) => r.classList.remove("wait", "scan"));
+  // CSS does the timing (a delay per row), so a throttled tab can't leave it half drawn
+  rows.forEach((r, i) => r.style.setProperty("--i", i));
+  pre.classList.add("hold");
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();
-    setTimeout(reveal, 2000);
-    let i = 0;
-    (function step() {
-      rows[i - 1]?.classList.remove("scan");
-      if (i === rows.length) return;
-      rows[i].classList.remove("wait"); rows[i].classList.add("scan"); i++;
-      setTimeout(step, 28);
-    })();
+    pre.classList.replace("hold", "draw");
   }, { threshold: 0.35 });
   io.observe(pre);
 }
