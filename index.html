@@ -108,7 +108,8 @@
 
     // the tree is heavy, so it starts once the page itself has loaded and the browser is idle
     const tree = document.querySelector(".hero-tree iframe");
-    const plant = () => (window.requestIdleCallback || setTimeout)(() => { tree.src = tree.dataset.src; }, { timeout: 1500 });
+    const grow = () => { tree.src = tree.dataset.src; };
+    const plant = () => ("requestIdleCallback" in window ? requestIdleCallback(grow, { timeout: 1500 }) : setTimeout(grow, 200));
     if (document.readyState === "complete") plant(); else addEventListener("load", plant, { once: true });
 
     // what I'm playing right now, from the same live check as the footer line (palette.js)
