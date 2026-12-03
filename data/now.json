@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T13:31:06.109Z",
+  "updated": "2026-12-03T07:33:39.824Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -73,16 +73,16 @@
   "listening": {
     "topArtists": [
       "Kanye West",
-      "Fetty Wap",
-      "Bobby Vandamme"
+      "Bobby Vandamme",
+      "Fetty Wap"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Us Against the World",
-      "artist": "Strandz",
-      "album": "Us Against the World",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02694245bf49eff816b2a8226b",
-      "url": "https://open.spotify.com/track/4TaS4giQQK01vKzBB40AEY"
+      "name": "Жиганская",
+      "artist": "Jakone, Kiliana",
+      "album": "Жиганская",
+      "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+      "url": "https://open.spotify.com/track/6SRDVREmu0HVDX5R9wSKeZ"
     },
     "topAlbums": [
       {
@@ -104,10 +104,22 @@
         "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
       },
       {
+        "album": "AJ Tracey",
+        "artist": "AJ Tracey",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02c66802be82ab680ce70ba32a",
+        "url": "https://open.spotify.com/album/45UWSDr4RrFAwNfqiFelNj"
+      },
+      {
         "album": "GOVA",
         "artist": "Bobby Vandamme",
         "cover": "https://i.scdn.co/image/ab67616d00001e020e9d63fd3c0b45e30291ceb1",
         "url": "https://open.spotify.com/album/4yeuPlDecjfycHYXWlfk6v"
+      },
+      {
+        "album": "Graduation",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
+        "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
       },
       {
         "album": "ESTRUS",
@@ -122,6 +134,18 @@
         "url": "https://open.spotify.com/album/5Bw4bwTXU5LMzJPegWw8MC"
       },
       {
+        "album": "Жиганская",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+      },
+      {
+        "album": "Три песни",
+        "artist": "NAVAI",
+        "cover": "https://i.scdn.co/image/ab67616d00001e028b07ffa001a2cc510aa469a7",
+        "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
+      },
+      {
         "album": "AMA DOREN",
         "artist": "Bobby Vandamme",
         "cover": "https://i.scdn.co/image/ab67616d00001e025c32ef6fbf103da1c6671058",
@@ -132,30 +156,6 @@
         "artist": "YoungBoy Never Broke Again",
         "cover": "https://i.scdn.co/image/ab67616d00001e024a92eb0e4fcbe2fb6e1208e5",
         "url": "https://open.spotify.com/album/1nzUj7VkiaytMmf2KrhK2L"
-      },
-      {
-        "album": "Playboys im AMG",
-        "artist": "Azet",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02477ad535b7d7dec4c0fcf863",
-        "url": "https://open.spotify.com/album/352ocuWsww6xXPgUDmXFqq"
-      },
-      {
-        "album": "Жиганская",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
-        "album": "Graduation",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
-        "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
-      },
-      {
-        "album": "The College Dropout",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0225b055377757b3cdd6f26b78",
-        "url": "https://open.spotify.com/album/4Uv86qWpGTxf7fU7lG5X6F"
       }
     ]
   }
