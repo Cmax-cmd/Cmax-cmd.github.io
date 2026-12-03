@@ -17,7 +17,8 @@
   <meta name="theme-color" content="#0b070d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="home.css" />
   <script src="season.js"></script>
 
@@ -162,7 +163,7 @@
         const card = el("article", "part");
         const media = el("div", "part-media");
         const img = pc.images.find((i) => partImg[k] && i.src.includes("/" + partImg[k] + "."));
-        if (img) { const im = el("img"); im.src = img.src; im.alt = v; im.loading = "lazy"; media.append(im); }
+        if (img) { const im = el("img"); im.src = img.thumb || img.src; im.alt = v; im.loading = "lazy"; media.append(im); }
         else media.append(asciiArt("cables"));
         card.append(media, el("p", "gear-cat", k), el("h3", null, v));
         parts.append(card);
@@ -187,7 +188,7 @@
           g.images.forEach((img, i) => {
             const b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Photo " + (i + 1) + " of " + g.images.length);
             if (i === 0) b.setAttribute("aria-current", "true");
-            const t = el("img"); t.src = img.src; t.alt = ""; t.loading = "lazy"; b.append(t);
+            const t = el("img"); t.src = img.thumb || img.src; t.alt = ""; t.loading = "lazy"; b.append(t);
             b.addEventListener("click", () => {
               show(i);
               thumbs.querySelectorAll("button").forEach((x) => x.removeAttribute("aria-current"));

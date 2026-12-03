@@ -328,7 +328,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 20px; }
 .prose li { margin-bottom: 4px; }
 .prose strong { color: var(--text); font-weight: 500; }
-.prose a { color: var(--accent); }
+.prose a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.prose a:hover { text-decoration-color: var(--accent); }
 .prose code { font-family: var(--mono); font-size: 0.9em; color: var(--text); background: var(--raised); padding: 2px 4px; border-radius: 4px; }
 .diagram {
   /* may run wider than the text column, up to the page width */

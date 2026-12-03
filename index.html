@@ -17,7 +17,8 @@
   <meta name="theme-color" content="#0b070d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
   <link rel="stylesheet" href="home.css" />
   <script src="season.js"></script>
 
@@ -52,7 +53,7 @@
         </div>
       </div>
       <div class="hero-tree">
-        <iframe src="sakura.html?at=4#bare" title="ASCII sakura animation" tabindex="-1" aria-hidden="true"></iframe>
+        <iframe data-src="sakura.html?at=4#bare" title="ASCII sakura animation" tabindex="-1" aria-hidden="true"></iframe>
       </div>
     </header>
 
@@ -104,6 +105,11 @@
     if (owner.tagline) document.getElementById("tagline").textContent = owner.tagline;
 
     deskMap(document.getElementById("desk"));
+
+    // the tree is heavy, so it starts once the page itself has loaded and the browser is idle
+    const tree = document.querySelector(".hero-tree iframe");
+    const plant = () => (window.requestIdleCallback || setTimeout)(() => { tree.src = tree.dataset.src; }, { timeout: 1500 });
+    if (document.readyState === "complete") plant(); else addEventListener("load", plant, { once: true });
 
     // what I'm playing right now, from the same live check as the footer line (palette.js)
     addEventListener("cmax-live", ({ detail: n }) => {
