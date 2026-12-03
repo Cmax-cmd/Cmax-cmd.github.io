@@ -92,6 +92,22 @@ if (!out.listening && env.SPOTIFY_CLIENT_ID && env.SPOTIFY_CLIENT_SECRET && env.
   } catch (e) { console.log(`::warning title=Spotify skipped::${e.message}`); }
 }
 
+// the newest guestbook note (giscus keeps them as GitHub Discussions in this repo), for the homepage
+if (env.GITHUB_TOKEN && env.GITHUB_REPOSITORY) {
+  try {
+    const [o, n] = env.GITHUB_REPOSITORY.split("/");
+    const query = "query($o:String!,$n:String!){repository(owner:$o,name:$n){discussions(first:10,orderBy:{field:UPDATED_AT,direction:DESC}){nodes{comments(last:1){nodes{createdAt bodyText author{login}}}}}}}";
+    const r = await fetch("https://api.github.com/graphql", {
+      method: "POST", headers: { authorization: `bearer ${env.GITHUB_TOKEN}`, "content-type": "application/json" },
+      body: JSON.stringify({ query, variables: { o, n } }),
+    });
+    const notes = ((await r.json()).data?.repository?.discussions?.nodes ?? []).flatMap((d) => d.comments.nodes)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    const g = notes[0];
+    if (g) out.guestbook = { by: g.author?.login ?? "someone", text: g.bodyText.replace(/s+/g, " ").trim().slice(0, 140), at: g.createdAt };
+  } catch (e) { console.log(`::warning title=Guestbook skipped::${e.message}`); }
+}
+
 // one line on the run page saying what was set up and what came back (names only, never values)
 const has = (...k) => k.every((x) => env[x]);
 console.log(`::notice title=Now feed::Steam ${has("STEAM_API_KEY", "STEAM_ID") ? "set up" : "not set up"}, ` +

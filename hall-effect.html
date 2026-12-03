@@ -9,7 +9,7 @@
   <meta property="og:title" content="Cmax — How Hall effect keys work" />
   <meta property="og:description" content="Press one key and watch a mechanical switch, a Hall effect switch and rapid trigger react side by side." />
   <meta property="og:url" content="https://cmax-cmd.github.io/hall-effect.html" />
-  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-hall-effect.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -17,8 +17,9 @@
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
   <style>
     .he-grid { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 16px; margin-top: 32px; align-items: stretch; }
     .switch-view { position: relative; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); padding: 16px; touch-action: none; user-select: none; cursor: ns-resize; }
@@ -57,7 +58,7 @@
 
   <main>
     <header class="page-head">
-      <p class="kicker mono">// projects / hall effect</p>
+      <a class="crumb" href="projects.html">Projects</a>
       <h1>How Hall effect keys work</h1>
       <p class="lede">Drag the key down, hold Space, or press Demo. One key press runs through three kinds of switch at once, and the chart shows when each one thinks the key is down.</p>
     </header>
@@ -126,7 +127,7 @@
     </div>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
 

@@ -9,7 +9,7 @@
   <meta property="og:title" content="Cmax — Games" />
   <meta property="og:description" content="My Steam library: most played games, total hours and what I've been playing lately. Updated every morning." />
   <meta property="og:url" content="https://cmax-cmd.github.io/gaming.html" />
-  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-gaming.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -17,8 +17,9 @@
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
 
   <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -39,13 +40,12 @@
   </nav>
   <main>
     <header class="page-head">
-      <p class="kicker mono">// gaming</p>
       <h1>My games</h1>
       <p class="lede">What's in my Steam library and where the hours went. It updates itself every morning. Forza on the wheel lives on my <a href="setup.html#sim" style="color:var(--accent)">Setup page</a>.</p>
     </header>
 
     <p class="note mono" id="ingame" hidden><span style="color:var(--accent)">● In game now:</span> <span id="ingame-name"></span></p>
-    <div class="stats" id="stats" hidden>
+    <div class="stats" data-cmd="steam --summary" id="stats" hidden>
       <div class="stat"><span class="num" id="s-count">—</span><span class="lbl">games in my library</span></div>
       <div class="stat"><span class="num" id="s-hours">—</span><span class="lbl">hours played in total</span></div>
       <div class="stat"><span class="num" id="s-top">—</span><span class="lbl">most played</span></div>
@@ -62,7 +62,7 @@
     <p class="note"><a href="https://steamcommunity.com/profiles/76561199106614787/" target="_blank" rel="noopener" style="color:var(--accent)">My Steam profile ↗</a></p>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
   <script>
@@ -80,7 +80,6 @@
       $("s-count").textContent = fmt(g.count);
       $("s-hours").textContent = fmt(g.totalHours);
       $("s-top").textContent = g.top[0]?.name ?? "—";
-      $("s-top").style.fontSize = "20px";
       $("stats").hidden = false;
 
       // an ASCII bar chart: name, bar, hours, all in one monospace block
