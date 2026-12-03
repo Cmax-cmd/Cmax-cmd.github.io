@@ -2,7 +2,8 @@
 //  YOUR GEAR — edit this file only. Everything else reads it.
 // ============================================================
 //  id     : short name, also the link anchor (setup.html#mouse).
-//  images : official product photos: [{ src: "img/x.webp", credit: "Maker" }].
+//  images : official product photos: [{ src: "img/x.webp", thumb: "img/x-sm.webp", credit: "Maker" }].
+//           thumb (optional) is a smaller copy for small spots like the homepage card.
 //           Empty = an ASCII drawing if there is one for this id.
 //  link   : product page, optional.
 //  specs  : any label/value pairs you like, shown in the card.
@@ -24,7 +25,7 @@ export const gear = [
     note: "One of the best things I've ever bought.",
     verdict: { rebuy: "yes", why: "So worth it. I can't go back to non-OLED panels or anything under 360 Hz." },
     images: [
-      { src: "img/monitor.webp", credit: "ASUS ROG" },
+      { src: "img/monitor.webp", thumb: "img/monitor-sm.webp", credit: "ASUS ROG" },
     ],
     link: "https://rog.asus.com/monitors/27-to-31-5-inches/rog-strix-oled-xg27acdng/",
   },
@@ -36,7 +37,7 @@ export const gear = [
     note: "My first Hall effect keyboard. I've had it for quite a while now and I still love it.",
     verdict: { rebuy: "upgrade", why: "I'm thinking about getting the SU75 Pro V2." },
     images: [
-      { src: "img/keyboard.webp", credit: "Ktechs" },
+      { src: "img/keyboard.webp", thumb: "img/keyboard-sm.webp", credit: "Ktechs" },
     ],
     link: "",
   },
@@ -47,8 +48,8 @@ export const gear = [
     specs: { Weight: "39 g", Sensor: "PixArt PAW3950 HS", DPI: "up to 30,000", Polling: "up to 8000 Hz (wireless)", Shell: "Open-frame" },
     note: "An impulse buy, but one I'm glad I made.",
     images: [
-      { src: "img/mouse-official.webp", credit: "WLMOUSE" },
-      { src: "img/mouse-official-2.webp", credit: "WLMOUSE" },
+      { src: "img/mouse-official.webp", thumb: "img/mouse-official-sm.webp", credit: "WLMOUSE" },
+      { src: "img/mouse-official-2.webp", thumb: "img/mouse-official-2-sm.webp", credit: "WLMOUSE" },
     ],
     link: "https://www.wlmouse.com/products/x-pro",
   },
@@ -59,7 +60,7 @@ export const gear = [
     specs: { Size: "420 × 330 mm", Thickness: "~4 mm", "Made in": "Japan" },
     note: "I'm a big Artisan fan, and this pad is why.",
     images: [
-      { src: "img/mousepad.webp", credit: "ARTISAN" },
+      { src: "img/mousepad.webp", thumb: "img/mousepad-sm.webp", credit: "ARTISAN" },
     ],
     link: "https://artisan-jp.com/jp/products/ninja-fx/fx-type99",
   },
@@ -71,7 +72,7 @@ export const gear = [
     note: "My second pair of these. I've been using this exact model for about four years.",
     verdict: { rebuy: "yes", why: "They fit me perfectly for what I need." },
     images: [
-      { src: "img/iem.webp", credit: "TRUTHEAR" },
+      { src: "img/iem.webp", thumb: "img/iem-sm.webp", credit: "TRUTHEAR" },
     ],
     link: "https://truthear.com/products/zero-red",
   },
@@ -82,7 +83,7 @@ export const gear = [
     specs: { Type: "Dynamic", Pattern: "Cardioid", Outputs: "USB-C + XLR", Response: "50 Hz – 16 kHz", Lighting: "RGB" },
     note: "I've had it a long time, and it still gets the job done.",
     images: [
-      { src: "img/mic-official.webp", credit: "FIFINE" },
+      { src: "img/mic-official.webp", thumb: "img/mic-official-sm.webp", credit: "FIFINE" },
     ],
     link: "https://fifinemicrophone.com/collections/all-fifine-products-1/products/fifine-am8-microphone-official",
   },
@@ -102,11 +103,11 @@ export const gear = [
     note: "The PC I always wanted to build when I was young. Now it's real.",
     images: [
       { src: "img/case.webp", credit: "be quiet!" },
-      { src: "img/gpu.webp", credit: "PowerColor" },
+      { src: "img/gpu.webp", thumb: "img/gpu-sm.webp", credit: "PowerColor" },
       { src: "img/aio.webp", credit: "Lian Li" },
-      { src: "img/motherboard.webp", credit: "GIGABYTE" },
+      { src: "img/motherboard.webp", thumb: "img/motherboard-sm.webp", credit: "GIGABYTE" },
       { src: "img/cpu.webp", credit: "AMD" },
-      { src: "img/ram.webp", credit: "CORSAIR" },
+      { src: "img/ram.webp", thumb: "img/ram-sm.webp", credit: "CORSAIR" },
       { src: "img/strimer.webp", credit: "Lian Li" },
     ],
     link: "https://www.bequiet.com/en/case/5295",
@@ -129,7 +130,7 @@ export const gear = [
     specs: { Base: "MOZA R5 direct drive", Torque: "5.5 Nm", Wheel: "MOZA ES", Use: "Forza" },
     note: "It sits beside the desk, and I clamp it on whenever I want to play Forza.",
     images: [
-      { src: "img/moza.webp", credit: "MOZA Racing" },
+      { src: "img/moza.webp", thumb: "img/moza-sm.webp", credit: "MOZA Racing" },
     ],
     link: "https://mozaracing.com/",
   },
@@ -140,7 +141,7 @@ export const gear = [
     specs: { Pedals: "Throttle + brake", Place: "Under the desk" },
     note: "They live under the desk, ready for the next race.",
     images: [
-      { src: "img/moza.webp", credit: "MOZA Racing" },
+      { src: "img/moza.webp", thumb: "img/moza-sm.webp", credit: "MOZA Racing" },
     ],
     link: "https://mozaracing.com/",
   },

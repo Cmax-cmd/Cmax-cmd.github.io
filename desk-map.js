@@ -97,7 +97,7 @@ export function deskMap(root) {
     const media = el("div", "gear-media");
     const img = g.images?.[0];
     if (img) {
-      const im = el("img"); im.src = img.src; im.alt = g.name;
+      const im = el("img"); im.src = img.thumb || img.src; im.alt = g.name;
       if (!/.jpe?g$/i.test(img.src)) im.className = "cutout";
       media.append(im);
     }
