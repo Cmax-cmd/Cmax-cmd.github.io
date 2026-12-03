@@ -203,13 +203,13 @@ export function deskMap(root) {
   let seen = false;
   try { seen = sessionStorage.getItem("desk-drawn") === "1"; sessionStorage.setItem("desk-drawn", "1"); } catch {}
   if (seen || reduce || !("IntersectionObserver" in window)) return;
-  // CSS does the timing (a delay per row), so a throttled tab can't leave it half drawn
+  // CSS does the timing (a delay per row), so a throttled tab can't leave it half drawn;
+  // rows stay normal until then, so nothing sits faint while the desk is still off screen
   rows.forEach((r, i) => r.style.setProperty("--i", i));
-  pre.classList.add("hold");
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();
-    pre.classList.replace("hold", "draw");
+    pre.classList.add("draw");
   }, { threshold: 0.35 });
   io.observe(pre);
 }
