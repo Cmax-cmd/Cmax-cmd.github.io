@@ -12,13 +12,14 @@
   <meta property="og:title" content="Cmax — Setup" />
   <meta property="og:description" content="My PC build, peripherals, audio and sim racing gear." />
   <meta property="og:url" content="https://cmax-cmd.github.io/setup.html" />
-  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-setup.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0b070d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
 
   <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -40,7 +41,6 @@
 
   <main>
     <header class="page-head">
-      <p class="kicker mono">// setup</p>
       <h1>My Setup</h1>
       <p class="lede">Everything on and around my desk, and why it's there.</p>
       <nav class="jump" aria-label="On this page">
@@ -56,7 +56,7 @@
       <div class="build">
         <figure class="build-photo">
           <img id="pc-photo" alt="My all-white PC build on the desk" />
-          <figcaption class="mono" id="pc-credit"></figcaption>
+          <figcaption id="pc-credit"></figcaption>
         </figure>
         <div class="build-text">
           <div class="badges"><span class="badge">PC Build</span><span class="badge badge-old" id="pc-count"></span></div>
@@ -75,7 +75,7 @@
     </section>
 
     <section id="peripherals" class="section">
-      <div class="section-head"><h2>Peripherals</h2><span class="badge">upd · 02.12.2026</span></div>
+      <div class="section-head"><h2>Peripherals</h2><span class="updated">Updated 2 Dec 2026</span></div>
       <div class="items" data-ids="keyboard mouse mousepad"></div>
     </section>
 
@@ -96,7 +96,7 @@
   </main>
 
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
   <script type="module">
@@ -164,7 +164,7 @@
         const img = pc.images.find((i) => partImg[k] && i.src.includes("/" + partImg[k] + "."));
         if (img) { const im = el("img"); im.src = img.src; im.alt = v; im.loading = "lazy"; media.append(im); }
         else media.append(asciiArt("cables"));
-        card.append(media, el("p", "gear-cat mono", k), el("h3", null, v));
+        card.append(media, el("p", "gear-cat", k), el("h3", null, v));
         parts.append(card);
       }
     }
@@ -205,7 +205,7 @@
       }
 
       const body = el("div", "item-body");
-      body.append(el("p", "gear-cat mono", g.category), el("h3", null, g.name));
+      body.append(el("p", "gear-cat", g.category), el("h3", null, g.name));
       if (g.note) body.append(el("blockquote", "quote", g.note));
       // would I buy it again? only shown where I said so
       if (g.verdict) {

@@ -17,8 +17,9 @@
   <meta name="theme-color" content="#0b070d" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
 
   <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -41,7 +42,6 @@
   <main id="top">
     <header class="hero">
       <div class="hero-text">
-        <p class="kicker mono">// cmax-cmd.github.io</p>
         <h1>Cmax</h1>
         <p class="tagline" id="tagline">My desk, piece by piece.</p>
         <p class="lede">The gear I use every day, the all-white PC I always wanted to build, a sim rig for Forza, and a cherry tree made of text.</p>
@@ -58,55 +58,43 @@
     <section id="setup" class="section">
       <div class="section-head">
         <h2>On my desk right now</h2>
-        <span class="badge">upd · 02.12.2026</span>
-        <a class="more mono" href="setup.html">Full setup →</a>
+        <span class="updated">Updated 2 Dec 2026</span>
+        <a class="more" href="setup.html">Full setup</a>
       </div>
-      <div class="gear-grid" id="gear-grid"></div>
+      <p class="section-lede">My desk from above. Point at anything, or tap it, to see what it is.</p>
+      <div class="desk" id="desk"></div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="section-head"><h2>At work</h2></div>
+      <div class="work">
+        <p>Five companies share one accounting inbox. I built an n8n workflow that files every invoice into the right company's cloud folder, so a person only checks the few it isn't sure about. No AI, just rules that an accountant can read.</p>
+        <a class="btn" href="project-invoices.html">Read the case study</a>
+      </div>
     </section>
 
     <section id="explore" class="section">
       <div class="section-head">
-        <h2>Explore</h2>
-        <a class="more mono" href="projects.html">All projects →</a>
+        <h2>Also on this site</h2>
+        <a class="more" href="projects.html">All projects</a>
       </div>
-      <div class="hub">
-        <article class="card">
-          <div class="badges"><span class="badge">upd · 02.12.2026</span></div>
-          <h3><a href="setup.html#pc">PC Build</a></h3>
-          <p>The all-white Ryzen 7800X3D build, part by part.</p>
-          <ul class="links" id="pc-parts"></ul>
-        </article>
-
-        <article class="card">
-          <div class="badges"><span class="badge">upd · 02.12.2026</span></div>
-          <h3><a href="setup.html#sim">Sim Racing</a></h3>
-          <p>Clamped on beside the desk whenever Forza calls.</p>
-          <ul class="links">
-            <li><a href="setup.html#wheel">MOZA R5 + ES wheel</a></li>
-            <li><a href="setup.html#pedals">MOZA SR-P Lite pedals</a></li>
-          </ul>
-        </article>
-
-        <article class="card card-sakura">
-          <div class="badges"><span class="badge badge-new">new</span></div>
-          <h3><a href="sakura.html">ASCII Sakura</a></h3>
-          <p>A 3D cherry tree drawn entirely in characters. It grows from the roots up, blooms and turns under the moon.</p>
-          <ul class="links">
-            <li><a href="sakura.html">Watch it grow</a></li>
-            <li><a href="sakura.html#bare">Clean mode, no buttons</a></li>
-          </ul>
-        </article>
-
-      </div>
+      <ul class="rows">
+        <li><a href="listening.html"><span class="row-t">Album wall</span><span class="row-d">The albums I play most, redrawn in characters every morning.</span></a></li>
+        <li><a href="gaming.html"><span class="row-t">My games</span><span class="row-d">My Steam library and where the hours went.</span></a></li>
+        <li><a href="keyboard.html"><span class="row-t">Keyboard tester</span><span class="row-d">Find dead switches and take a 30-second typing test.</span></a></li>
+        <li><a href="sakura.html"><span class="row-t">ASCII sakura</span><span class="row-d">The tree up top, full screen. It follows the seasons and the moon.</span></a></li>
+        <li><a href="guestbook.html"><span class="row-t">Guestbook</span><span class="row-d" id="guest-line">Say hi, or tell me what to build next.</span></a></li>
+      </ul>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
   <script type="module">
     import { owner, gear } from "./gear.js";
+    import { deskMap } from "./desk-map.js";
 
     // the old site linked gear as cmax-cmd.github.io/#keyboard; send those to the Setup page
     const oldLink = decodeURIComponent(location.hash.slice(1));
@@ -114,48 +102,13 @@
 
     if (owner.tagline) document.getElementById("tagline").textContent = owner.tagline;
 
-    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    // gear that belongs elsewhere on the page, or isn't worth a card
-    const skip = new Set(["pc", "wheel", "pedals", "chair", "controller"]);
-    const grid = document.getElementById("gear-grid");
+    deskMap(document.getElementById("desk"));
 
-    for (const g of gear) {
-      if (skip.has(g.id)) continue;
-      const card = el("article", "gear");
-      const media = el("div", "gear-media");
-      const img = g.images?.[0];
-      if (img) {
-        const im = el("img");
-        im.src = img.src; im.alt = g.name; im.loading = "lazy";
-        // camera photos fill the frame, product cut-outs sit whole inside it
-        if (!/\.jpe?g$/i.test(img.src)) im.className = "cutout";
-        media.append(im);
-      }
-      const body = el("div", "gear-body");
-      body.append(el("p", "gear-cat mono", g.category));
-      body.append(el("h3", null, g.name));
-      if (g.note) body.append(el("p", "gear-note", g.note));
-      if (g.verdict) body.append(el("p", "verdict-tag mono verdict-" + g.verdict.rebuy, { yes: "Would buy again", upgrade: "Upgrading next", no: "Would not rebuy" }[g.verdict.rebuy] || "Verdict"));
-      const chips = el("ul", "chips");
-      for (const v of Object.values(g.specs || {}).slice(0, 3)) chips.append(el("li", null, v));
-      body.append(chips);
-      const actions = el("div", "gear-actions mono");
-      const s = el("a", null, "Details"); s.href = "setup.html#" + g.id; actions.append(s);
-      if (g.link) { const a = el("a", null, "Product page ↗"); a.href = g.link; a.target = "_blank"; a.rel = "noopener"; actions.append(a); }
-      body.append(actions);
-      card.append(media, body);
-      grid.append(card);
-    }
-
-    const pc = gear.find((g) => g.id === "pc");
-    const parts = document.getElementById("pc-parts");
-    for (const [k, v] of Object.entries(pc?.specs || {}).slice(0, 4)) {
-      const li = el("li");
-      li.append(el("span", "mono part-k", k), document.createTextNode(" " + v));
-      parts.append(li);
-    }
-    const all = el("li"), allA = el("a", null, "Full parts list");
-    allA.href = "setup.html#pc"; all.append(allA); parts.append(all);
+    // newest guestbook note, picked up by the daily feed (data/now.json)
+    fetch("data/now.json").then((r) => (r.ok ? r.json() : null)).then((d) => {
+      const g = d?.guestbook;
+      if (g?.text) document.getElementById("guest-line").textContent = `Latest from ${g.by}: "${g.text}"`;
+    }).catch(() => {});
   </script>
   <script src="palette.js" defer></script>
 </body>

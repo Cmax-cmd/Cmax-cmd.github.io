@@ -8,7 +8,7 @@
   <meta property="og:title" content="Cmax — Projects" />
   <meta property="og:description" content="Things I've built: tools for keyboards and mice, ASCII art in 3D, a white PC build and an invoice automation." />
   <meta property="og:url" content="https://cmax-cmd.github.io/projects.html" />
-  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-projects.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -17,8 +17,9 @@
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
 
 
   <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -41,7 +42,6 @@
 
   <main>
     <header class="page-head">
-      <p class="kicker mono">// projects</p>
       <h1>Projects</h1>
       <p class="lede">Things I've built, from small tools you can use right here to a workflow that files hundreds of invoices on its own.</p>
       <nav class="jump" aria-label="On this page">
@@ -167,7 +167,7 @@ cleanFileName("Rechnung: 05/26?")</pre>
     </section>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
   <script src="palette.js" defer></script>

@@ -1,5 +1,6 @@
 // On every page: Ctrl+K / ⌘K opens a quick search to jump anywhere,
 // the Konami code (↑ ↑ ↓ ↓ ← → ← → B A) starts a petal storm,
+// a "More" menu and a footer site map list every page,
 // a "♪ now playing" line shows above the footer while I'm listening or in a game,
 // and sw.js is registered so the site can be installed and the tools work offline.
 (() => {
@@ -119,6 +120,45 @@
       }
       if (age < 7) requestAnimationFrame(frame); else cv.remove();
     })(t0);
+  }
+
+  // ---- "More" in the top menu and a site map in the footer, built from the page list above.
+  // Links are root-based so they also work from the 404 page on any deep path.
+  const nameOf = Object.fromEntries(PAGES.map(([name, href]) => [href, name]));
+  const link = (href, text) => { const a = document.createElement("a"); a.href = "/" + href; a.textContent = text || nameOf[href]; return a; };
+  const menu = document.querySelector(".menu");
+  if (menu) {
+    const inMenu = new Set([...menu.querySelectorAll("a")].map((a) => a.getAttribute("href")));
+    const li = document.createElement("li"); li.className = "more-menu";
+    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "More"; btn.setAttribute("aria-expanded", "false");
+    const list = document.createElement("ul"); list.hidden = true;
+    for (const [, href] of PAGES) {
+      if (href === "./" || href.startsWith("http")) continue;
+      const item = document.createElement("li");
+      if (inMenu.has(href)) item.className = "in-menu"; // shown in More only where the menu is cut short (phones)
+      item.append(link(href)); list.append(item);
+    }
+    const toggle = (open) => { list.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", () => toggle(list.hidden));
+    document.addEventListener("click", (e) => { if (!li.contains(e.target)) toggle(false); });
+    li.addEventListener("keydown", (e) => { if (e.key === "Escape") { toggle(false); btn.focus(); } });
+    li.append(btn, list); menu.append(li);
+  }
+  const foot = document.querySelector(".footer");
+  if (foot) {
+    const map = document.createElement("nav"); map.className = "sitemap"; map.setAttribute("aria-label", "All pages");
+    for (const [title, hrefs] of [
+      ["About me", ["setup.html", "now.html", "listening.html", "gaming.html"]],
+      ["Tools", ["keyboard.html", "mouse.html", "cutout.html", "ascii-cam.html"]],
+      ["Projects", ["projects.html", "sakura.html", "ascii-pc.html", "hall-effect.html", "project-invoices.html"]],
+      ["This site", ["making-of.html", "changelog.html", "guestbook.html"]],
+    ]) {
+      const col = document.createElement("div");
+      const h = document.createElement("p"); h.textContent = title; col.append(h);
+      for (const href of hrefs) col.append(link(href));
+      map.append(col);
+    }
+    foot.prepend(map);
   }
 
   // ---- live line: what's playing on Spotify / open on Steam, from the cmax-now Worker.

@@ -8,7 +8,7 @@
   <meta property="og:title" content="Cmax — Keyboard tester" />
   <meta property="og:description" content="Test every key on a 75% keyboard: live highlights, rollover count and a list of keys you haven't pressed yet." />
   <meta property="og:url" content="https://cmax-cmd.github.io/keyboard.html" />
-  <meta property="og:image" content="https://cmax-cmd.github.io/img/og.jpg" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-keyboard.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -17,8 +17,9 @@
   <meta name="theme-color" content="#0b080c" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="home.css" />
+  <script>/* the accent follows the season, like the sakura: frosted in winter, warmer in autumn */ { const m = new Date().getMonth(); if (m === 11 || m < 2) document.documentElement.style.setProperty("--accent", "#f3c5dd"); else if (m > 7 && m < 11) document.documentElement.style.setProperty("--accent", "#ffab94"); }</script>
 
   <style>
     .board-wrap { margin-top: 32px; overflow-x: auto; padding-bottom: 4px; }
@@ -73,7 +74,7 @@
 
   <main>
     <header class="page-head">
-      <p class="kicker mono">// tools / keyboard</p>
+      <a class="crumb" href="projects.html">Projects</a>
       <h1>Keyboard tester</h1>
       <p class="lede">Press every key once. Keys light up while held and stay tinted once tested, so a dead switch stands out. The layout follows my SU75 Pro.</p>
       <p class="touch-note" role="note">This tester needs a physical keyboard. Open it on a computer, or connect a keyboard to this phone or tablet and it works here too.</p>
@@ -115,7 +116,7 @@
     </section>
   </main>
   <footer class="footer">
-    <p class="mono">© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a> · <a href="changelog.html">Changelog</a> · <a href="guestbook.html">Guestbook</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
 
