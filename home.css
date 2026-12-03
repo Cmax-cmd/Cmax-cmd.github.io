@@ -130,8 +130,9 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 .desk { display: grid; grid-template-columns: minmax(0, auto) minmax(280px, 360px); gap: 40px; align-items: center; }
 .desk-draw { position: relative; min-width: 0; }
 .desk-row { display: block; }
-.desk-row.wait { visibility: hidden; }
-.desk-row.scan { box-shadow: inset 0 -2px var(--accent); }
+.desk-art.hold .desk-row { visibility: hidden; }
+.desk-art.draw .desk-row { animation: desk-in 56ms linear both; animation-delay: calc(var(--i) * 28ms); }
+@keyframes desk-in { from { visibility: hidden; box-shadow: inset 0 -2px var(--accent); } to { visibility: visible; box-shadow: inset 0 -2px transparent; } }
 .desk-tip {
   position: absolute; left: 0; top: 0; padding: 0 4px; border-radius: 4px; pointer-events: none; white-space: nowrap;
   font-size: 13px; line-height: 18px; color: var(--on-accent); background: var(--accent); opacity: 0;
