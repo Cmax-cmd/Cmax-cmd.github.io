@@ -107,6 +107,7 @@ export const gear = [
       { src: "img/motherboard.webp", credit: "GIGABYTE" },
       { src: "img/cpu.webp", credit: "AMD" },
       { src: "img/ram.webp", credit: "CORSAIR" },
+      { src: "img/strimer.webp", credit: "Lian Li" },
     ],
     link: "https://www.bequiet.com/en/case/5295",
   },

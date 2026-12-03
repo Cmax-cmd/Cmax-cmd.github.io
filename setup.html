@@ -147,7 +147,7 @@
     if (pc) {
       const hero = pc.images?.[0];
       const photo = document.getElementById("pc-photo");
-      if (hero) { photo.src = hero.src; document.getElementById("pc-credit").textContent = "photo · " + hero.credit; }
+      if (hero) { photo.src = hero.src; document.getElementById("pc-credit").textContent = "Case · " + pc.specs.Case; }
       document.getElementById("pc-name").textContent = pc.name;
       document.getElementById("pc-note").textContent = pc.note;
       document.getElementById("pc-count").textContent = Object.keys(pc.specs).length + " parts";
@@ -155,9 +155,10 @@
       if (pc.link) link.href = pc.link; else link.remove();
 
       // which photo shows which part
-      const partImg = { CPU: "cpu", GPU: "gpu", Motherboard: "motherboard", RAM: "ram", Cooler: "aio", Case: "case" };
+      const partImg = { CPU: "cpu", GPU: "gpu", Motherboard: "motherboard", RAM: "ram", Cooler: "aio", Cables: "strimer" };
       const parts = document.getElementById("parts");
-      for (const [k, v] of Object.entries(pc.specs)) {
+      // the case is the big photo above, so it gets no card of its own
+      for (const [k, v] of Object.entries(pc.specs).filter(([k]) => k !== "Case")) {
         const card = el("article", "part");
         const media = el("div", "part-media");
         const img = pc.images.find((i) => partImg[k] && i.src.includes("/" + partImg[k] + "."));

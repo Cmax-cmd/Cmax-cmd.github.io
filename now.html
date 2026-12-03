@@ -47,6 +47,7 @@
       <p class="note" id="stale" hidden>This is a while old now, so some of it may have changed.</p>
     </header>
 
+    <div class="now-layout">
     <div class="prose">
       <h2>Building</h2>
       <ul>
@@ -66,28 +67,30 @@
 
       <section id="lately" hidden>
         <h2>Lately</h2>
-        <div class="lately-grid">
-          <ul id="lately-list"></ul>
-          <figure class="cover" id="cover" hidden>
-            <div class="cover-bar mono"><span class="cover-state" id="cover-state">Last played</span><span class="cover-file" id="cover-file">cover.txt</span></div>
-            <canvas id="cover-art" role="img"></canvas>
-            <div class="cover-progress" id="cover-progress" hidden><span></span></div>
-            <div class="cover-controls">
-              <label class="cover-detail mono">Detail <input id="cover-detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="cover-detail-v">56</span></label>
-              <div class="cover-style" id="cover-style" role="group" aria-label="Style">
-                <button type="button" data-style="color" aria-pressed="true">Color</button>
-                <button type="button" data-style="mono" aria-pressed="false">Mono</button>
-                <button type="button" data-style="sakura" aria-pressed="false">Sakura</button>
-              </div>
-            </div>
-            <figcaption id="cover-cap"><a id="cover-song" target="_blank" rel="noopener"></a><span id="cover-meta"></span></figcaption>
-          </figure>
-        </div>
+        <ul id="lately-list"></ul>
         <p class="note" id="lately-note"></p>
         <p class="lately-more mono"><a href="listening.html">Album wall →</a><a href="gaming.html">My games →</a></p>
       </section>
 
       <p class="note">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>: a snapshot of what I'm focused on. "Lately" updates itself every morning, and while I'm listening to music or in a game it shows that live.</p>
+    </div>
+
+    <aside class="now-side">
+      <figure class="cover" id="cover" hidden>
+        <div class="cover-bar mono"><span class="cover-state" id="cover-state">Last played</span><span class="cover-file" id="cover-file">cover.txt</span></div>
+        <canvas id="cover-art" role="img"></canvas>
+        <div class="cover-progress" id="cover-progress" hidden><span></span></div>
+        <div class="cover-controls">
+          <label class="cover-detail mono">Detail <input id="cover-detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="cover-detail-v">56</span></label>
+          <div class="cover-style" id="cover-style" role="group" aria-label="Style">
+            <button type="button" data-style="color" aria-pressed="true">Color</button>
+            <button type="button" data-style="mono" aria-pressed="false">Mono</button>
+            <button type="button" data-style="sakura" aria-pressed="false">Sakura</button>
+          </div>
+        </div>
+        <figcaption id="cover-cap"><a id="cover-song" target="_blank" rel="noopener"></a><span id="cover-meta"></span></figcaption>
+      </figure>
+    </aside>
     </div>
   </main>
   <script src="ascii-cover.js"></script>
