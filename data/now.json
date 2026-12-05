@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-03T07:33:39.824Z",
+  "updated": "2026-12-05T06:08:34.643Z",
   "playing": [
     {
       "name": "Team Fortress 2",
-      "hours": 3.3
+      "hours": 3.9
     },
     {
       "name": "Unturned",
@@ -73,16 +73,16 @@
   "listening": {
     "topArtists": [
       "Kanye West",
-      "Bobby Vandamme",
-      "Fetty Wap"
+      "Jakone",
+      "Bobby Vandamme"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Жиганская",
-      "artist": "Jakone, Kiliana",
-      "album": "Жиганская",
-      "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-      "url": "https://open.spotify.com/track/6SRDVREmu0HVDX5R9wSKeZ"
+      "name": "505",
+      "artist": "Arctic Monkeys",
+      "album": "Favourite Worst Nightmare",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02b1f8da74f225fa1225cdface",
+      "url": "https://open.spotify.com/track/0BxE4FqsDD1Ot4YuBXwAPp"
     },
     "topAlbums": [
       {
@@ -98,10 +98,34 @@
         "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
+        "album": "Жиганская",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+      },
+      {
         "album": "Rachel",
         "artist": "Dayarga",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0259d992919c9ba4b6d0e672aa",
-        "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
+        "cover": "https://i.scdn.co/image/ab67616d00001e02568fd9794cc95a99c3991fde",
+        "url": "https://open.spotify.com/album/1Vllqzx4Wlqpk1YENHoqXm"
+      },
+      {
+        "album": "ESTRUS",
+        "artist": "Tove Lo",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
+        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
+      },
+      {
+        "album": "I Am Not A Human Being II (Deluxe)",
+        "artist": "Lil Wayne",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
+        "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
+      },
+      {
+        "album": "Асфальт",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02cb73de80b64303cf98cca551",
+        "url": "https://open.spotify.com/album/6MNLJGWpCo9cUU8y8X9lxp"
       },
       {
         "album": "AJ Tracey",
@@ -122,40 +146,16 @@
         "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
       },
       {
-        "album": "ESTRUS",
-        "artist": "Tove Lo",
-        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
-        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
-      },
-      {
         "album": "Девочка, стоп!",
         "artist": "Арсен Шахунц",
         "cover": "https://i.scdn.co/image/ab67616d00001e023c251d9ae48bd8502602f773",
         "url": "https://open.spotify.com/album/5Bw4bwTXU5LMzJPegWw8MC"
       },
       {
-        "album": "Жиганская",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
         "album": "Три песни",
         "artist": "NAVAI",
         "cover": "https://i.scdn.co/image/ab67616d00001e028b07ffa001a2cc510aa469a7",
         "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
-      },
-      {
-        "album": "AMA DOREN",
-        "artist": "Bobby Vandamme",
-        "cover": "https://i.scdn.co/image/ab67616d00001e025c32ef6fbf103da1c6671058",
-        "url": "https://open.spotify.com/album/05pc4LDuUnuroq0J9yFmUO"
-      },
-      {
-        "album": "AI YoungBoy 2",
-        "artist": "YoungBoy Never Broke Again",
-        "cover": "https://i.scdn.co/image/ab67616d00001e024a92eb0e4fcbe2fb6e1208e5",
-        "url": "https://open.spotify.com/album/1nzUj7VkiaytMmf2KrhK2L"
       }
     ]
   }
