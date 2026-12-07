@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T06:05:53.504Z",
+  "updated": "2026-12-07T06:26:44.707Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -74,15 +74,15 @@
     "topArtists": [
       "Kanye West",
       "Jakone",
-      "Bobby Vandamme"
+      "Fetty Wap"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Love Sosa",
-      "artist": "Chief Keef",
-      "album": "Finally Rich (Deluxe)",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02029545e1d5351a3b98451577",
-      "url": "https://open.spotify.com/track/77PbIbzvnhuXdAqD9Al5JR"
+      "name": "Money Trees",
+      "artist": "Kendrick Lamar, Jay Rock",
+      "album": "good kid, m.A.A.d city",
+      "cover": "https://i.scdn.co/image/ab67616d00001e022cd55246d935a8a77cb4859e",
+      "url": "https://open.spotify.com/track/74tLlkN3rgVzRqQJgPfink"
     },
     "topAlbums": [
       {
@@ -90,12 +90,6 @@
         "artist": "Fetty Wap",
         "cover": "https://i.scdn.co/image/ab67616d00001e02df7c1e1c441dd172ea8f29f9",
         "url": "https://open.spotify.com/album/2gKQvajkEEaDtkqJ8FJ4uw"
-      },
-      {
-        "album": "808s & Heartbreak",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
-        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
         "album": "I Am Not A Human Being II (Deluxe)",
@@ -108,6 +102,12 @@
         "artist": "Jakone, Kiliana",
         "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
         "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+      },
+      {
+        "album": "808s & Heartbreak",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
+        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
         "album": "Rachel",
@@ -134,12 +134,6 @@
         "url": "https://open.spotify.com/album/45UWSDr4RrFAwNfqiFelNj"
       },
       {
-        "album": "GOVA",
-        "artist": "Bobby Vandamme",
-        "cover": "https://i.scdn.co/image/ab67616d00001e020e9d63fd3c0b45e30291ceb1",
-        "url": "https://open.spotify.com/album/4yeuPlDecjfycHYXWlfk6v"
-      },
-      {
         "album": "Graduation",
         "artist": "Kanye West",
         "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
@@ -156,6 +150,12 @@
         "artist": "NAVAI",
         "cover": "https://i.scdn.co/image/ab67616d00001e028b07ffa001a2cc510aa469a7",
         "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
+      },
+      {
+        "album": "Была, не была",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02d8ab76da2085a933eaf13e50",
+        "url": "https://open.spotify.com/album/3J00xbs4ZqYsJyP593S4LI"
       }
     ]
   }
