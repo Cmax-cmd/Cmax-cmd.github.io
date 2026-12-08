@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T06:26:44.707Z",
+  "updated": "2026-12-08T06:10:04.335Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -78,11 +78,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Money Trees",
-      "artist": "Kendrick Lamar, Jay Rock",
-      "album": "good kid, m.A.A.d city",
-      "cover": "https://i.scdn.co/image/ab67616d00001e022cd55246d935a8a77cb4859e",
-      "url": "https://open.spotify.com/track/74tLlkN3rgVzRqQJgPfink"
+      "name": "A Better Place",
+      "artist": "Project AER, cxlt., Lofi Girl",
+      "album": "Best-of lofi hip-hop 2021",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02fb9816c0fecf93437da2830d",
+      "url": "https://open.spotify.com/track/7Bcq1EkR2N7OIlWcUgE2ks"
     },
     "topAlbums": [
       {
@@ -102,12 +102,6 @@
         "artist": "Jakone, Kiliana",
         "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
         "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
-        "album": "808s & Heartbreak",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
-        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
         "album": "Rachel",
@@ -144,6 +138,12 @@
         "artist": "Арсен Шахунц",
         "cover": "https://i.scdn.co/image/ab67616d00001e023c251d9ae48bd8502602f773",
         "url": "https://open.spotify.com/album/5Bw4bwTXU5LMzJPegWw8MC"
+      },
+      {
+        "album": "808s & Heartbreak",
+        "artist": "Kanye West",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
+        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
         "album": "Три песни",
