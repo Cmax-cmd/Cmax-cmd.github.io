@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T06:50:39.804Z",
+  "updated": "2026-12-11T06:47:19.468Z",
   "playing": [
     {
       "name": "Team Fortress 2",
@@ -78,11 +78,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Hate It Or Love It",
-      "artist": "The Game, 50 Cent",
-      "album": "The Documentary",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02b1d860ab1ba847e778b2796d",
-      "url": "https://open.spotify.com/track/2wGSgTmgSF3xjRrHkTc25R"
+      "name": "Let It All Work Out",
+      "artist": "Lil Wayne, Sampha",
+      "album": "Tha Carter V",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02bb1138165ad4ec2306f4e886",
+      "url": "https://open.spotify.com/track/3BUWNzPWz2mDbptZmGEXpB"
     },
     "topAlbums": [
       {
@@ -108,12 +108,6 @@
         "artist": "Dayarga",
         "cover": "https://i.scdn.co/image/ab67616d00001e0259d992919c9ba4b6d0e672aa",
         "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
-      },
-      {
-        "album": "ESTRUS",
-        "artist": "Tove Lo",
-        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
-        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
       },
       {
         "album": "Асфальт",
@@ -144,6 +138,12 @@
         "artist": "Kanye West",
         "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
         "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
+      },
+      {
+        "album": "ESTRUS",
+        "artist": "Tove Lo",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
+        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
       },
       {
         "album": "Три песни",
