@@ -1,23 +1,23 @@
 {
-  "updated": "2026-12-07T08:21:03.624Z",
+  "updated": "2026-12-14T09:12:11.850Z",
   "pages": [
     {
       "page": "index.html",
-      "performance": 61,
+      "performance": 76,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100
     },
     {
       "page": "now.html",
-      "performance": 94,
+      "performance": 89,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100
     },
     {
       "page": "setup.html",
-      "performance": 90,
+      "performance": 91,
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100
