@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-14T07:11:39.686Z",
+  "updated": "2026-12-15T06:47:49.006Z",
   "playing": [
     {
       "name": "ROB RUN",
-      "hours": 4.5
+      "hours": 12.7
     },
     {
       "name": "BeamNG.drive",
@@ -11,7 +11,7 @@
     },
     {
       "name": "Team Fortress 2",
-      "hours": 0.9
+      "hours": 0.6
     }
   ],
   "games": {
@@ -73,24 +73,18 @@
   "listening": {
     "topArtists": [
       "Jakone",
-      "Kanye West",
-      "Fetty Wap"
+      "Bobby Vandamme",
+      "Kanye West"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Let It All Work Out",
-      "artist": "Lil Wayne, Sampha",
-      "album": "Tha Carter V",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02bb1138165ad4ec2306f4e886",
-      "url": "https://open.spotify.com/track/3BUWNzPWz2mDbptZmGEXpB"
+      "name": "По уши в тебя влюблён",
+      "artist": "MiyaGi",
+      "album": "Old Days",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02384057b14b2a88f786673532",
+      "url": "https://open.spotify.com/track/1c2MrmurnG8KlBMEvhyVDI"
     },
     "topAlbums": [
-      {
-        "album": "Fetty Wap (Deluxe)",
-        "artist": "Fetty Wap",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02df7c1e1c441dd172ea8f29f9",
-        "url": "https://open.spotify.com/album/2gKQvajkEEaDtkqJ8FJ4uw"
-      },
       {
         "album": "I Am Not A Human Being II (Deluxe)",
         "artist": "Lil Wayne",
@@ -150,6 +144,12 @@
         "artist": "NAVAI",
         "cover": "https://i.scdn.co/image/ab67616d00001e028b07ffa001a2cc510aa469a7",
         "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
+      },
+      {
+        "album": "По весне",
+        "artist": "Jakone, SCIRENA",
+        "cover": "https://i.scdn.co/image/ab67616d00001e020dfde5755a1974c9f5bf1ee7",
+        "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
       },
       {
         "album": "Была, не была",
