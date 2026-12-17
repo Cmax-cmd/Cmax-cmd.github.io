@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-16T05:49:56.503Z",
+  "updated": "2026-12-17T05:50:29.613Z",
   "playing": [
     {
       "name": "ROB RUN",
-      "hours": 18
+      "hours": 21.4
     },
     {
       "name": "BeamNG.drive",
@@ -73,16 +73,16 @@
   "listening": {
     "topArtists": [
       "Jakone",
-      "Bobby Vandamme",
-      "Kanye West"
+      "MiyaGi",
+      "Bobby Vandamme"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "По уши в тебя влюблён",
-      "artist": "MiyaGi",
-      "album": "Old Days",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02384057b14b2a88f786673532",
-      "url": "https://open.spotify.com/track/1c2MrmurnG8KlBMEvhyVDI"
+      "name": "Горы",
+      "artist": "Netsignala",
+      "album": "Какую песню тебе спеть?",
+      "cover": "https://i.scdn.co/image/ab67616d00001e0269e1e31bdcc3c8ef387c59bd",
+      "url": "https://open.spotify.com/track/3XdUHUySBbyKTldUZk0vt8"
     },
     "topAlbums": [
       {
@@ -104,22 +104,28 @@
         "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
       },
       {
-        "album": "Асфальт",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02cb73de80b64303cf98cca551",
-        "url": "https://open.spotify.com/album/6MNLJGWpCo9cUU8y8X9lxp"
-      },
-      {
         "album": "AJ Tracey",
         "artist": "AJ Tracey",
         "cover": "https://i.scdn.co/image/ab67616d00001e02c66802be82ab680ce70ba32a",
         "url": "https://open.spotify.com/album/45UWSDr4RrFAwNfqiFelNj"
       },
       {
+        "album": "Асфальт",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02cb73de80b64303cf98cca551",
+        "url": "https://open.spotify.com/album/6MNLJGWpCo9cUU8y8X9lxp"
+      },
+      {
         "album": "Graduation",
         "artist": "Kanye West",
         "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
         "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
+      },
+      {
+        "album": "Man On The Moon II: The Legend Of Mr. Rager",
+        "artist": "Kid Cudi",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
+        "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
       },
       {
         "album": "Девочка, стоп!",
@@ -150,12 +156,6 @@
         "artist": "Jakone, SCIRENA",
         "cover": "https://i.scdn.co/image/ab67616d00001e020dfde5755a1974c9f5bf1ee7",
         "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
-      },
-      {
-        "album": "Была, не была",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02d8ab76da2085a933eaf13e50",
-        "url": "https://open.spotify.com/album/3J00xbs4ZqYsJyP593S4LI"
       }
     ]
   }
