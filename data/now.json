@@ -1,9 +1,13 @@
 {
-  "updated": "2026-12-19T05:43:41.793Z",
+  "updated": "2026-12-20T05:42:47.685Z",
   "playing": [
     {
       "name": "ROB RUN",
       "hours": 24.7
+    },
+    {
+      "name": "Drain It All Demo",
+      "hours": 3.1
     },
     {
       "name": "BeamNG.drive",
@@ -74,11 +78,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Superstar (feat. Matthew Santos)",
-      "artist": "Lupe Fiasco, Matthew Santos",
-      "album": "Lupe Fiasco's The Cool",
-      "cover": "https://i.scdn.co/image/ab67616d00001e0292ca0c93a0fb7b281e5184d7",
-      "url": "https://open.spotify.com/track/7dltD9eEX7X1zk8JJ9BS0e"
+      "name": "MONTAGEM ZETORIA XST - Mega Slowed",
+      "artist": "xst, DJ K3YVE, ZXK",
+      "album": "MONTAGEM ZETORIA XST",
+      "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
+      "url": "https://open.spotify.com/track/0aZPhoxLfEN8VrwiagpRas"
     },
     "topAlbums": [
       {
