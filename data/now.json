@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-20T05:42:47.685Z",
+  "updated": "2026-12-22T05:55:50.100Z",
   "playing": [
     {
       "name": "ROB RUN",
-      "hours": 24.7
+      "hours": 24.8
     },
     {
       "name": "Drain It All Demo",
       "hours": 3.1
     },
     {
-      "name": "BeamNG.drive",
-      "hours": 1.5
+      "name": "Wallpaper Engine",
+      "hours": 2.2
     }
   ],
   "games": {
     "count": 49,
-    "totalHours": 485,
+    "totalHours": 487,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -26,7 +26,7 @@
       {
         "name": "Wallpaper Engine",
         "appid": 431960,
-        "hours": 125.1
+        "hours": 127.3
       },
       {
         "name": "Grand Theft Auto V Legacy",
@@ -74,15 +74,15 @@
     "topArtists": [
       "Jakone",
       "MiyaGi",
-      "Bobby Vandamme"
+      "Kid Cudi"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "MONTAGEM ZETORIA XST - Mega Slowed",
-      "artist": "xst, DJ K3YVE, ZXK",
-      "album": "MONTAGEM ZETORIA XST",
-      "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
-      "url": "https://open.spotify.com/track/0aZPhoxLfEN8VrwiagpRas"
+      "name": "DAO",
+      "artist": "MiyaGi, Hloy, Даена",
+      "album": "DAO",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02593c51175645344440d1ec0b",
+      "url": "https://open.spotify.com/track/6oLVILrnke1xK3nNpGO2va"
     },
     "topAlbums": [
       {
@@ -90,6 +90,12 @@
         "artist": "Lil Wayne",
         "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
         "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
+      },
+      {
+        "album": "Man On The Moon II: The Legend Of Mr. Rager",
+        "artist": "Kid Cudi",
+        "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
+        "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
       },
       {
         "album": "Жиганская",
@@ -108,12 +114,6 @@
         "artist": "AJ Tracey",
         "cover": "https://i.scdn.co/image/ab67616d00001e02c66802be82ab680ce70ba32a",
         "url": "https://open.spotify.com/album/45UWSDr4RrFAwNfqiFelNj"
-      },
-      {
-        "album": "Man On The Moon II: The Legend Of Mr. Rager",
-        "artist": "Kid Cudi",
-        "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
-        "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
       },
       {
         "album": "Асфальт",
@@ -152,10 +152,10 @@
         "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
       },
       {
-        "album": "По весне",
-        "artist": "Jakone, SCIRENA",
-        "cover": "https://i.scdn.co/image/ab67616d00001e020dfde5755a1974c9f5bf1ee7",
-        "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
+        "album": "Але Але",
+        "artist": "Jakone",
+        "cover": "https://i.scdn.co/image/ab67616d00001e023ad666b203a1e679f21ea23f",
+        "url": "https://open.spotify.com/album/06HL9HcrJ9j4yt6pdgtQo3"
       }
     ]
   }
