@@ -1,22 +1,22 @@
 {
-  "updated": "2026-12-22T05:55:50.100Z",
+  "updated": "2026-12-23T05:55:13.454Z",
   "playing": [
     {
       "name": "ROB RUN",
       "hours": 24.8
     },
     {
-      "name": "Drain It All Demo",
-      "hours": 3.1
+      "name": "Wallpaper Engine",
+      "hours": 6.8
     },
     {
-      "name": "Wallpaper Engine",
-      "hours": 2.2
+      "name": "Drain It All Demo",
+      "hours": 3.1
     }
   ],
   "games": {
     "count": 49,
-    "totalHours": 487,
+    "totalHours": 492,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -26,7 +26,7 @@
       {
         "name": "Wallpaper Engine",
         "appid": 431960,
-        "hours": 127.3
+        "hours": 131.9
       },
       {
         "name": "Grand Theft Auto V Legacy",
@@ -78,11 +78,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "DAO",
-      "artist": "MiyaGi, Hloy, Даена",
-      "album": "DAO",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02593c51175645344440d1ec0b",
-      "url": "https://open.spotify.com/track/6oLVILrnke1xK3nNpGO2va"
+      "name": "Дорога дальняя",
+      "artist": "Jakone",
+      "album": "Дорога дальняя",
+      "cover": "https://i.scdn.co/image/ab67616d00001e025f706b57219abe4d0e75643d",
+      "url": "https://open.spotify.com/track/5YNKCRZA5rU0TK3gAzwTo5"
     },
     "topAlbums": [
       {
