@@ -62,7 +62,7 @@
     (function step() {
       if (jobs.get(cv) !== job) return; // a newer draw on this canvas took over
       for (let n = 0; n < Math.max(1, rows / 16) && y < rows; n++, y++) row(y);
-      if (y < rows) { g.shadowBlur = 0; g.fillStyle = "#ff9cc2"; g.fillRect(0, y * ch, size, 2); requestAnimationFrame(step); }
+      if (y < rows) { g.shadowBlur = 0; g.fillStyle = window.ACCENT || "#ff9cc2"; g.fillRect(0, y * ch, size, 2); requestAnimationFrame(step); }
     })();
   }
 

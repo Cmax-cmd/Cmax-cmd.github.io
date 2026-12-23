@@ -40,13 +40,6 @@
     .stage .empty { text-align: center; font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 24px; }
     .controls { display: flex; flex-direction: column; gap: 16px; }
     .field input[type="range"] { height: auto; padding: 0; accent-color: var(--accent); background: none; border: 0; }
-    .seg { display: flex; gap: 4px; flex-wrap: wrap; }
-    .seg button {
-      height: 32px; padding: 0 12px; border-radius: 8px; cursor: pointer;
-      font: inherit; font-size: 13px; color: var(--text-2); background: var(--raised); border: 1px solid var(--line);
-      transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
-    }
-    .seg button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
     .swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; border: 1px solid var(--line-strong); }
     @media (max-width: 820px) { .cut-layout { grid-template-columns: 1fr; } }
   </style>
@@ -194,7 +187,7 @@
       const pts = shapeOpen.length ? shapeOpen : tool === "shape" ? shape : [];
       if (!pts.length) return;
       const k = view.width / view.getBoundingClientRect().width || 1;
-      vctx.save(); vctx.strokeStyle = "#ff9cc2"; vctx.fillStyle = "#ff9cc2"; vctx.lineWidth = 2 * k;
+      vctx.save(); vctx.strokeStyle = vctx.fillStyle = ACCENT; vctx.lineWidth = 2 * k;
       vctx.beginPath(); pts.forEach(([x, y], i) => (i ? vctx.lineTo(x, y) : vctx.moveTo(x, y)));
       if (!shapeOpen.length) vctx.closePath();
       vctx.stroke();

@@ -79,7 +79,7 @@
             <text x="100" y="174" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#fff">N</text>
           </g>
           <!-- field lines, brighter as the magnet gets close -->
-          <g id="field" stroke="#ff9cc2" fill="none" stroke-width="1.5">
+          <g id="field" stroke="var(--accent)" fill="none" stroke-width="1.5">
             <path d="M88 184 C60 200 60 230 92 250"/><path d="M112 184 C140 200 140 230 108 250"/>
           </g>
           <!-- PCB and Hall sensor -->
@@ -96,7 +96,7 @@
           <span><b style="color:#f1e9ee">━</b> key travel</span>
           <span><b style="color:#8f828b">┄</b> actuation point</span>
           <span><b style="color:#a7a1aa">■</b> mechanical</span>
-          <span><b style="color:#ff9cc2">■</b> Hall effect</span>
+          <span><b style="color:var(--accent)">■</b> Hall effect</span>
           <span><b style="color:#ffe9f3">■</b> rapid trigger</span>
         </div>
       </div>
@@ -204,7 +204,7 @@
       ctx.strokeStyle = "#f1e9ee"; ctx.lineWidth = 2; ctx.beginPath();
       hist.forEach((h, i) => { const x = 36 + i * dx + (240 - n) * dx, y = top + (h.x / MAX) * plotH; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
       ctx.stroke(); ctx.lineWidth = 1;
-      [["mech", "#a7a1aa", "mechanical"], ["he", "#ff9cc2", "Hall effect"], ["rt", "#ffe9f3", "rapid trigger"]].forEach(([k, col, label], li) => {
+      [["mech", "#a7a1aa", "mechanical"], ["he", ACCENT, "Hall effect"], ["rt", "#ffe9f3", "rapid trigger"]].forEach(([k, col, label], li) => {
         const y = top + plotH + 16 + li * (lane + 4);
         ctx.fillStyle = "rgba(241,233,238,0.05)"; ctx.fillRect(36, y, W - 36, lane);
         ctx.fillStyle = col;

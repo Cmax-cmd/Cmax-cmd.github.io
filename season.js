@@ -7,6 +7,7 @@
   const m = new Date().getMonth();
   const s = pick || (m === 11 || m < 2 ? "winter" : m > 7 && m < 11 ? "autumn" : "spring");
   const a = s === "winter" ? "#f3c5dd" : s === "autumn" ? "#ffab94" : "";
+  window.ACCENT = a || "#ff9cc2"; // for canvas drawing, which can't read var(--accent); add 2 hex digits for alpha
   if (!a) return;
   document.documentElement.style.setProperty("--accent", a);
   const icon = document.querySelector('link[rel="icon"]');

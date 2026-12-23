@@ -51,6 +51,7 @@
       <nav class="jump" aria-label="On this page">
         <a href="#about">About me</a>
         <a href="#proof">Case study</a>
+        <a href="#notes">Notes</a>
         <a href="#blueprints">Workflows to import</a>
         <a href="#savings">What it saves</a>
         <a href="#contact">Contact</a>
@@ -130,7 +131,7 @@
       <form class="panel contact" id="contact-form">
         <div class="fields">
           <label class="field">Your name<input name="name" maxlength="100" autocomplete="name" /></label>
-          <label class="field">How I can reply (email, Discord…)<input name="reply" maxlength="200" autocomplete="email" /></label>
+          <label class="field">How I can reply (email, Discord…)<input name="reply" maxlength="200" autocomplete="email" required /></label>
         </div>
         <label class="field">Message<textarea name="message" required minlength="10" maxlength="3000" rows="6"></textarea></label>
         <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -152,7 +153,7 @@
       const docs = +$("roi-docs").value || 0, min = +$("roi-min").value || 0, share = Math.min(100, Math.max(0, +$("roi-share").value || 0)) / 100, rate = +$("roi-rate").value || 0;
       const hours = (docs * min * share) / 60;
       $("roi-hours").textContent = hours.toFixed(1);
-      $("roi-year").textContent = "€" + Math.round(hours * 12 * rate).toLocaleString("de-DE");
+      $("roi-year").textContent = "€" + Math.round(hours * 12 * rate).toLocaleString("en-GB");
     }
     $("roi").addEventListener("input", roi); roi();
 

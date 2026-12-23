@@ -15,12 +15,20 @@
   };
   window.LAB_KEYS = KEYS;
 
+  // a small "saved" note the first time a page stores a new best, so the testers visibly feed the Lab card
+  let noted = false;
+  const savedNote = () => {
+    if (noted || location.pathname.endsWith("lab.html")) return; noted = true;
+    const n = document.createElement("p"); n.className = "lab-saved"; n.setAttribute("role", "status");
+    n.innerHTML = 'New best saved to your <a href="/lab.html">Lab card</a>';
+    document.body.append(n); setTimeout(() => n.remove(), 4000);
+  };
   window.labSave = (key, value) => {
     const k = KEYS[key]; if (!k) return;
     try {
       const old = localStorage.getItem(key);
       const better = old === null || k.keep === "last" || (k.keep === "max" ? +value > +old : +value < +old);
-      if (better) localStorage.setItem(key, value);
+      if (better) { localStorage.setItem(key, value); savedNote(); }
     } catch {}
   };
   window.labRead = () => Object.entries(KEYS).map(([key, k]) => {

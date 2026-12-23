@@ -51,6 +51,7 @@
       <nav class="jump" aria-label="Auf dieser Seite">
         <a href="#about">Über mich</a>
         <a href="#proof">Fallbeispiel</a>
+        <a href="#notes">Notizen</a>
         <a href="#blueprints">Workflows zum Importieren</a>
         <a href="#savings">Was es spart</a>
         <a href="#contact">Kontakt</a>
@@ -60,7 +61,7 @@
     <section id="about" class="section">
       <div class="section-head"><h2>Über mich</h2></div>
       <div class="stats" data-cmd="whoami">
-        <div class="stat"><span class="num">Rolle</span><span class="lbl">Head of AI in der Firma, in der ich arbeite</span></div>
+        <div class="stat"><span class="num">Rolle</span><span class="lbl">Head of AI in einem Wiener Unternehmen</span></div>
         <div class="stat"><span class="num">Ausbildung</span><span class="lbl">Lehrabschlussprüfung Betriebstechnik bestanden, September 2026</span></div>
         <div class="stat"><span class="num">als Nächstes</span><span class="lbl">CCNA, geplant für März 2027</span></div>
         <div class="stat"><span class="num">n8n</span><span class="lbl">einige Monate echte Arbeit damit, und noch viel zu lernen</span></div>
@@ -130,7 +131,7 @@
       <form class="panel contact" id="contact-form">
         <div class="fields">
           <label class="field">Ihr Name<input name="name" maxlength="100" autocomplete="name" /></label>
-          <label class="field">Wie ich antworten kann (E-Mail, Discord …)<input name="reply" maxlength="200" autocomplete="email" /></label>
+          <label class="field">Wie ich antworten kann (E-Mail, Discord …)<input name="reply" maxlength="200" autocomplete="email" required /></label>
         </div>
         <label class="field">Nachricht<textarea name="message" required minlength="10" maxlength="3000" rows="6"></textarea></label>
         <label class="hp" aria-hidden="true">Bitte leer lassen<input name="website" tabindex="-1" autocomplete="off" /></label>
@@ -151,7 +152,7 @@
     function roi() {
       const docs = +$("roi-docs").value || 0, min = +$("roi-min").value || 0, share = Math.min(100, Math.max(0, +$("roi-share").value || 0)) / 100, rate = +$("roi-rate").value || 0;
       const hours = (docs * min * share) / 60;
-      $("roi-hours").textContent = hours.toFixed(1);
+      $("roi-hours").textContent = hours.toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
       $("roi-year").textContent = Math.round(hours * 12 * rate).toLocaleString("de-DE") + " €";
     }
     $("roi").addEventListener("input", roi); roi();

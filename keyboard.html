@@ -43,7 +43,7 @@
     /* spacers carry no padding or border, or they grow past their width and push the row out of the board */
     .key.gap { visibility: hidden; padding: 0; border: 0; }
     .key.knob { border-radius: 50%; justify-content: center; align-items: center; }
-    .key.done { color: var(--text); background: #2a2029; border-color: rgba(255, 156, 194, 0.25); }
+    .key.done { color: var(--text); background: #2a2029; border-color: color-mix(in srgb, var(--accent) 25%, transparent); }
     /* pressed always wins, also over the heatmap colours */
     .key.down { color: var(--on-accent) !important; background: var(--accent) !important; border-color: var(--accent); transform: translateY(1px); }
     .kb-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
@@ -97,7 +97,7 @@
     </div>
     <p class="log" id="log">Waiting for a key</p>
     <p class="missing" id="missing"></p>
-    <p class="note">The browser only sees a key as down or up. Hall effect tricks like adjustable actuation and rapid trigger happen inside the keyboard, so they can't be measured here. Fn never reaches the browser either. <a href="hall-effect.html" style="color:var(--accent)">How Hall effect keys work</a>.</p>
+    <p class="note">The browser only sees a key as down or up. Hall effect tricks like adjustable actuation and rapid trigger happen inside the keyboard, so they can't be measured here. Fn never reaches the browser either. <a href="hall-effect.html">How Hall effect keys work</a>.</p>
 
     <section class="panel" id="typing" aria-labelledby="typing-h" style="margin-top:48px">
       <h2 id="typing-h">Typing test</h2>
@@ -198,7 +198,7 @@
       const max = Math.max(1, ...heat.values());
       for (const [k, n] of heat) {
         const a = n / max;
-        k.style.background = `rgba(255,156,194,${(0.12 + 0.75 * a).toFixed(2)})`;
+        k.style.background = `color-mix(in srgb, var(--accent) ${Math.round(12 + 75 * a)}%, transparent)`;
         k.style.color = a > 0.5 ? "var(--on-accent)" : "var(--text)";
       }
       for (const [k] of miss) k.style.boxShadow = "inset 0 0 0 2px #e5484d";
@@ -254,8 +254,11 @@
     }
     tyNew();
 
+    // keep browser shortcuts, Tab and button presses working; swallow the rest so tested keys don't scroll or trigger things
+    const passThrough = (e) => e.ctrlKey || e.metaKey || e.key === "Tab" || /^F\d+$/.test(e.key) ||
+      (!ty.armed && (e.key === " " || e.key === "Enter") && document.activeElement?.matches("button, a, input, select, textarea"));
     addEventListener("keydown", (e) => {
-      e.preventDefault();
+      if (!passThrough(e)) e.preventDefault();
       tyKey(e);
       const k = byCode.get(ALIAS[e.code] || e.code);
       $("log").textContent = (e.repeat ? "repeat  " : "down    ") + e.code + "  (" + JSON.stringify(e.key) + ")" + (k ? "" : "  not on this layout");
@@ -266,7 +269,7 @@
       render();
     });
     addEventListener("keyup", (e) => {
-      e.preventDefault();
+      if (!passThrough(e)) e.preventDefault();
       const k = byCode.get(ALIAS[e.code] || e.code);
       if (k) { held.delete(k); k.classList.remove("down"); }
       // knob and media keys often send no keyup

@@ -158,7 +158,8 @@
   }, true);
   function storm() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const m = new Date().getMonth();
+    let pick = null; try { pick = localStorage.getItem("season"); } catch {}
+    const m = { winter: 0, autumn: 9, spring: 3, summer: 6 }[pick] ?? new Date().getMonth(); // a "season …" pick wins
     const look = m === 11 || m < 2 ? { chars: "*.+*", cols: ["#ffffff", "#dfe7f0", "#c4cedc"] }
       : m >= 8 && m <= 10 ? { chars: "*',`~", cols: ["#c2471a", "#e0702a", "#f2a23a", "#ffd27a"] }
       : m >= 5 && m <= 7 ? { chars: "',`.", cols: ["#4c9a4f", "#79bf6a", "#b5e39a"] }
@@ -187,20 +188,31 @@
     })(t0);
   }
 
+  // ---- skip link for keyboard users, and ⌘K instead of Ctrl K on Apple devices
+  const main = document.querySelector("main");
+  if (main) {
+    const skip = document.createElement("a"); skip.className = "skip"; main.id ||= "main"; skip.href = "#" + main.id; skip.textContent = "Skip to content";
+    skip.addEventListener("click", (e) => { e.preventDefault(); main.tabIndex = -1; main.focus(); });
+    document.body.prepend(skip);
+  }
+  if (/Mac|iPhone|iPad/.test(navigator.userAgent)) document.querySelectorAll(".jump-hint button").forEach((b) => (b.textContent = "⌘K"));
+
   // ---- "More" in the top menu and a site map in the footer, built from the page list above.
   // Links are root-based so they also work from the 404 page on any deep path.
   const nameOf = Object.fromEntries(PAGES.map(([name, href]) => [href, name]));
   const link = (href, text) => { const a = document.createElement("a"); a.href = "/" + href; a.textContent = text || nameOf[href]; return a; };
   const menu = document.querySelector(".menu");
   if (menu) {
-    const inMenu = new Set([...menu.querySelectorAll("a")].map((a) => a.getAttribute("href")));
+    const links = [...menu.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    const inMenu = new Set(links), cutOnPhones = new Set(links.slice(3)); // home.css hides menu items 4+ at <=520px
     const li = document.createElement("li"); li.className = "more-menu";
     const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "More"; btn.setAttribute("aria-expanded", "false");
     const list = document.createElement("ul"); list.hidden = true;
     for (const [, href] of PAGES) {
       if (href === "./" || href.startsWith("http") || /[#?]/.test(href)) continue; // parts of pages stay in the footer map
       const item = document.createElement("li");
-      if (inMenu.has(href)) item.className = "in-menu"; // shown in More only where the menu is cut short (phones)
+      if (cutOnPhones.has(href)) item.className = "in-menu"; // shown in More only where the menu is cut short (phones)
+      else if (inMenu.has(href)) continue;
       item.append(link(href)); list.append(item);
     }
     const toggle = (open) => { list.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };

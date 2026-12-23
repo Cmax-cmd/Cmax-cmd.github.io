@@ -14,7 +14,8 @@ const FOOTER = `<footer class="footer">
     <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>`;
 // shared files every page needs offline, next to the pages themselves
-const SHARED = ["/home.css", "/palette.js", "/season.js", "/lab.js", "/desk-map.js", "/ascii-cover.js", "/cutout-core.js", "/block-font.js", "/gear.js", "/favicon.svg"];
+const SHARED = ["/home.css", "/palette.js", "/season.js", "/lab.js", "/desk-map.js", "/ascii-cover.js", "/cutout-core.js", "/block-font.js", "/gear.js", "/favicon.svg",
+  "/sandbox.js", "/vendor/n8n-snippets/find-invoice-date.js", "/vendor/n8n-snippets/find-invoice-number.js", "/vendor/n8n-snippets/clean-file-name.js", "/vendor/n8n-snippets/score-match.js"];
 
 const check = process.argv.includes("--check");
 const changed = [];

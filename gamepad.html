@@ -39,7 +39,7 @@
     .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
     .btns span { min-width: 44px; padding: 6px 8px; border-radius: 6px; text-align: center; font-size: 12px; color: var(--text-2); background: var(--raised); border: 1px solid var(--line); }
     .btns span.on { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
-    .btns span.seen:not(.on) { border-color: rgba(255, 156, 194, 0.4); }
+    .btns span.seen:not(.on) { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
   </style>
 
   <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -119,9 +119,9 @@
       g.strokeStyle = "rgba(241,233,238,0.16)"; g.lineWidth = s / 160;
       g.beginPath(); g.arc(m, m, rad, 0, Math.PI * 2); g.stroke();
       g.beginPath(); g.arc(m, m, rad * 0.05 + 1, 0, Math.PI * 2); g.stroke(); // the 0.05 drift ring
-      g.strokeStyle = "rgba(255,156,194,0.35)"; g.beginPath();
+      g.strokeStyle = ACCENT + "59"; g.beginPath();
       trail.forEach(([tx, ty], i) => (i ? g.lineTo : g.moveTo).call(g, m + tx * rad, m + ty * rad)); g.stroke();
-      g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#ff9cc2";
+      g.fillStyle = ACCENT;
       g.beginPath(); g.arc(m + x * rad, m + y * rad, s / 22, 0, Math.PI * 2); g.fill();
       const mag = Math.hypot(x, y);
       r.textContent = mag.toFixed(2) + (mag > 0.02 && mag < 0.15 ? "  drift?" : "");

@@ -137,12 +137,13 @@
     let speed = 960, x = 0, last = 0, frames = 0, fpsT = 0, running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
     $("speed").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
+      if (!running) requestAnimationFrame(frame); // the loop sleeps while stopped
       speed = +b.dataset.v; running = true;
       for (const o of $("speed").children) o.setAttribute("aria-pressed", String(o === b));
     });
     const runner = $("runner"), track = $("track");
-    (function frame(t) {
-      if (!running) { last = 0; return requestAnimationFrame(frame); }
+    function frame(t) {
+      if (!running) { last = 0; return; }
       if (last) {
         const dt = (t - last) / 1000, w = track.clientWidth + runner.offsetWidth;
         x = (x + speed * dt) % w;
@@ -152,7 +153,8 @@
       } else fpsT = t;
       last = t;
       requestAnimationFrame(frame);
-    })(performance.now());
+    }
+    if (running) requestAnimationFrame(frame);
   </script>
   <script src="lab.js"></script>
   <script src="palette.js" defer></script>
