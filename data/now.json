@@ -1,32 +1,23 @@
 {
-  "updated": "2026-12-23T05:55:13.454Z",
+  "updated": "2026-12-23T14:33:43.412Z",
   "playing": [
     {
       "name": "ROB RUN",
       "hours": 24.8
     },
     {
-      "name": "Wallpaper Engine",
-      "hours": 6.8
-    },
-    {
-      "name": "Drain It All Demo",
-      "hours": 3.1
+      "name": "FPV Freerider",
+      "hours": 4.6
     }
   ],
   "games": {
-    "count": 49,
-    "totalHours": 492,
+    "count": 48,
+    "totalHours": 356,
     "top": [
       {
         "name": "Counter-Strike 2",
         "appid": 730,
         "hours": 140.7
-      },
-      {
-        "name": "Wallpaper Engine",
-        "appid": 431960,
-        "hours": 131.9
       },
       {
         "name": "Grand Theft Auto V Legacy",
@@ -59,30 +50,35 @@
         "hours": 8.9
       },
       {
-        "name": "Lossless Scaling",
-        "appid": 993090,
-        "hours": 8.4
-      },
-      {
         "name": "Phasmophobia",
         "appid": 739630,
         "hours": 6.7
+      },
+      {
+        "name": "Portal",
+        "appid": 400,
+        "hours": 6.4
+      },
+      {
+        "name": "Scam With Your Friends",
+        "appid": 4954910,
+        "hours": 5.6
       }
     ]
   },
   "listening": {
     "topArtists": [
+      "xst",
       "Jakone",
-      "MiyaGi",
-      "Kid Cudi"
+      "MiyaGi"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Дорога дальняя",
-      "artist": "Jakone",
-      "album": "Дорога дальняя",
-      "cover": "https://i.scdn.co/image/ab67616d00001e025f706b57219abe4d0e75643d",
-      "url": "https://open.spotify.com/track/5YNKCRZA5rU0TK3gAzwTo5"
+      "name": "Da BCT Pro Ladrão Que Roubou Seu Coração",
+      "artist": "Mc Pogba, DJ Alex BNH",
+      "album": "Da BCT Pro Ladrão Que Roubou Seu Coração",
+      "cover": "https://i.scdn.co/image/ab67616d00001e026fff9b015d3197cc1c6c56b4",
+      "url": "https://open.spotify.com/track/5IYkoQ9OUWEtPHo79Btnov"
     },
     "topAlbums": [
       {
@@ -90,6 +86,12 @@
         "artist": "Lil Wayne",
         "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
         "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
+      },
+      {
+        "album": "MONTAGEM ZETORIA XST",
+        "artist": "xst, DJ K3YVE, ZXK",
+        "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
+        "url": "https://open.spotify.com/album/3CW3qUPojRP5zAgxW62XcK"
       },
       {
         "album": "Man On The Moon II: The Legend Of Mr. Rager",
@@ -102,12 +104,6 @@
         "artist": "Jakone, Kiliana",
         "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
         "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
-        "album": "Rachel",
-        "artist": "Dayarga",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0259d992919c9ba4b6d0e672aa",
-        "url": "https://open.spotify.com/album/6BO0W8tsdRGUQnjtEYLV21"
       },
       {
         "album": "AJ Tracey",
