@@ -7,6 +7,7 @@
   const PAGES = [
     ["Home", "./", "start index"],
     ["Work", "work.html", "n8n automation hire contact email freelance job"],
+    ["Arbeit (Deutsch)", "work.de.html", "german deutsch kontakt automatisierung"],
     ["Contact", "work.html#contact", "message email write hire reach"],
     ["Setup", "setup.html", "gear pc build peripherals desk monitor keyboard mouse"],
     ["Projects", "projects.html", "all projects tools"],
@@ -29,6 +30,8 @@
     ["How Hall effect keys work", "hall-effect.html", "magnetic rapid trigger actuation"],
     ["How the sakura works", "project-sakura.html", "write-up ascii engine"],
     ["Invoice sorting", "project-invoices.html", "n8n automation case study ocr"],
+    ["Note: from 36% to 8%", "note-36-to-8.html", "write-up blog review rounds invoice"],
+    ["Note: why no AI", "note-no-ai.html", "write-up blog rules invoice"],
     ["Invoice sandbox", "project-invoices.html#sandbox", "try rules receipt demo n8n"],
     ["n8n workflows to import", "work.html#blueprints", "json blueprint template download"],
     ["Changelog", "making-of.html#changelog", "history commits changes"],
@@ -57,7 +60,7 @@
   const YAW = { cs2: 0.022, apex: 0.022, valorant: 0.07, overwatch: 0.0066, cod: 0.0066 };
   const COMMANDS = {
     help: { usage: "", about: "list the commands", run: () => Object.entries(COMMANDS).map(([n, c]) => (n + " " + c.usage).padEnd(36) + "  " + c.about).join("\n") },
-    whoami: { usage: "", about: "who runs this site", run: () => "Cmax. n8n automations at work, PC hardware, sim racing and ASCII art at home.\nwork.html has the automation side, setup.html the desk." },
+    whoami: { usage: "", about: "who runs this site", run: () => "Cristian, online as Cmax. n8n automations at work, PC hardware, sim racing and ASCII art at home.\nwork.html has the automation side, setup.html the desk." },
     status: { usage: "", about: "what I'm playing right now", run: async () => {
       const n = await fetch(LIVE_URL).then((r) => r.json()).catch(() => null);
       if (!n) return "Couldn't reach the live check.";
@@ -210,7 +213,7 @@
   if (foot) {
     const map = document.createElement("nav"); map.className = "sitemap"; map.setAttribute("aria-label", "All pages");
     for (const [title, hrefs] of [
-      ["Work", ["work.html", "project-invoices.html", "work.html#blueprints", "work.html#contact"]],
+      ["Work", ["work.html", "work.de.html", "project-invoices.html", "note-36-to-8.html", "note-no-ai.html", "work.html#blueprints", "work.html#contact"]],
       ["About me", ["setup.html", "now.html", "now.html#albums", "now.html#games"]],
       ["Tools", ["lab.html", "keyboard.html", "mouse.html", "monitor.html", "gamepad.html", "cutout.html"]],
       ["ASCII and more", ["projects.html", "sakura.html", "sakura.html?clock", "ascii-cam.html", "ascii-pc.html", "hall-effect.html", "project-sakura.html"]],

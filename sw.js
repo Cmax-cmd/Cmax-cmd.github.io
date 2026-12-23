@@ -2,12 +2,13 @@
 // Online, everything comes fresh from the network (and the copy here is refreshed);
 // the stored copy is only used when the network fails. Live data (Spotify/Steam,
 // GitHub API, visitor counts) is never stored.
-const CACHE = "cmax-8df95824";
+const CACHE = "cmax-e8417470";
 const PRECACHE = [
   "/", "/404.html", "/ascii-cam.html", "/ascii-pc.html", "/cutout.html", "/gamepad.html", "/guestbook.html", "/hall-effect.html",
-  "/keyboard.html", "/lab.html", "/making-of.html", "/monitor.html", "/mouse.html", "/now.html", "/project-invoices.html", "/project-sakura.html",
-  "/projects.html", "/sakura.html", "/setup.html", "/work.html", "/home.css", "/palette.js", "/season.js", "/lab.js",
-  "/desk-map.js", "/ascii-cover.js", "/cutout-core.js", "/block-font.js", "/gear.js", "/favicon.svg",
+  "/keyboard.html", "/lab.html", "/making-of.html", "/monitor.html", "/mouse.html", "/note-36-to-8.html", "/note-no-ai.html", "/now.html",
+  "/project-invoices.html", "/project-sakura.html", "/projects.html", "/sakura.html", "/setup.html", "/work.de.html", "/work.html", "/home.css",
+  "/palette.js", "/season.js", "/lab.js", "/desk-map.js", "/ascii-cover.js", "/cutout-core.js", "/block-font.js", "/gear.js",
+  "/favicon.svg",
 ];
 const FONTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 

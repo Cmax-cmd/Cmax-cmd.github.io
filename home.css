@@ -88,6 +88,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 .hero-text { animation: rise 400ms var(--ease) both; }
 .crumb { display: inline-block; margin: 0 0 16px; font-size: 14px; color: var(--muted); transition: color var(--fast) var(--ease); }
 .crumb::before { content: "‹ "; }
+.crumb.lang::before { content: none; }
 .crumb:hover { color: var(--accent); }
 .hero h1 {
   font-family: var(--display); font-weight: 600;
@@ -106,6 +107,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter-r) 0 var(--gut
 }
 .btn:hover { background: var(--well); }
 .btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn-solid { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn-solid:hover { background: #ffb3d1; border-color: #ffb3d1; }
 .hero-tree { position: relative; height: min(580px, 72svh); }
@@ -547,3 +549,7 @@ p.verdict-tag { margin: 8px 0 0; align-self: flex-start; }
 .sandbox-out div:nth-last-child(-n+2) .v.bad { color: #ffb38a; }
 @media (max-width: 760px) { .sandbox-grid { grid-template-columns: 1fr; } }
 .jump a[aria-current="page"] { color: var(--text); border-color: var(--accent); }
+
+/* links inside running text get an underline, so they don't rely on colour alone */
+.footer p a, .note a, .lede a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.footer p a:hover, .note a:hover, .lede a:hover { text-decoration-color: currentColor; }
