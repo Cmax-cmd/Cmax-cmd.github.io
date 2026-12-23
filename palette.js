@@ -60,7 +60,7 @@
   const YAW = { cs2: 0.022, apex: 0.022, valorant: 0.07, overwatch: 0.0066, cod: 0.0066 };
   const COMMANDS = {
     help: { usage: "", about: "list the commands", run: () => Object.entries(COMMANDS).map(([n, c]) => (n + " " + c.usage).padEnd(36) + "  " + c.about).join("\n") },
-    whoami: { usage: "", about: "who runs this site", run: () => "Cristian, online as Cmax. n8n automations at work, PC hardware, sim racing and ASCII art at home.\nwork.html has the automation side, setup.html the desk." },
+    whoami: { usage: "", about: "who runs this site", run: () => "Cristian, online as Cmax. Head of AI at work, in Vienna. n8n automations by day; PC hardware, sim racing and ASCII art at home.\nwork.html has the automation side, setup.html the desk." },
     status: { usage: "", about: "what I'm playing right now", run: async () => {
       const n = await fetch(LIVE_URL).then((r) => r.json()).catch(() => null);
       if (!n) return "Couldn't reach the live check.";
