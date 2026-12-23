@@ -1,0 +1,24 @@
+# On every push: the shared menu, footer, sitemap and offline list must be in step
+# (fix with `node tools/sync.mjs`), and the invoice sandbox rules must still pass.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Pages in step
+        run: node tools/sync.mjs --check
+      - name: Invoice sandbox rules
+        run: node tools/sandbox.test.js

@@ -1,0 +1,89 @@
+{
+  "name": "Find the invoice date",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Find the invoice date\nThe date finder from github.com/Cmax-cmd/n8n-snippets in a Code node. It prefers dates next to a label like “Invoice date” and throws out dates far from when the mail arrived (the 2006 one in the test texts).\n\nRun it, then swap **Test texts** for your own text from *Extract from File* or OCR.",
+        "width": 520,
+        "height": 240
+      },
+      "id": "66a38191-134b-46cd-bf76-b2c84d7a7eaa",
+      "name": "Note 495a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "853d3a55-865e-4ac7-838f-b7ee15323464",
+      "name": "Run it",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// test texts in the formats invoices really use; replace this node with your PDF or OCR text\nreturn [\n  { json: { text: \"Rechnungsdatum: 05.09.2026\\nLieferdatum 01.09.2026\", mailDate: \"2026-09-06\" } },\n  { json: { text: \"Invoice date: September 26, 2026\\nDue: October 10, 2026\", mailDate: \"2026-09-27\" } },\n  { json: { text: \"INVOICE 26-SEP-2026 total 120.00\", mailDate: \"2026-09-27\" } },\n  { json: { text: \"Kunde seit 14.02.2006\\nBeleg 26.09.2026\", mailDate: \"2026-09-26\" } },\n  { json: { text: \"Order 05/31/26 shipped\", mailDate: \"2026-06-01\" } },\n];"
+      },
+      "id": "0e856fc6-75c9-43f3-9b20-62b5a6cd7dcb",
+      "name": "Test texts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "/**\n * findInvoiceDate(text, options) → \"YYYY-MM-DD\" or null\n *\n * Finds the invoice date in text pulled from a PDF or OCR. Handles the formats\n * invoices actually use:\n *   05.09.2026  5.9.26  2026-09-05  05-09-2026  05/09/2026  09/05/2026 (US)\n *   26-SEP-2026  26 Sep 2026  September 26, 2026  26. März 2026\n *\n * Dates next to a label like \"Invoice date\" or \"Rechnungsdatum\" win over any\n * other date in the text. Dates far from `refDate` (usually when the mail\n * arrived) are thrown out, which stops an old date in the small print from\n * filing the invoice under the wrong year.\n *\n * options:\n *   refDate  Date or ISO string to judge plausibility against (default: today)\n *   before   how many days before refDate a date may be (default 400)\n *   after    how many days after refDate a date may be (default 45)\n *   us       true / false to force month-first slash dates; default guesses\n */\nfunction findInvoiceDate(text, options = {}) {\n  if (!text) return null;\n  const ref = options.refDate ? new Date(options.refDate) : new Date();\n  const before = options.before ?? 400, after = options.after ?? 45;\n\n  const MONTHS = {\n    jan: 1, january: 1, januar: 1, jänner: 1, jaenner: 1,\n    feb: 2, february: 2, februar: 2, mar: 3, march: 3, mär: 3, märz: 3, maerz: 3,\n    apr: 4, april: 4, may: 5, mai: 5, jun: 6, june: 6, juni: 6, jul: 7, july: 7, juli: 7,\n    aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10, okt: 10, oktober: 10,\n    nov: 11, november: 11, dec: 12, december: 12, dez: 12, dezember: 12,\n  };\n  const LABEL = /(invoice\\s*date|date\\s*of\\s*invoice|rechnungsdatum|belegdatum|ausstellungsdatum|datum|date)\\s*[:#.]?\\s*$/i;\n\n  // a US document writes 05/31/26; if any slash date has a first part > 12 it can't be US\n  const slashPairs = [...text.matchAll(/\\b(\\d{1,2})\\/(\\d{1,2})\\/(\\d{2,4})\\b/g)].map((m) => [+m[1], +m[2]]);\n  const us = options.us ?? (slashPairs.some(([a, b]) => b > 12 && a <= 12) && !slashPairs.some(([a]) => a > 12));\n\n  const year = (y) => (y.length === 2 ? 2000 + +y : +y);\n  const found = [];\n  const add = (index, y, m, d) => {\n    if (m < 1 || m > 12 || d < 1 || d > 31) return;\n    const date = new Date(Date.UTC(y, m - 1, d));\n    if (date.getUTCMonth() !== m - 1) return; // 31.02. and friends\n    const labelled = LABEL.test(text.slice(Math.max(0, index - 40), index));\n    found.push({ date, labelled, index });\n  };\n\n  for (const m of text.matchAll(/\\b(\\d{4})-(\\d{1,2})-(\\d{1,2})\\b/g)) add(m.index, +m[1], +m[2], +m[3]);\n  for (const m of text.matchAll(/\\b(\\d{1,2})\\.\\s?(\\d{1,2})\\.\\s?(\\d{4}|\\d{2})\\b/g)) add(m.index, year(m[3]), +m[2], +m[1]);\n  for (const m of text.matchAll(/\\b(\\d{1,2})-(\\d{1,2})-(\\d{4})\\b/g)) add(m.index, +m[3], +m[2], +m[1]);\n  for (const m of text.matchAll(/\\b(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4}|\\d{2})\\b/g)) {\n    const [a, b] = [+m[1], +m[2]];\n    us ? add(m.index, year(m[3]), a, b) : add(m.index, year(m[3]), b, a);\n  }\n  const monthWord = \"([A-Za-zäÄ]{3,9})\";\n  for (const m of text.matchAll(new RegExp(`\\\\b(\\\\d{1,2})[.\\\\-\\\\s]+${monthWord}[.\\\\-\\\\s,]+(\\\\d{4}|\\\\d{2})\\\\b`, \"g\"))) {\n    const mo = MONTHS[m[2].toLowerCase()];\n    if (mo) add(m.index, year(m[3]), mo, +m[1]);\n  }\n  for (const m of text.matchAll(new RegExp(`\\\\b${monthWord}\\\\.?\\\\s+(\\\\d{1,2}),?\\\\s+(\\\\d{4})\\\\b`, \"g\"))) {\n    const mo = MONTHS[m[1].toLowerCase()];\n    if (mo) add(m.index, +m[3], mo, +m[2]);\n  }\n\n  const day = 864e5;\n  const plausible = found.filter(({ date }) => date - ref <= after * day && ref - date <= before * day);\n  if (!plausible.length) return null;\n  plausible.sort((a, b) => (b.labelled - a.labelled) || (a.index - b.index));\n  return plausible[0].date.toISOString().slice(0, 10);\n}\n\n// ---- used like this, once per item\nconst date = findInvoiceDate($json.text, { refDate: $json.mailDate });\nreturn { json: { ...$json, invoiceDate: date } };"
+      },
+      "id": "bc734358-2ccb-45fe-80ce-cebccd8c7c55",
+      "name": "Find invoice date",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run it": {
+      "main": [
+        [
+          {
+            "node": "Test texts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test texts": {
+      "main": [
+        [
+          {
+            "node": "Find invoice date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {}
+}

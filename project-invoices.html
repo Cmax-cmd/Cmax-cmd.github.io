@@ -30,10 +30,10 @@
     <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
     <ul class="menu">
       <li><a href="./">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="setup.html">Setup</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li><a href="now.html">Now</a></li>
-      <li><a href="making-of.html">Making of</a></li>
     </ul>
     <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -78,6 +78,22 @@
                                          │
                                          ▼
                  log row ─▶ weekly Excel overview · errors ─▶ push alert to phone</pre>
+    </div>
+
+    <section id="sandbox" class="sandbox">
+      <div class="prose">
+        <h2>Try the rules</h2>
+        <p>The same kind of rules, running in your browser on made-up documents for three made-up companies. Pick one, or change the text and watch the decision change. Try deleting the card number, or the date.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Sample documents"></div>
+      <div class="sandbox-grid">
+        <label class="field">Document text (as OCR would read it)<textarea rows="14" spellcheck="false"></textarea></label>
+        <div class="sandbox-out mono" aria-live="polite"></div>
+      </div>
+      <p class="note">Companies: Alpha Bau GmbH, Beta Studio OG, Gamma Handel KG. Cards: …1111 is Alpha's company card, …2222 Beta's debit card, …3333 a private card. The date, number and file-name rules come from my <a href="https://github.com/Cmax-cmd/n8n-snippets" target="_blank" rel="noopener">n8n snippets</a>.</p>
+    </section>
+
+    <div class="prose">
 
       <h3>Finding the company without AI</h3>
       <p>Each company gets a score from clues in the text: its VAT number and legal name count most, the sender's domain counts a little less, and weaker hints like the last digits of a company card add up too. The highest score wins, and if nothing stands out the file goes to review instead of a guess. That raised correct matches from <strong>71% to 90%</strong> on about 600 invoices whose company we already knew.</p>
@@ -116,6 +132,11 @@
     <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
   </footer>
 
+  <script src="vendor/n8n-snippets/find-invoice-date.js"></script>
+  <script src="vendor/n8n-snippets/find-invoice-number.js"></script>
+  <script src="vendor/n8n-snippets/clean-file-name.js"></script>
+  <script src="vendor/n8n-snippets/score-match.js"></script>
+  <script src="sandbox.js"></script>
   <script src="palette.js" defer></script>
 </body>
 </html>

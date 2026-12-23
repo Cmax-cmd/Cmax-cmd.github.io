@@ -142,6 +142,8 @@ export function deskMap(root) {
   Object.assign(screen.style, { left: SCREEN.c + "ch", top: `calc(${SCREEN.r} * var(--lh))`, width: SCREEN.w + "ch", height: `calc(${SCREEN.h} * var(--lh))` });
   const clock = el("span", "desk-clock"), live = el("span", "desk-live", "cmax-cmd.github.io");
   screen.append(clock, live);
+  // a click opens the Ctrl K terminal with "status" already run; the link to Now stays for middle-clicks and no-JS
+  screen.addEventListener("click", (e) => { if (window.cmdkOpen && !e.ctrlKey && !e.metaKey && e.button === 0) { e.preventDefault(); cmdkOpen("status"); } });
   const tick = () => { clock.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); };
   tick(); setInterval(tick, 30000);
   addEventListener("cmax-live", ({ detail: n }) => {

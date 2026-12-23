@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Work: n8n automation</title>
+  <meta name="description" content="I build n8n automations that run on your own server and decide by rules you can read. A real case study, workflows to import, and a way to reach me." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Work: n8n automation" />
+  <meta property="og:description" content="n8n automations on your own server, deciding by rules you can read. Case study, workflows to import, contact." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/work.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-project-invoices.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="home.css" />
+  <script src="season.js"></script>
+
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="work.html" aria-current="page">Work</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+  <main>
+    <header class="page-head">
+      <h1>Work</h1>
+      <p class="lede">I build n8n automations for the boring, repeated parts of office work: mail in, files sorted, numbers checked. They run on your own server, and every decision comes from a rule you can read, not from an AI you have to trust.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#proof">Case study</a>
+        <a href="#blueprints">Workflows to import</a>
+        <a href="#savings">What it saves</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section id="proof" class="section">
+      <div class="section-head"><h2>What it looks like in practice</h2></div>
+      <div class="stats" data-cmd="invoices --year 2026 --test-run">
+        <div class="stat"><span class="num">778</span><span class="lbl">documents from one shared accounting inbox</span></div>
+        <div class="stat"><span class="num">92%</span><span class="lbl">filed or set aside without a person</span></div>
+        <div class="stat"><span class="num">0 of 154</span><span class="lbl">under the wrong company, checked against the accountant's books</span></div>
+        <div class="stat"><span class="num">0</span><span class="lbl">AI or paid APIs</span></div>
+      </div>
+      <div class="work">
+        <p>Five companies share one inbox. The workflow reads every invoice and receipt, works out which company it belongs to and how it was paid, names it the way the accountant names files, and puts it in the right folder. When it isn't sure, it asks a person instead of guessing.</p>
+        <div class="cta">
+          <a class="btn btn-solid" href="project-invoices.html">Read the case study</a>
+          <a class="btn" href="project-invoices.html#sandbox">Try the rules yourself</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="blueprints" class="section">
+      <div class="section-head"><h2>Workflows to import</h2></div>
+      <p class="section-lede">Small, generic versions of pieces I use, written for this page. In n8n: <em>Import from file</em>, then set your own credentials. Nothing in them comes from a real client.</p>
+      <ul class="rows">
+        <li><a href="n8n/dedupe-attachments.json" download><span class="row-t">Skip duplicate files</span><span class="row-d">Fingerprints every attachment with SHA-256 and drops any file it has seen before, even under a new name.</span></a></li>
+        <li><a href="n8n/find-invoice-date.json" download><span class="row-t">Find the invoice date</span><span class="row-d">The date finder from my snippets, in a Code node, with test texts in every common format.</span></a></li>
+        <li><a href="n8n/yearly-folders.json" download><span class="row-t">Folders for the new year</span><span class="row-d">On 1 January, creates the same folder tree in Nextcloud for every company: by month, by type.</span></a></li>
+        <li><a href="n8n/health-check-ntfy.json" download><span class="row-t">Health check with phone alerts</span><span class="row-d">Every hour, checks a list of URLs and sends a push to your phone through ntfy when one is down.</span></a></li>
+        <li><a href="https://github.com/Cmax-cmd/n8n-snippets" target="_blank" rel="noopener"><span class="row-t">n8n snippets ↗</span><span class="row-d">Tested helpers for Code nodes: dates, invoice numbers, safe file names, scoring a match.</span></a></li>
+      </ul>
+    </section>
+
+    <section id="savings" class="section">
+      <div class="section-head"><h2>What it could save you</h2></div>
+      <div class="panel">
+        <p>A rough guess, with your own numbers. Hand work that's left over (checking the unsure ones) still counts.</p>
+        <form class="fields" id="roi" onsubmit="return false">
+          <label class="field">Documents a month<input type="number" id="roi-docs" value="70" min="0" inputmode="numeric" /></label>
+          <label class="field">Minutes each, by hand<input type="number" id="roi-min" value="3" min="0" step="0.5" inputmode="decimal" /></label>
+          <label class="field">Handled automatically, %<input type="number" id="roi-share" value="90" min="0" max="100" inputmode="numeric" /></label>
+          <label class="field">Cost of an hour, €<input type="number" id="roi-rate" value="35" min="0" inputmode="decimal" /></label>
+        </form>
+        <div class="readout" aria-live="polite">
+          <div><span class="num" id="roi-hours">—</span><span class="lbl">hours saved a month</span></div>
+          <div><span class="num" id="roi-year">—</span><span class="lbl">saved a year</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-head"><h2>Get in touch</h2></div>
+      <p class="section-lede">A workflow you'd like built, a question about one of mine, or a job. The message goes straight to my phone.</p>
+      <form class="panel contact" id="contact-form">
+        <div class="fields">
+          <label class="field">Your name<input name="name" maxlength="100" autocomplete="name" /></label>
+          <label class="field">How I can reply (email, Discord…)<input name="reply" maxlength="200" autocomplete="email" /></label>
+        </div>
+        <label class="field">Message<textarea name="message" required minlength="10" maxlength="3000" rows="6"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <div class="cta">
+          <button class="btn btn-solid" type="submit">Send</button>
+          <span class="note" id="contact-state" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+  </footer>
+
+  <script>
+    // ---- savings guess
+    const $ = (id) => document.getElementById(id);
+    function roi() {
+      const docs = +$("roi-docs").value || 0, min = +$("roi-min").value || 0, share = Math.min(100, Math.max(0, +$("roi-share").value || 0)) / 100, rate = +$("roi-rate").value || 0;
+      const hours = (docs * min * share) / 60;
+      $("roi-hours").textContent = hours.toFixed(1);
+      $("roi-year").textContent = "€" + Math.round(hours * 12 * rate).toLocaleString("de-DE");
+    }
+    $("roi").addEventListener("input", roi); roi();
+
+    // ---- contact form, delivered by the cmax-now Worker
+    const form = $("contact-form"), state = $("contact-state");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button"); btn.disabled = true; state.textContent = "Sending…";
+      try {
+        const r = await fetch("https://cmax-now.cristiancrismari2000.workers.dev/contact", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) { form.reset(); state.textContent = "Sent. Thanks, I'll get back to you."; }
+        else state.textContent = j.error === "wait a minute" ? "One message a minute, please. Try again shortly." : "That didn't go through (" + (j.error || r.status) + "). Try again, or open an issue on GitHub.";
+      } catch { state.textContent = "No connection. Try again in a moment."; }
+      btn.disabled = false;
+    });
+  </script>
+  <script src="palette.js" defer></script>
+</body>
+</html>

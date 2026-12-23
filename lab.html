@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cmax — Peripheral lab</title>
+  <meta name="description" content="Test your keyboard, mouse, monitor and gamepad in the browser, then save all your results as one card to share." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cmax — Peripheral lab" />
+  <meta property="og:description" content="Test your keyboard, mouse, monitor and gamepad in the browser, then save all your results as one card to share." />
+  <meta property="og:url" content="https://cmax-cmd.github.io/lab.html" />
+  <meta property="og:image" content="https://cmax-cmd.github.io/img/og-mouse.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b080c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Shippori+Mincho:wght@600&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="home.css" />
+  <script src="season.js"></script>
+
+
+  <script data-goatcounter="https://cmax-cmd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
+    <ul class="menu">
+      <li><a href="./">Home</a></li>
+      <li><a href="work.html">Work</a></li>
+      <li><a href="setup.html">Setup</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="now.html">Now</a></li>
+    </ul>
+    <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      <span class="mono">Cmax-cmd</span>
+    </a>
+  </nav>
+
+    <main>
+    <header class="page-head">
+      <a class="crumb" href="projects.html">Projects</a>
+      <h1>Peripheral lab</h1>
+      <p class="lede">Every tester on this site in one place. Run a few, and your results collect here as one card you can save as a picture or copy as text. They stay on this device; nothing is uploaded.</p>
+    </header>
+
+    <div class="tool-grid lab-grid">
+      <section class="panel">
+        <h2>Your results</h2>
+        <div class="stats" data-cmd="lab --results" id="lab-stats"></div>
+        <p class="note" id="lab-empty" hidden>Nothing yet. Start with the typing test or the click test below.</p>
+        <div class="cta" style="margin-top:16px">
+          <button class="btn btn-solid" type="button" id="lab-png">Save card as picture</button>
+          <button class="btn" type="button" id="lab-copy">Copy as text</button>
+          <button class="btn" type="button" id="lab-clear">Clear</button>
+        </div>
+        <p class="note" id="lab-msg" aria-live="polite"></p>
+      </section>
+      <section class="panel">
+        <h2>The card</h2>
+        <canvas id="lab-card" width="1200" height="630" role="img" aria-label="Your lab results as a card" style="width:100%;height:auto;border-radius:12px;display:block"></canvas>
+      </section>
+    </div>
+
+    <ul class="rows" style="margin-top:48px">
+      <li><a href="keyboard.html"><span class="row-t">Keyboard</span><span class="row-d">Dead switches, rollover, and a 30-second typing test → typing speed.</span></a></li>
+      <li><a href="mouse.html"><span class="row-t">Mouse</span><span class="row-d">Polling rate, click speed, cm/360 and reaction time.</span></a></li>
+      <li><a href="monitor.html"><span class="row-t">Monitor</span><span class="row-d">Dead pixels, black level, motion blur → frames per second.</span></a></li>
+      <li><a href="gamepad.html"><span class="row-t">Gamepad</span><span class="row-d">Sticks with a drift readout, triggers and every button.</span></a></li>
+      <li><a href="hall-effect.html"><span class="row-t">Hall effect</span><span class="row-d">How magnetic switches and rapid trigger work, interactive.</span></a></li>
+    </ul>
+  </main>
+  <footer class="footer">
+    <p>© 2026 Cmax · <a href="https://github.com/Cmax-cmd" target="_blank" rel="noopener">github.com/Cmax-cmd</a><span class="jump-hint"> · <button type="button" onclick="window.cmdkOpen && cmdkOpen()">Ctrl K</button> to jump anywhere</span></p>
+  </footer>
+
+  <script src="lab.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#ff9cc2";
+    const lines = () => labRead().filter((r) => r.value !== null).map((r) => [r.label, r.value + (r.unit ? " " + r.unit : "")]);
+    function show() {
+      const rows = lines(), stats = $("lab-stats");
+      stats.textContent = "";
+      for (const [k, v] of rows) {
+        const d = document.createElement("div"); d.className = "stat";
+        const n = document.createElement("span"); n.className = "num"; n.textContent = v;
+        const l = document.createElement("span"); l.className = "lbl"; l.textContent = k;
+        d.append(n, l); stats.append(d);
+      }
+      stats.hidden = !rows.length; $("lab-empty").hidden = !!rows.length;
+      for (const b of ["lab-png", "lab-copy", "lab-clear"]) $(b).disabled = !rows.length;
+      draw(rows);
+    }
+    // the card: dark, monospace, the sakura accent, like a terminal screenshot
+    function draw(rows) {
+      const c = $("lab-card"), g = c.getContext("2d"), W = c.width, H = c.height;
+      g.fillStyle = "#0b080c"; g.fillRect(0, 0, W, H);
+      g.strokeStyle = "rgba(241,233,238,.16)"; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
+      const mono = (px, w = 500) => (g.font = `${w} ${px}px "IBM Plex Mono", ui-monospace, monospace`);
+      mono(28, 600); g.fillStyle = accent; g.fillText("桜 cmax · peripheral lab", 64, 96);
+      mono(24); g.fillStyle = "#8f828b"; g.fillText("$ lab --results", 64, 160);
+      rows.slice(0, 7).forEach(([k, v], i) => {
+        const y = 220 + i * 50;
+        mono(32, 600); g.fillStyle = accent; g.textAlign = "right"; g.fillText(v, 560, y);
+        mono(28); g.fillStyle = "#b4a7b0"; g.textAlign = "left"; g.fillText(k, 600, y);
+      });
+      if (!rows.length) { mono(28); g.fillStyle = "#8f828b"; g.fillText("no results yet", 64, 240); }
+      mono(22); g.fillStyle = "#8f828b"; g.fillText("cmax-cmd.github.io/lab.html  ·  " + new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), 64, H - 56);
+    }
+    $("lab-png").addEventListener("click", () => {
+      const a = document.createElement("a"); a.download = "my-lab-results.png"; a.href = $("lab-card").toDataURL("image/png"); a.click();
+      $("lab-msg").textContent = "Saved as my-lab-results.png.";
+    });
+    $("lab-copy").addEventListener("click", async () => {
+      const text = ["```", "cmax · peripheral lab", ...lines().map(([k, v]) => v.padStart(16) + "  " + k), "cmax-cmd.github.io/lab.html", "```"].join("\n");
+      try { await navigator.clipboard.writeText(text); $("lab-msg").textContent = "Copied, with code fences so Discord keeps the spacing."; }
+      catch { $("lab-msg").textContent = "Copying didn't work here."; }
+    });
+    $("lab-clear").addEventListener("click", () => {
+      if (!confirm("Clear all your lab results on this device?")) return;
+      try { for (const k of Object.keys(LAB_KEYS)) localStorage.removeItem(k); } catch {}
+      show(); $("lab-msg").textContent = "Cleared.";
+    });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(show);
+  </script>
+  <script src="palette.js" defer></script>
+</body>
+</html>

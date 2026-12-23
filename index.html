@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Cmax</title>
-  <meta name="description" content="Cmax's corner of the internet: my desk setup, my PC build, sim racing gear and an ASCII sakura." />
+  <meta name="description" content="Cmax's corner of the internet: n8n automations at work, and at home my desk setup, PC build, sim racing gear and an ASCII sakura." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
@@ -29,10 +29,10 @@
     <a class="brand" href="#top"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
     <ul class="menu">
       <li><a href="./" aria-current="page">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="setup.html">Setup</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="now.html">Now</a></li>
-      <li><a href="making-of.html">Making of</a></li>
     </ul>
     <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -45,11 +45,10 @@
       <div class="hero-text">
         <h1>Cmax</h1>
         <p class="tagline" id="tagline">My desk, piece by piece.</p>
-        <p class="live-now" id="live-now" hidden></p>
-        <p class="lede">The gear I use every day, the all-white PC I always wanted to build, a sim rig for Forza, and a cherry tree made of text.</p>
+        <p class="lede">At work I build n8n automations that sort an accounting inbox for five companies, by rules an accountant can read. The rest of the time it's my desk: the gear I use every day, the all-white PC I always wanted to build, a sim rig for Forza, and a cherry tree made of text.</p>
         <div class="cta">
-          <a class="btn btn-solid" href="#setup">Look at my desk</a>
-          <a class="btn" href="sakura.html">Watch the sakura grow</a>
+          <a class="btn btn-solid" href="work.html">See my work</a>
+          <a class="btn" href="#setup">Look at my desk</a>
         </div>
       </div>
       <div class="hero-tree">
@@ -70,8 +69,11 @@
     <section id="work" class="section">
       <div class="section-head"><h2>At work</h2></div>
       <div class="work">
-        <p>Five companies share one accounting inbox. I built an n8n workflow that files every invoice into the right company's cloud folder, so a person only checks the few it isn't sure about. No AI, just rules that an accountant can read.</p>
-        <a class="btn" href="project-invoices.html">Read the case study</a>
+        <p>Five companies share one accounting inbox. I built an n8n workflow that files every invoice into the right company's cloud folder, so a person only checks the few it isn't sure about. In a test run over all of 2026 it handled 92% of 778 documents on its own. No AI, just rules that an accountant can read.</p>
+        <div class="cta">
+          <a class="btn" href="project-invoices.html">Read the case study</a>
+          <a class="btn" href="work.html#contact">Get in touch</a>
+        </div>
       </div>
     </section>
 
@@ -81,9 +83,9 @@
         <a class="more" href="projects.html">All projects</a>
       </div>
       <ul class="rows">
-        <li><a href="listening.html"><span class="row-t">Album wall</span><span class="row-d">The albums I play most, redrawn in characters every morning.</span></a></li>
-        <li><a href="gaming.html"><span class="row-t">My games</span><span class="row-d">My Steam library and where the hours went.</span></a></li>
-        <li><a href="keyboard.html"><span class="row-t">Keyboard tester</span><span class="row-d">Find dead switches and take a 30-second typing test.</span></a></li>
+        <li><a href="hall-effect.html"><span class="row-t">How Hall effect keys work</span><span class="row-d">Press one key and watch a normal switch, a magnetic one and rapid trigger side by side.</span></a></li>
+        <li><a href="lab.html"><span class="row-t">Peripheral lab</span><span class="row-d">Test your keyboard, mouse, monitor and gamepad, then share your results as a card.</span></a></li>
+        <li><a href="https://github.com/Cmax-cmd/n8n-snippets" target="_blank" rel="noopener"><span class="row-t">n8n snippets ↗</span><span class="row-d">Tested helpers from my automation work: invoice dates, numbers, file names.</span></a></li>
         <li><a href="sakura.html"><span class="row-t">ASCII sakura</span><span class="row-d">The tree up top, full screen. It follows the seasons and the moon.</span></a></li>
         <li><a href="guestbook.html"><span class="row-t">Guestbook</span><span class="row-d" id="guest-line">Say hi, or tell me what to build next.</span></a></li>
       </ul>
@@ -111,16 +113,6 @@
     const grow = () => { tree.src = tree.dataset.src; };
     const plant = () => ("requestIdleCallback" in window ? requestIdleCallback(grow, { timeout: 1500 }) : setTimeout(grow, 200));
     if (document.readyState === "complete") plant(); else addEventListener("load", plant, { once: true });
-
-    // what I'm playing right now, from the same live check as the footer line (palette.js)
-    addEventListener("cmax-live", ({ detail: n }) => {
-      const p = document.getElementById("live-now");
-      const parts = [];
-      if (n.playing && n.title) parts.push("♪ Listening to " + n.title + " by " + n.artist);
-      if (n.game) parts.push("● Playing " + n.game.name);
-      p.textContent = parts.join(", and ");
-      p.hidden = !parts.length;
-    });
 
     // newest guestbook note, picked up by the daily feed (data/now.json)
     fetch("data/now.json").then((r) => (r.ok ? r.json() : null)).then((d) => {

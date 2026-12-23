@@ -58,6 +58,16 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
 .status{font-size:11px;color:var(--dim);letter-spacing:.06em;text-align:right;font-variant-numeric:tabular-nums;line-height:1.6}
 .status b{font-weight:600;color:var(--petal)}
 @media (hover:none){kbd{display:none}}
+/* ?clock: the time in block letters over the tree, made to be a desktop wallpaper (was clock.html) */
+.clock,.how{display:none}
+.clockmode .ui{display:none}
+.clockmode .clock{display:block;position:fixed;left:max(48px,5vw);bottom:max(40px,6vh);pointer-events:none}
+.clock pre{margin:0;font-family:var(--mono,"IBM Plex Mono",ui-monospace,monospace);font-size:clamp(6px,1.3vw,18px);line-height:1.05;color:var(--accent,var(--petal))}
+.clock p{margin:16px 0 0;font-size:clamp(12px,1.1vw,16px);color:var(--ink)}
+.clockmode .how{display:flex;position:fixed;top:20px;left:24px;right:24px;gap:16px;align-items:baseline;font-size:13px;color:var(--dim);transition:opacity .6s}
+.how a{color:var(--ink);pointer-events:auto}
+.how a:hover{color:var(--petal)}
+.bare .how,.quiet .how{opacity:0;pointer-events:none}
 </style>
 
   <script>
@@ -89,6 +99,31 @@ kbd{font:inherit;font-size:11px;color:var(--dim);margin-left:6px}
   </footer>
 </div>
 
+<div class="clock" aria-live="off"><pre id="clock-time"></pre><p id="clock-date"></p></div>
+<div class="how">
+  <a href="projects.html">Projects</a>
+  <span>As a desktop wallpaper: add <code>cmax-cmd.github.io/sakura.html?clock#bare</code> to an app that shows web pages as wallpapers, like Lively Wallpaper.</span>
+</div>
+<script>
+if (new URLSearchParams(location.search).has('clock')) {
+  document.documentElement.classList.add('clockmode');
+  const s = document.createElement('script'); s.src = 'block-font.js';
+  s.onload = () => {
+    const clock = document.getElementById('clock-time'), date = document.getElementById('clock-date');
+    (function tick() {
+      const now = new Date(), hm = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      clock.textContent = blockText(hm, '█'); clock.setAttribute('aria-label', hm);
+      date.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+      setTimeout(tick, 60000 - (Date.now() % 60000) + 50); // on the minute
+    })();
+  };
+  document.head.append(s);
+  // the help line fades after a few seconds and comes back when the mouse moves
+  let quiet = 0;
+  const wake = () => { document.documentElement.classList.remove('quiet'); clearTimeout(quiet); quiet = setTimeout(() => document.documentElement.classList.add('quiet'), 4000); };
+  addEventListener('pointermove', wake); wake();
+}
+</script>
 <script>
 (() => {
 if (location.hash === '#bare') document.documentElement.classList.add('bare');
@@ -120,7 +155,8 @@ const SEASONS = {
             rate: 1.6, speed: 0.45, size: 0.55, snow: true, growing: 'snowing', done: '<b>雪</b> snow', fallen: 'snowflakes fallen' },
 };
 const ORDER = ['spring', 'summer', 'autumn', 'winter'];
-const asked = new URLSearchParams(location.search).get('season');
+let asked = new URLSearchParams(location.search).get('season');
+if (!asked) try { asked = localStorage.getItem('season'); } catch {} // set with Ctrl K → "season autumn"
 let seasonName = SEASONS[asked] ? asked : ORDER[Math.floor(((new Date().getMonth() + 10) % 12) / 3)];
 let SEASON;
 function applySeason(name){

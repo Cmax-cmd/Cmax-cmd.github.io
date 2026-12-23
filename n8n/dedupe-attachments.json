@@ -1,0 +1,119 @@
+{
+  "name": "Skip duplicate files",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Skip duplicate files\nEvery attachment gets a SHA-256 fingerprint of its bytes. A file whose fingerprint was seen before is dropped, even when its name or the mail is different.\n\n1. Set your IMAP credential on the trigger.\n2. Publish the workflow: the memory of fingerprints is kept between real runs, not test runs.\n3. Connect what should happen to new files after **New files only**.\n\nFor many thousands of files, store the hashes in a Data Table instead of static data.",
+        "width": 520,
+        "height": 300
+      },
+      "id": "3600edda-3a51-4af1-98fe-aff4cdf9d9d1",
+      "name": "Note 8e99",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "downloadAttachments": true,
+        "options": {}
+      },
+      "id": "d9ff6c42-dc5b-4585-8b29-e490222e4e54",
+      "name": "New mail",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// one item per attachment, so each file gets its own fingerprint\nconst out = [];\nfor (const item of $input.all()) {\n  for (const [key, bin] of Object.entries(item.binary || {})) {\n    out.push({\n      json: { fileName: bin.fileName, from: item.json.from, subject: item.json.subject, date: item.json.date },\n      binary: { data: bin },\n    });\n  }\n}\nreturn out;"
+      },
+      "id": "c5f2741c-eaa0-458b-92ad-5e2df0344dda",
+      "name": "One item per attachment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hash",
+        "type": "SHA256",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "dataPropertyName": "hash"
+      },
+      "id": "0e24f39b-c230-4613-a054-507b88a4f81a",
+      "name": "Fingerprint",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// remembers every fingerprint in the workflow's static data and lets only new files through.\n// Static data is only saved when the workflow runs by itself (published), not from a manual test run.\nconst memory = $getWorkflowStaticData('global');\nmemory.hashes = memory.hashes || {};\nconst fresh = [];\nfor (const item of $input.all()) {\n  const h = item.json.hash;\n  if (memory.hashes[h]) continue; // the same bytes came before, maybe under another name\n  memory.hashes[h] = new Date().toISOString();\n  fresh.push(item);\n}\nreturn fresh;"
+      },
+      "id": "858cd388-7588-472d-9792-e4c0195debea",
+      "name": "New files only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "New mail": {
+      "main": [
+        [
+          {
+            "node": "One item per attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per attachment": {
+      "main": [
+        [
+          {
+            "node": "Fingerprint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fingerprint": {
+      "main": [
+        [
+          {
+            "node": "New files only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {}
+}

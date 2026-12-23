@@ -1,0 +1,159 @@
+{
+  "name": "Health check with phone alerts",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Health check with phone alerts\nEvery hour, calls each URL and sends a push through ntfy.sh when one doesn't answer as expected.\n\n1. Put your URLs in **URLs to check**.\n2. In **Push to phone**, replace the topic with a long random one and subscribe to it in the ntfy app.\n3. Publish.",
+        "width": 520,
+        "height": 240
+      },
+      "id": "b5ea63dc-75b2-43c2-8f1e-4d73f83622df",
+      "name": "Note 5a4e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "id": "1b8c0e2f-6608-43d1-b41c-16bee0c5eeac",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// what to check; expect is the status code that means \"fine\"\nreturn [\n  { json: { url: 'https://example.com/', expect: 200 } },\n  { json: { url: 'https://example.org/healthz', expect: 200 } },\n];"
+      },
+      "id": "e9c97fe4-7b30-4046-aca3-ccdcfa19aabd",
+      "name": "URLs to check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "e2e98f07-10b1-4683-a8cf-253cfc6c0685",
+      "name": "Call URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// pairs each answer with the URL it belongs to and keeps only the problems\nconst checks = $('URLs to check').all();\nreturn $input.all().flatMap((item, i) => {\n  const { url, expect } = checks[i].json;\n  const r = item.json;\n  const problem = r.error ? `no answer: ${r.error.message || r.error}` : r.statusCode !== expect ? `answered ${r.statusCode}, expected ${expect}` : null;\n  return problem ? [{ json: { url, problem } }] : [];\n});"
+      },
+      "id": "d095088d-18b4-480e-ba09-5d303e92a769",
+      "name": "Only problems",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ntfy.sh/",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ topic: 'change-me-to-a-long-random-topic', title: 'Down: ' + $json.url, message: $json.problem, tags: ['warning'] }) }}",
+        "options": {}
+      },
+      "id": "84d8e4cc-a6a1-474e-a888-8b04b232ca34",
+      "name": "Push to phone",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "URLs to check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "URLs to check": {
+      "main": [
+        [
+          {
+            "node": "Call URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call URL": {
+      "main": [
+        [
+          {
+            "node": "Only problems",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only problems": {
+      "main": [
+        [
+          {
+            "node": "Push to phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {}
+}

@@ -30,10 +30,10 @@
     <a class="brand" href="./"><span class="kanji" aria-hidden="true">桜</span><span class="mono">cmax</span></a>
     <ul class="menu">
       <li><a href="./">Home</a></li>
+      <li><a href="work.html">Work</a></li>
       <li><a href="setup.html">Setup</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="now.html" aria-current="page">Now</a></li>
-      <li><a href="making-of.html">Making of</a></li>
     </ul>
     <a class="gh" href="https://github.com/Cmax-cmd" target="_blank" rel="noopener" title="GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -70,7 +70,7 @@
         <h2>Lately</h2>
         <ul id="lately-list"></ul>
         <p class="note" id="lately-note"></p>
-        <p class="lately-more"><a href="listening.html">Album wall</a><a href="gaming.html">My games</a></p>
+        <p class="lately-more"><a href="#albums">Album wall</a><a href="#games">My games</a></p>
       </section>
 
       <p class="note">This is a <a href="https://nownownow.com/about" target="_blank" rel="noopener">now page</a>: a snapshot of what I'm focused on. "Lately" updates itself every morning, and while I'm listening to music or in a game it shows that live.</p>
@@ -93,6 +93,37 @@
       </figure>
     </aside>
     </div>
+
+    <section id="albums">
+      <div class="prose">
+        <h2>Album wall</h2>
+        <p>The albums I've played most over the last month, straight from Spotify and redrawn in characters. It updates itself every morning.</p>
+      </div>
+      <div class="wall-controls">
+        <label class="cover-detail mono">Detail <input id="wall-detail" type="range" min="12" max="100" value="56" aria-label="Detail: how many characters across"><span id="wall-detail-v">56</span></label>
+        <div class="cover-style" id="wall-style" role="group" aria-label="Style">
+          <button type="button" data-style="color" aria-pressed="true">Color</button>
+          <button type="button" data-style="mono" aria-pressed="false">Mono</button>
+          <button type="button" data-style="sakura" aria-pressed="false">Sakura</button>
+        </div>
+      </div>
+      <div class="wall" id="wall"></div>
+      <p class="note" id="wall-note">Loading albums…</p>
+    </section>
+
+    <section id="games">
+      <div class="prose">
+        <h2>My games</h2>
+        <p>What's in my Steam library and where the hours went. Forza on the wheel lives on my <a href="setup.html#sim">Setup page</a>.</p>
+      </div>
+      <div class="stats" data-cmd="steam --summary" id="g-stats" hidden>
+        <div class="stat"><span class="num" id="g-count">—</span><span class="lbl">games in my library</span></div>
+        <div class="stat"><span class="num" id="g-hours">—</span><span class="lbl">hours played in total</span></div>
+        <div class="stat"><span class="num" id="g-top">—</span><span class="lbl">most played</span></div>
+      </div>
+      <pre class="bars" id="g-bars" aria-label="Bar chart of my most played games by hours">Loading…</pre>
+      <p class="note"><a href="https://steamcommunity.com/profiles/76561199106614787/" target="_blank" rel="noopener" style="color:var(--accent)">My Steam profile ↗</a></p>
+    </section>
   </main>
   <script src="ascii-cover.js"></script>
   <script>
@@ -136,6 +167,7 @@
     // "Lately" comes from data/now.json, written daily by a GitHub Action (Steam + Spotify)
     fetch("data/now.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {
       if (!d) return;
+      showWall(d); showGames(d);
       const list = document.getElementById("lately-list");
       const li = (label, text) => { const el = document.createElement("li"); const b = document.createElement("strong"); b.textContent = label; el.append(b, " " + text); list.append(el); };
       if (d.playing?.length) li("Played:", d.playing.map((g) => g.name + (g.hours ? " (" + g.hours + " h)" : "")).join(", ") + " in the last two weeks.");
@@ -145,6 +177,63 @@
       document.getElementById("lately-note").textContent = "Last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
       document.getElementById("lately").hidden = false;
     }).catch(() => {}).finally(pollLive);
+
+    // ---- album wall (was listening.html)
+    const wallTiles = []; // { canvas, img }
+    let wallPrefs = AsciiCover.prefs();
+    const drawWall = (animate) => wallTiles.forEach((t) => t.img && AsciiCover.draw(t.canvas, t.img, { size: 240, ...wallPrefs, animate }));
+    {
+      const dEl = document.getElementById("wall-detail"), sEl = document.getElementById("wall-style");
+      dEl.value = wallPrefs.detail; document.getElementById("wall-detail-v").textContent = wallPrefs.detail;
+      for (const b of sEl.children) b.setAttribute("aria-pressed", String(b.dataset.style === wallPrefs.style));
+      dEl.addEventListener("input", () => {
+        wallPrefs.detail = +dEl.value; document.getElementById("wall-detail-v").textContent = dEl.value;
+        AsciiCover.savePrefs(wallPrefs); drawWall(false);
+      });
+      sEl.addEventListener("click", (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        wallPrefs.style = b.dataset.style;
+        for (const x of sEl.children) x.setAttribute("aria-pressed", String(x === b));
+        AsciiCover.savePrefs(wallPrefs); drawWall(false);
+      });
+    }
+    const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    const changed = (d) => "last changed " + new Date(d.updated).toLocaleDateString("en-GB", { day: "numeric", month: "long" }) + ".";
+    function showWall(d) {
+      const albums = d.listening?.topAlbums ?? [], note = document.getElementById("wall-note");
+      if (!albums.length) { note.textContent = "The wall fills in after the next morning update."; return; }
+      note.textContent = "From my Spotify top tracks · " + changed(d);
+      const wall = document.getElementById("wall");
+      albums.forEach((al, i) => {
+        const fig = mk("figure", "tile"), canvas = mk("canvas"), cap = mk("figcaption");
+        canvas.setAttribute("role", "img");
+        canvas.setAttribute("aria-label", "Album cover of " + al.album + " by " + al.artist + ", drawn in characters");
+        const a = mk("a"); a.append(mk("span", "rank", String(i + 1).padStart(2, "0")), al.album);
+        if (al.url) { a.href = al.url; a.target = "_blank"; a.rel = "noopener"; }
+        cap.append(a, al.artist);
+        fig.append(canvas, cap); wall.append(fig);
+        const tile = { canvas, img: null }; wallTiles.push(tile);
+        if (al.cover) AsciiCover.load(al.cover).then((img) => { tile.img = img; AsciiCover.draw(canvas, img, { size: 240, ...wallPrefs, animate: true }); }).catch(() => {});
+      });
+    }
+
+    // ---- Steam library as an ASCII bar chart (was gaming.html)
+    function showGames(d) {
+      const g = d.games, bars = document.getElementById("g-bars"), fmt = (n) => n.toLocaleString("en-GB");
+      if (!g) { bars.textContent = "The library shows up after the next morning update."; return; }
+      document.getElementById("g-count").textContent = fmt(g.count);
+      document.getElementById("g-hours").textContent = fmt(g.totalHours);
+      document.getElementById("g-top").textContent = g.top[0]?.name ?? "—";
+      document.getElementById("g-stats").hidden = false;
+      bars.textContent = "";
+      const max = Math.max(...g.top.map((x) => x.hours), 1), W = 34;
+      const nameW = Math.min(28, Math.max(...g.top.map((x) => x.name.length)));
+      for (const x of g.top) {
+        const name = x.name.length > nameW ? x.name.slice(0, nameW - 1) + "…" : x.name.padEnd(nameW);
+        const n = Math.max(1, Math.round((x.hours / max) * W));
+        bars.append(name + "  ", mk("span", "bar", "#".repeat(n) + ".".repeat(W - n)), mk("span", "hrs", " " + fmt(x.hours) + " h"), "\n");
+      }
+    }
 
     // ---- live: a Cloudflare Worker (cmax-now) asks Spotify and Steam what's on right now
     const LIVE = "https://cmax-now.cristiancrismari2000.workers.dev/";

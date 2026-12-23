@@ -1,0 +1,100 @@
+{
+  "name": "Folders for the new year",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Folders for the new year\nOn 1 January at 06:00, creates the same folder tree in Nextcloud for every company: invoices and credit cards by month, plus flat folders.\n\n1. Change COMPANIES and ROOT in **Folder list**.\n2. Set your Nextcloud credential.\n3. Folders that already exist just fail quietly, so it is safe to run again.",
+        "width": 520,
+        "height": 240
+      },
+      "id": "48b8df3a-a980-4667-bb6f-b3d46e3da4d8",
+      "name": "Note 6a02",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 6 1 1 *"
+            }
+          ]
+        }
+      },
+      "id": "5e54148a-967a-4c4e-9920-d6df414cab4b",
+      "name": "1 January",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// the same folder tree for every company; parents come before their children\nconst COMPANIES = ['Company A', 'Company B'];            // your folder names in Nextcloud\nconst ROOT = 'Accounting';\nconst year = new Date().getFullYear();\nconst months = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`);\nconst paths = [];\nfor (const c of COMPANIES) {\n  const base = `${ROOT}/${c}/${year}`;\n  paths.push(`${ROOT}`, `${ROOT}/${c}`, base);\n  for (const top of ['Incoming invoices', 'Outgoing invoices', 'Credit cards']) {\n    paths.push(`${base}/${top}`);\n    for (const m of months) paths.push(`${base}/${top}/${m}`);\n  }\n  for (const flat of ['Recurring invoices', 'Reminders', 'Card statements', 'Payroll', 'Clearing account']) paths.push(`${base}/${flat}`);\n}\nreturn [...new Set(paths)].map((path) => ({ json: { path } }));"
+      },
+      "id": "e14ece89-39f4-4f40-9337-2581d2aa491f",
+      "name": "Folder list",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "operation": "create",
+        "path": "={{ $json.path }}"
+      },
+      "id": "5996637f-a6f8-46c2-ad03-fc79c2e12a7b",
+      "name": "Create folder",
+      "type": "n8n-nodes-base.nextCloud",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "1 January": {
+      "main": [
+        [
+          {
+            "node": "Folder list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Folder list": {
+      "main": [
+        [
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "pinData": {}
+}

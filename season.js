@@ -1,8 +1,12 @@
 // Loaded in <head> on every page, before anything paints: the accent and the tab icon follow
 // the season like the sakura does. Frosty pink in winter, warmer in autumn, the usual pink otherwise.
+// Ctrl K → "season autumn" stores a pick in localStorage that wins over the calendar ("season auto" clears it).
 (() => {
+  let pick = null;
+  try { pick = localStorage.getItem("season"); } catch {}
   const m = new Date().getMonth();
-  const a = m === 11 || m < 2 ? "#f3c5dd" : m > 7 && m < 11 ? "#ffab94" : "";
+  const s = pick || (m === 11 || m < 2 ? "winter" : m > 7 && m < 11 ? "autumn" : "spring");
+  const a = s === "winter" ? "#f3c5dd" : s === "autumn" ? "#ffab94" : "";
   if (!a) return;
   document.documentElement.style.setProperty("--accent", a);
   const icon = document.querySelector('link[rel="icon"]');
