@@ -89,10 +89,10 @@
       <p>The same invoice often arrives in several mails. Every file gets a fingerprint of its content, so an identical PDF is skipped even when its name or the mail is different. Documents with the same company, type, supplier and invoice number but different bytes land in a separate duplicates folder. The supplier is part of that check because short numbers like <code>26/020</code> can belong to two different suppliers.</p>
 
       <h3>Named like the accountant names them</h3>
-      <p>Every file gets the name the accountant would type by hand: date, supplier, gross amount, how it was paid, and the invoice number, like <code>2026-06-09 Billa 34,79 KK1234.pdf</code>. Getting the amount right took the most work. A receipt prints the total, the cash given, the card amount and the VAT, and only one of them is the total. Amounts over 1.000 get the thousands dot, because that is how the accountant writes them.</p>
+      <p>Every file gets the name the accountant would type by hand: date, supplier, gross amount, how it was paid, and the invoice number, like <code>2026-06-09 Billa 34,79 KK1234.pdf</code>. Getting the amount right took the most work. A receipt also prints the cash handed over, the card payment and the VAT, and the workflow has to pick the real total out of all of them. Amounts over 1.000 get the thousands dot, because that is how the accountant writes them.</p>
 
       <h3>The card decides the folder</h3>
-      <p>Most receipts are paid by card, and the last four digits on the receipt say where it goes. A company credit card files it under that company's credit cards. A business debit card files it with the normal incoming invoices. A private card files it in the clearing account, so the company can settle it with the person. A card the workflow doesn't know goes to review, because guessing who paid is worse than asking.</p>
+      <p>Most receipts are paid by card, and the last four digits on the receipt say where it goes. A company credit card sends it to that company's credit card folder, a business debit card to the normal incoming invoices, and a private card to the clearing account, so the company can settle it with the person. A card the workflow doesn't know goes to review, because guessing who paid is worse than asking.</p>
 
       <h3>The same folders in every company</h3>
       <p>After a meeting with the accountant, all five companies moved to one folder layout: incoming and outgoing invoices by month, recurring invoices, pro formas, reminders, credit cards by month, card statements, payroll and the clearing account. A second workflow creates the full set of folders for each new year, so nobody has to make them by hand. When a rule changes, a re-file workflow moves the files already stored to their new place, so the whole year never has to run again.</p>
@@ -108,7 +108,7 @@
       </ul>
 
       <h2>What's left</h2>
-      <p>What still lands in review is about five documents a month, mostly receipt scans that OCR can't read, which honestly needs a human. The rules are agreed with the accountant. The last step is one final run over 2026 into the real folders, and then the workflow starts reading new mail as it arrives. Outgoing invoices come later, once they're written in the accounting software.</p>
+      <p>What still lands in review is about five documents a month, mostly receipt scans that OCR can't read, which honestly needs a human. The accountant has agreed the rules. The last step is one final run over 2026 into the real folders, and then the workflow starts reading new mail as it arrives. Outgoing invoices come later, once they're written in the accounting software.</p>
       <p><strong>Stack:</strong> n8n, IMAP, Stirling-PDF for OCR, Nextcloud over WebDAV, a data table as the log, ntfy for alerts, Docker on a small Linux server.</p>
     </div>
   </main>
