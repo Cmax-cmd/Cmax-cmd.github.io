@@ -39,7 +39,7 @@
   .cmdk li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;color:#b4a7b0;font-size:14px;cursor:pointer}
   .cmdk li small{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#8f828b}
   .cmdk li[aria-selected="true"]{background:#1b161d;color:#f1e9ee}
-  .cmdk li[aria-selected="true"] small{color:#ff9cc2}
+  .cmdk li[aria-selected="true"] small{color:var(--accent,#ff9cc2)}
   .cmdk .hint{padding:8px 16px;border-top:1px solid rgba(241,233,238,.08);font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#8f828b}`;
   const style = document.createElement("style"); style.textContent = css; document.head.append(style);
 
@@ -63,7 +63,7 @@
     if (!shown.length) { const li = document.createElement("li"); li.textContent = "Nothing matches"; ul.append(li); }
   }
   const mark = () => back.querySelectorAll("li[role=option]").forEach((li, i) => { li.setAttribute("aria-selected", String(i === sel)); if (i === sel) li.scrollIntoView({ block: "nearest" }); });
-  const go = (i) => { const p = shown[i]; if (p) location.href = p[1]; };
+  const go = (i) => { const p = shown[i]; if (p) location.href = new URL(p[1], location.origin + "/").href; }; // from the root, so it works from a 404 at /a/b
   function open() {
     if (back) return;
     back = document.createElement("div"); back.className = "cmdk-back";
@@ -155,7 +155,7 @@
     for (const [title, hrefs] of [
       ["About me", ["setup.html", "now.html", "listening.html", "gaming.html"]],
       ["Tools", ["keyboard.html", "mouse.html", "monitor.html", "gamepad.html", "reaction.html", "cutout.html"]],
-      ["ASCII and more", ["projects.html", "sakura.html", "clock.html", "banner.html", "ascii-cam.html", "ascii-pc.html", "hall-effect.html", "project-invoices.html"]],
+      ["ASCII and more", ["projects.html", "sakura.html", "clock.html", "banner.html", "ascii-cam.html", "ascii-pc.html", "hall-effect.html", "project-sakura.html", "project-invoices.html"]],
       ["This site", ["making-of.html", "changelog.html", "guestbook.html"]],
     ]) {
       const col = document.createElement("div");

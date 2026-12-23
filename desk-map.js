@@ -149,6 +149,10 @@ export function deskMap(root) {
   });
 
   let sel = "";
+  function placeTip() {
+    const box = runs[sel][0].getBoundingClientRect(), base = draw.getBoundingClientRect();
+    tip.style.transform = `translate(${Math.round(box.left - base.left)}px, ${Math.round(box.top - base.top) - 20}px)`;
+  }
   function select(id, quiet) {
     if (id === sel) return;
     runs[sel]?.forEach((a) => a.classList.remove("on"));
@@ -158,8 +162,7 @@ export function deskMap(root) {
 
     // the name floats just above the piece, at its top-left character
     tip.textContent = g.category;
-    const box = runs[id][0].getBoundingClientRect(), base = draw.getBoundingClientRect();
-    tip.style.transform = `translate(${Math.round(box.left - base.left)}px, ${Math.round(box.top - base.top) - 20}px)`;
+    placeTip();
     tip.classList.add("on");
 
     card.textContent = "";
@@ -197,7 +200,7 @@ export function deskMap(root) {
   draw.append(pre, screen, tip);
   root.append(draw, card);
   select("monitor", true);
-  addEventListener("resize", () => { const id = sel; sel = ""; select(id, true); });
+  addEventListener("resize", () => { if (sel) placeTip(); }); // the card stays, only the floating name moves
 
   // the first time the desk scrolls into view in a visit, it draws in row by row under a scan line, like the album covers
   let seen = false;

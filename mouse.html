@@ -115,7 +115,7 @@
     function sizeTrail() { const r = pad.getBoundingClientRect(), d = devicePixelRatio || 1; trail.width = r.width * d; trail.height = r.height * d; tctx.setTransform(d, 0, 0, d, 0, 0); }
     sizeTrail(); addEventListener("resize", sizeTrail);
     function onMove(e) {
-      const evs = !raw && e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; // raw updates can bundle samples too above 1000 Hz
       const now = performance.now();
       for (let i = 0; i < Math.max(1, evs.length); i++) stamps.push(now);
       const r = pad.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -150,6 +150,7 @@
     function click(e) {
       if (e.type === "keydown" && e.key !== " " && e.key !== "Enter") return;
       e.preventDefault();
+      if (e.repeat) return; // a held key doesn't count
       if (timer === "done") return;
       if (!timer) {
         clicks = 0; t0 = performance.now(); cpad.classList.add("live");

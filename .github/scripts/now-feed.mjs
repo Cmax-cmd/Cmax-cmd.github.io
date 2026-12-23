@@ -18,14 +18,17 @@ async function getJson(url) {
   return res.json();
 }
 
+// tools that run in the background, not games: Wallpaper Engine, Lossless Scaling
+const NOT_GAMES = new Set([431960, 993090]);
+
 if (env.STEAM_API_KEY && env.STEAM_ID) {
   try {
     const j = await getJson(`https://api.steampowered.com/IPlayerService/GetRecentlyPlayedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&count=3&format=json`);
-    const games = (j.response?.games ?? []).map((g) => ({ name: g.name, hours: Math.round((g.playtime_2weeks ?? 0) / 6) / 10 }));
+    const games = (j.response?.games ?? []).filter((g) => !NOT_GAMES.has(g.appid)).map((g) => ({ name: g.name, hours: Math.round((g.playtime_2weeks ?? 0) / 6) / 10 }));
     if (games.length) out.playing = games;
     // the whole library, for the gaming page: most played games and the totals
     const lib = await getJson(`https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?key=${env.STEAM_API_KEY}&steamid=${env.STEAM_ID}&include_appinfo=1&format=json`);
-    const owned = lib.response?.games ?? [];
+    const owned = (lib.response?.games ?? []).filter((g) => !NOT_GAMES.has(g.appid));
     if (owned.length) out.games = {
       count: owned.length,
       totalHours: Math.round(owned.reduce((s, g) => s + (g.playtime_forever ?? 0), 0) / 60),
@@ -104,7 +107,7 @@ if (env.GITHUB_TOKEN && env.GITHUB_REPOSITORY) {
     const notes = ((await r.json()).data?.repository?.discussions?.nodes ?? []).flatMap((d) => d.comments.nodes)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
     const g = notes[0];
-    if (g) out.guestbook = { by: g.author?.login ?? "someone", text: g.bodyText.replace(/s+/g, " ").trim().slice(0, 140), at: g.createdAt };
+    if (g) out.guestbook = { by: g.author?.login ?? "someone", text: g.bodyText.replace(/\s+/g, " ").trim().slice(0, 140), at: g.createdAt };
   } catch (e) { console.log(`::warning title=Guestbook skipped::${e.message}`); }
 }
 
