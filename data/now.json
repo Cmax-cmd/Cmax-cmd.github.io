@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T14:33:43.412Z",
+  "updated": "2026-12-24T05:56:47.471Z",
   "playing": [
     {
       "name": "ROB RUN",
@@ -7,12 +7,12 @@
     },
     {
       "name": "FPV Freerider",
-      "hours": 4.6
+      "hours": 10.3
     }
   ],
   "games": {
     "count": 48,
-    "totalHours": 356,
+    "totalHours": 362,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -45,6 +45,11 @@
         "hours": 12.9
       },
       {
+        "name": "FPV Freerider",
+        "appid": 854250,
+        "hours": 10.3
+      },
+      {
         "name": "Streamer Life Simulator 2",
         "appid": 2890830,
         "hours": 8.9
@@ -58,11 +63,6 @@
         "name": "Portal",
         "appid": 400,
         "hours": 6.4
-      },
-      {
-        "name": "Scam With Your Friends",
-        "appid": 4954910,
-        "hours": 5.6
       }
     ]
   },
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Da BCT Pro Ladrão Que Roubou Seu Coração",
-      "artist": "Mc Pogba, DJ Alex BNH",
-      "album": "Da BCT Pro Ladrão Que Roubou Seu Coração",
-      "cover": "https://i.scdn.co/image/ab67616d00001e026fff9b015d3197cc1c6c56b4",
-      "url": "https://open.spotify.com/track/5IYkoQ9OUWEtPHo79Btnov"
+      "name": "Day 'N' Nite (Nightmare)",
+      "artist": "Kid Cudi",
+      "album": "Man On The Moon: The End Of Day (Int'l Version)",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02713f297a7bdc1d48971062b2",
+      "url": "https://open.spotify.com/track/60PAzFNW3vAiAiVK6DRJfB"
     },
     "topAlbums": [
       {
@@ -98,6 +98,12 @@
         "artist": "Kid Cudi",
         "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
         "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
+      },
+      {
+        "album": "The Boy Who Flew To The Moon (Vol. 1)",
+        "artist": "Kid Cudi",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02ef3b5a279ee075749b67e0a7",
+        "url": "https://open.spotify.com/album/19ZYOtXGdqGpeeDS9SJccD"
       },
       {
         "album": "Жиганская",
@@ -146,12 +152,6 @@
         "artist": "NAVAI",
         "cover": "https://i.scdn.co/image/ab67616d00001e028b07ffa001a2cc510aa469a7",
         "url": "https://open.spotify.com/album/7jwqqTk55jgwBMSX3skT9F"
-      },
-      {
-        "album": "Але Але",
-        "artist": "Jakone",
-        "cover": "https://i.scdn.co/image/ab67616d00001e023ad666b203a1e679f21ea23f",
-        "url": "https://open.spotify.com/album/06HL9HcrJ9j4yt6pdgtQo3"
       }
     ]
   }
