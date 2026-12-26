@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T05:58:45.048Z",
+  "updated": "2026-12-26T05:48:31.558Z",
   "playing": [
     {
       "name": "ROB RUN",
@@ -7,12 +7,12 @@
     },
     {
       "name": "FPV Freerider",
-      "hours": 16.4
+      "hours": 24.6
     }
   ],
   "games": {
     "count": 48,
-    "totalHours": 368,
+    "totalHours": 376,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -32,7 +32,7 @@
       {
         "name": "FPV Freerider",
         "appid": 854250,
-        "hours": 16.4
+        "hours": 24.6
       },
       {
         "name": "DEVOUR",
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "MONTAGEM BAILÃO",
-      "artist": "Repsaj, MXZI, ATLXS, Mc Jhey",
-      "album": "MONTAGEM BAILÃO",
-      "cover": "https://i.scdn.co/image/ab67616d00001e029c89916016a225674490025b",
-      "url": "https://open.spotify.com/track/1RnPdd7EKKhKN3E4o4DRsh"
+      "name": "HIPNOTIZA",
+      "artist": "Eluvo, KPHK, DJ FKU",
+      "album": "HIPNOTIZA",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02d77cb659a14c1ac845cfff4c",
+      "url": "https://open.spotify.com/track/7K0eA36VFcl3CPnJ9IqeL1"
     },
     "topAlbums": [
       {
