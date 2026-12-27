@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-26T05:48:31.558Z",
+  "updated": "2026-12-27T05:49:47.050Z",
   "playing": [
     {
-      "name": "ROB RUN",
-      "hours": 24.8
+      "name": "FPV Freerider",
+      "hours": 29.9
     },
     {
-      "name": "FPV Freerider",
-      "hours": 24.6
+      "name": "ROB RUN",
+      "hours": 22.4
     }
   ],
   "games": {
     "count": 48,
-    "totalHours": 376,
+    "totalHours": 381,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -32,7 +32,7 @@
       {
         "name": "FPV Freerider",
         "appid": 854250,
-        "hours": 24.6
+        "hours": 29.9
       },
       {
         "name": "DEVOUR",
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "HIPNOTIZA",
-      "artist": "Eluvo, KPHK, DJ FKU",
-      "album": "HIPNOTIZA",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02d77cb659a14c1ac845cfff4c",
-      "url": "https://open.spotify.com/track/7K0eA36VFcl3CPnJ9IqeL1"
+      "name": "Day 'N' Nite (Nightmare)",
+      "artist": "Kid Cudi",
+      "album": "Man On The Moon: The End Of Day (Int'l Version)",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02713f297a7bdc1d48971062b2",
+      "url": "https://open.spotify.com/track/60PAzFNW3vAiAiVK6DRJfB"
     },
     "topAlbums": [
       {
