@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T05:49:47.050Z",
+  "updated": "2026-12-28T14:12:43.815Z",
   "playing": [
     {
       "name": "FPV Freerider",
@@ -7,7 +7,7 @@
     },
     {
       "name": "ROB RUN",
-      "hours": 22.4
+      "hours": 20.2
     }
   ],
   "games": {
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Day 'N' Nite (Nightmare)",
+      "name": "love.",
       "artist": "Kid Cudi",
-      "album": "Man On The Moon: The End Of Day (Int'l Version)",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02713f297a7bdc1d48971062b2",
-      "url": "https://open.spotify.com/track/60PAzFNW3vAiAiVK6DRJfB"
+      "album": "The Boy Who Flew To The Moon (Vol. 1)",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02ef3b5a279ee075749b67e0a7",
+      "url": "https://open.spotify.com/track/5XFoaqV1Z8XaLJidchVWhh"
     },
     "topAlbums": [
       {
