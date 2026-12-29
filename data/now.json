@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-28T14:12:43.815Z",
+  "updated": "2026-12-29T13:29:39.215Z",
   "playing": [
     {
       "name": "FPV Freerider",
-      "hours": 29.9
+      "hours": 31.9
     },
     {
       "name": "ROB RUN",
-      "hours": 20.2
+      "hours": 12
     }
   ],
   "games": {
     "count": 48,
-    "totalHours": 381,
+    "totalHours": 383,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -32,7 +32,7 @@
       {
         "name": "FPV Freerider",
         "appid": 854250,
-        "hours": 29.9
+        "hours": 31.8
       },
       {
         "name": "DEVOUR",
@@ -74,24 +74,24 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "love.",
-      "artist": "Kid Cudi",
-      "album": "The Boy Who Flew To The Moon (Vol. 1)",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02ef3b5a279ee075749b67e0a7",
-      "url": "https://open.spotify.com/track/5XFoaqV1Z8XaLJidchVWhh"
+      "name": "MONTAGEM ZETORIA XST",
+      "artist": "xst, DJ K3YVE, ZXK",
+      "album": "MONTAGEM ZETORIA XST",
+      "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
+      "url": "https://open.spotify.com/track/4gaTV9bDsJpCWoauM9jCts"
     },
     "topAlbums": [
-      {
-        "album": "I Am Not A Human Being II (Deluxe)",
-        "artist": "Lil Wayne",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
-        "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
-      },
       {
         "album": "MONTAGEM ZETORIA XST",
         "artist": "xst, DJ K3YVE, ZXK",
         "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
         "url": "https://open.spotify.com/album/3CW3qUPojRP5zAgxW62XcK"
+      },
+      {
+        "album": "I Am Not A Human Being II (Deluxe)",
+        "artist": "Lil Wayne",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
+        "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
       },
       {
         "album": "The Boy Who Flew To The Moon (Vol. 1)",
@@ -104,18 +104,6 @@
         "artist": "Kid Cudi",
         "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
         "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
-      },
-      {
-        "album": "Жиганская",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
-        "album": "AJ Tracey",
-        "artist": "AJ Tracey",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02c66802be82ab680ce70ba32a",
-        "url": "https://open.spotify.com/album/45UWSDr4RrFAwNfqiFelNj"
       },
       {
         "album": "Асфальт",
@@ -136,10 +124,10 @@
         "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
       },
       {
-        "album": "Девочка, стоп!",
-        "artist": "Арсен Шахунц",
-        "cover": "https://i.scdn.co/image/ab67616d00001e023c251d9ae48bd8502602f773",
-        "url": "https://open.spotify.com/album/5Bw4bwTXU5LMzJPegWw8MC"
+        "album": "Жиганская",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
       },
       {
         "album": "MONTAGEM RUGADA",
@@ -148,10 +136,22 @@
         "url": "https://open.spotify.com/album/1MDCG1s5bcKqoI35eqINNg"
       },
       {
-        "album": "ESTRUS",
-        "artist": "Tove Lo",
-        "cover": "https://i.scdn.co/image/ab67616d00001e025d6a631e07dc9ea1a81bb2e1",
-        "url": "https://open.spotify.com/album/6di14tEch7EQ0jMglRwcf6"
+        "album": "Але Але",
+        "artist": "Jakone",
+        "cover": "https://i.scdn.co/image/ab67616d00001e023ad666b203a1e679f21ea23f",
+        "url": "https://open.spotify.com/album/06HL9HcrJ9j4yt6pdgtQo3"
+      },
+      {
+        "album": "По весне",
+        "artist": "Jakone, SCIRENA",
+        "cover": "https://i.scdn.co/image/ab67616d00001e020dfde5755a1974c9f5bf1ee7",
+        "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
+      },
+      {
+        "album": "Была, не была",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02d8ab76da2085a933eaf13e50",
+        "url": "https://open.spotify.com/album/3J00xbs4ZqYsJyP593S4LI"
       }
     ]
   }
