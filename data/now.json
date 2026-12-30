@@ -1,18 +1,18 @@
 {
-  "updated": "2026-12-29T13:29:39.215Z",
+  "updated": "2026-12-30T12:47:58.504Z",
   "playing": [
     {
       "name": "FPV Freerider",
-      "hours": 31.9
+      "hours": 33.4
     },
     {
       "name": "ROB RUN",
-      "hours": 12
+      "hours": 6.3
     }
   ],
   "games": {
     "count": 48,
-    "totalHours": 383,
+    "totalHours": 385,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -32,7 +32,7 @@
       {
         "name": "FPV Freerider",
         "appid": 854250,
-        "hours": 31.8
+        "hours": 33.4
       },
       {
         "name": "DEVOUR",
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "MONTAGEM ZETORIA XST",
-      "artist": "xst, DJ K3YVE, ZXK",
-      "album": "MONTAGEM ZETORIA XST",
-      "cover": "https://i.scdn.co/image/ab67616d00001e029f3498626031c8e72d793e80",
-      "url": "https://open.spotify.com/track/4gaTV9bDsJpCWoauM9jCts"
+      "name": "Оп, мусорок",
+      "artist": "Litvinenko",
+      "album": "Оп, мусорок",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02021ca05dc5fd1063ac19a48e",
+      "url": "https://open.spotify.com/track/7HDQWjH9TDk0BsMjtZ61L2"
     },
     "topAlbums": [
       {
@@ -148,10 +148,10 @@
         "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
       },
       {
-        "album": "Была, не была",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02d8ab76da2085a933eaf13e50",
-        "url": "https://open.spotify.com/album/3J00xbs4ZqYsJyP593S4LI"
+        "album": "AI YoungBoy 2",
+        "artist": "YoungBoy Never Broke Again",
+        "cover": "https://i.scdn.co/image/ab67616d00001e024a92eb0e4fcbe2fb6e1208e5",
+        "url": "https://open.spotify.com/album/1nzUj7VkiaytMmf2KrhK2L"
       }
     ]
   }
