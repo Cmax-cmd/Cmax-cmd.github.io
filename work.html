@@ -73,14 +73,15 @@
 
     <section id="proof" class="section">
       <div class="section-head"><h2>What it looks like in practice</h2></div>
-      <div class="stats" data-cmd="invoices --year 2026 --test-run">
-        <div class="stat"><span class="num">778</span><span class="lbl">documents from one shared accounting inbox</span></div>
-        <div class="stat"><span class="num">92%</span><span class="lbl">filed or set aside without a person</span></div>
+      <div class="stats" data-cmd="invoices --year 2026 --final-run">
+        <div class="stat"><span class="num">823</span><span class="lbl">documents from one shared accounting inbox, all of 2026</span></div>
+        <div class="stat"><span class="num">90%</span><span class="lbl">filed or set aside without a person</span></div>
         <div class="stat"><span class="num">0 of 154</span><span class="lbl">under the wrong company, checked against the accountant's books</span></div>
         <div class="stat"><span class="num">0</span><span class="lbl">AI or paid APIs</span></div>
       </div>
       <div class="work">
-        <p>Five companies share one inbox. The workflow reads every invoice and receipt, works out which company it belongs to and how it was paid, names it the way the accountant names files, and puts it in the right folder. When it isn't sure, it asks a person instead of guessing.</p>
+        <p>Five companies share one inbox. The workflow reads every invoice and receipt, works out which company it belongs to and how it was paid, names it the way the accountant names files, and puts it in the right folder. When it isn't sure, it asks a person instead of guessing. It has been live since 27 December 2026.</p>
+        <p>Next to it I'm building a finance app for the invoices going out: quotes, invoices, credit notes and reminders in each company's own design. It runs on our server with demo data for now. <a href="project-invoices.html#outgoing">More on that</a>.</p>
         <div class="cta">
           <a class="btn btn-solid" href="project-invoices.html">Read the case study</a>
           <a class="btn" href="project-invoices.html#sandbox">Try the rules yourself</a>

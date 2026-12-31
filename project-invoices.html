@@ -45,12 +45,12 @@
     <header class="page-head">
       <a class="crumb" href="projects.html">Projects</a>
       <h1>Invoice sorting with n8n</h1>
-      <p class="lede">Five companies share one accounting inbox. Every invoice used to be sorted by hand into the right company's cloud folder. Now a workflow does it, and a person only checks the few it isn't sure about.</p>
+      <p class="lede">Five companies share one accounting inbox. Every invoice used to be sorted by hand into the right company's cloud folder. Now a workflow does it, and a person only checks the few it isn't sure about. Live since 27 December 2026.</p>
     </header>
 
-    <div class="stats" data-cmd="invoices --year 2026">
-      <div class="stat"><span class="num">778</span><span class="lbl">documents from 2026, run in test mode</span></div>
-      <div class="stat"><span class="num">92%</span><span class="lbl">handled without a person</span></div>
+    <div class="stats" data-cmd="invoices --year 2026 --final-run">
+      <div class="stat"><span class="num">823</span><span class="lbl">documents from 2026, in the final run before going live</span></div>
+      <div class="stat"><span class="num">90%</span><span class="lbl">handled without a person</span></div>
       <div class="stat"><span class="num">0 of 154</span><span class="lbl">filed under the wrong company, checked against the accountant's books</span></div>
       <div class="stat"><span class="num">0</span><span class="lbl">AI or paid APIs</span></div>
     </div>
@@ -74,6 +74,8 @@
                   invoice ──────────────▶ Company / ER 2026 / 2026-05
                   company card ─────────▶ Company / Credit cards / 2026-05
                   private card ─────────▶ Company / Clearing account
+                  credit note ──────────▶ Company / ER 2026 / Credit notes
+                  bank statement ───────▶ Company / Bank statements / 2026
                   not sure ─────────────▶ <b>_Review</b> folder for a person
                                          │
                                          ▼
@@ -110,21 +112,31 @@
       <h3>The card decides the folder</h3>
       <p>Most receipts are paid by card, and the last four digits on the receipt say where it goes. A company credit card sends it to that company's credit card folder, a business debit card to the normal incoming invoices, and a private card to the clearing account, so the company can settle it with the person. A card the workflow doesn't know goes to review, because guessing who paid is worse than asking.</p>
 
+      <h3>Credit notes and bank statements</h3>
+      <p>Credit notes and cancellations get their own folder, plus a list that names the invoice each one corrects. Bank statements are recognised too, as PDF, as XML or as the bank's CSV export, and are never mistaken for an invoice. A separate workflow compares the statements with the filed invoices and marks each payment as a strong match, a likely match or open. So far it has only seen made-up statements. The first real ones come in 2027.</p>
+
       <h3>The same folders in every company</h3>
       <p>After a meeting with the accountant, all five companies moved to one folder layout: incoming and outgoing invoices by month, recurring invoices, pro formas, reminders, credit cards by month, card statements, payroll and the clearing account. A second workflow creates the full set of folders for each new year, so nobody has to make them by hand. When a rule changes, a re-file workflow moves the files already stored to their new place, so the whole year never has to run again.</p>
 
       <h3>Built to be trusted</h3>
       <ul>
         <li>Everything ran in a test folder first, on all of 2026, while the accountant's own filing stayed untouched.</li>
-        <li>Each run was measured, the misses were sorted into causes, and each cause got a fix. That took 22 rounds. Before a fix went live, all documents ran through the old and the new rules, and every difference had to be one I meant to make.</li>
-        <li>The share left for review went from 36% to 15% to 8%. The rest are documents where a guess would be risky: a card nobody knows, or a scan with no readable date or amount.</li>
+        <li>Each run was measured, the misses were sorted into causes, and each cause got a fix. That took 22 rounds. Before a fix goes live, 693 real documents with the private details masked run through the old and the new rules, and every difference has to be one I meant to make.</li>
+        <li>The share left for review went from 36% to 15% to 8% in the test runs. In the final run over the whole year it was 79 of 823 documents, just under 10%. Those are mostly documents where a guess would be risky: a card nobody knows, or a scan with no readable date or amount.</li>
         <li>I compared the result with the accountant's own books. Of 154 documents we both filed, none landed with the wrong company.</li>
+        <li>Nothing gets overwritten. If a file name is already taken, the new file gets a short mark at the end.</li>
+        <li>If the OCR service is down, the scan goes to review and I get an alert, so nothing is lost.</li>
         <li>An hourly health check watches the server, the OCR service, disk, memory and backups, and pushes an alert to my phone when something breaks. Every Monday a report sums up the week: runs, failures, and new documents per company.</li>
         <li>AI helped me write and review the rules. The workflow itself runs none, so every decision can be traced to a rule.</li>
       </ul>
 
-      <h2>What's left</h2>
-      <p>What still lands in review is about five documents a month, mostly receipt scans that OCR can't read, which honestly needs a human. The accountant has signed off on the rules. The last step is one final run over 2026 into the real folders, and then the workflow starts reading new mail as it arrives. Outgoing invoices come later, once they're written in the accounting software.</p>
+      <h2>Going live</h2>
+      <p>On 27 December 2026 the workflow started reading new mail as it arrives, and the first real invoice was filed correctly the next day. Documents dated 2027 or later go into the real books. Everything from 2026 stays in a separate preview area, so the folders the accountant filled by hand are never touched. Just before New Year I also added rules for the change of year, because a December invoice with a due date in January still belongs to December.</p>
+      <p>What still lands in review is about seven documents a month, mostly receipt scans that OCR can't read and cards nobody knows. Those need a person.</p>
+
+      <h2 id="outgoing">Next: the invoices going out</h2>
+      <p>The workflow handles what comes in. For what goes out I'm building a small finance app: customers, quotes, invoices, credit notes, reminders and payments, with PDFs in each company's own design and invoice numbers without gaps. An AI assistant can prepare a draft through it, but only a logged-in person can finalise one and give it a number.</p>
+      <p>It's built with Django and PostgreSQL. AI coding tools write most of the code, and every change has to pass the tests and a review before it goes on the server. For now it runs there with demo data only and sends nothing. Real invoices start once the last details, like the first invoice numbers for 2027, are settled.</p>
       <p>More on how it got here: <a href="note-36-to-8.html">From 36% to 8% in 22 rounds</a> and <a href="note-no-ai.html">Why there is no AI in it</a>.</p>
       <p><strong>Stack:</strong> n8n, IMAP, Stirling-PDF for OCR, Nextcloud over WebDAV, a data table as the log, ntfy for alerts, Docker on a small Linux server.</p>
     </div>
