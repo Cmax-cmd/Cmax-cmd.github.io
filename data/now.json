@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T12:47:58.504Z",
+  "updated": "2026-12-31T13:03:38.444Z",
   "playing": [
     {
       "name": "FPV Freerider",
@@ -7,7 +7,7 @@
     },
     {
       "name": "ROB RUN",
-      "hours": 6.3
+      "hours": 3.5
     }
   ],
   "games": {
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Оп, мусорок",
-      "artist": "Litvinenko",
-      "album": "Оп, мусорок",
-      "cover": "https://i.scdn.co/image/ab67616d00001e02021ca05dc5fd1063ac19a48e",
-      "url": "https://open.spotify.com/track/7HDQWjH9TDk0BsMjtZ61L2"
+      "name": "Mr. Rager",
+      "artist": "Kid Cudi",
+      "album": "Man On The Moon II: The Legend Of Mr. Rager",
+      "cover": "https://i.scdn.co/image/ab67616d00001e0259e842b6a3566a141f27f815",
+      "url": "https://open.spotify.com/track/393MDhe62s8hbH8ETrlxe5"
     },
     "topAlbums": [
       {
@@ -106,30 +106,6 @@
         "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
       },
       {
-        "album": "Асфальт",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02cb73de80b64303cf98cca551",
-        "url": "https://open.spotify.com/album/6MNLJGWpCo9cUU8y8X9lxp"
-      },
-      {
-        "album": "Graduation",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0226f7f19c7f0381e56156c94a",
-        "url": "https://open.spotify.com/album/4SZko61aMnmgvNhfhgTuD3"
-      },
-      {
-        "album": "808s & Heartbreak",
-        "artist": "Kanye West",
-        "cover": "https://i.scdn.co/image/ab67616d00001e02346d77e155d854735410ed18",
-        "url": "https://open.spotify.com/album/3WFTGIO6E3Xh4paEOBY9OU"
-      },
-      {
-        "album": "Жиганская",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
-      },
-      {
         "album": "MONTAGEM RUGADA",
         "artist": "cape, JXNDRO, Sayfalse",
         "cover": "https://i.scdn.co/image/ab67616d00001e0204327d406aa3fca8836532bd",
@@ -148,10 +124,34 @@
         "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
       },
       {
-        "album": "AI YoungBoy 2",
-        "artist": "YoungBoy Never Broke Again",
-        "cover": "https://i.scdn.co/image/ab67616d00001e024a92eb0e4fcbe2fb6e1208e5",
-        "url": "https://open.spotify.com/album/1nzUj7VkiaytMmf2KrhK2L"
+        "album": "Жиганская",
+        "artist": "Jakone, Kiliana",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
+        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+      },
+      {
+        "album": "OUD satin mood",
+        "artist": "SadiQ, Aymen",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0214088b9b17934a43cf70a2d2",
+        "url": "https://open.spotify.com/album/6iCwWmqFW82WFuYp7kmFFk"
+      },
+      {
+        "album": "Old Days",
+        "artist": "MiyaGi",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02384057b14b2a88f786673532",
+        "url": "https://open.spotify.com/album/1S2KBVUEDMtH6PPNoaDP9C"
+      },
+      {
+        "album": "PARTY FUNK",
+        "artist": "Young Madz, MC Zudo Boladão",
+        "cover": "https://i.scdn.co/image/ab67616d00001e026954e38a4fa26d26c2d39b28",
+        "url": "https://open.spotify.com/album/2rHyIQPDgK3d6MB0LG1ok9"
+      },
+      {
+        "album": "Мутный тип",
+        "artist": "Jakone, Kiliana, Вектор А",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0289c0b10a0b25686bbf4c0ba0",
+        "url": "https://open.spotify.com/album/1e8JQs3MOQNBQYARXpEuyd"
       }
     ]
   }
