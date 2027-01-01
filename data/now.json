@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-31T13:03:38.444Z",
+  "updated": "2027-01-01T13:37:54.182Z",
   "playing": [
     {
       "name": "FPV Freerider",
       "hours": 33.4
     },
     {
-      "name": "ROB RUN",
-      "hours": 3.5
+      "name": "Drain It All Demo",
+      "hours": 3.1
     }
   ],
   "games": {
@@ -74,11 +74,11 @@
     ],
     "period": "month",
     "lastTrack": {
-      "name": "Mr. Rager",
-      "artist": "Kid Cudi",
-      "album": "Man On The Moon II: The Legend Of Mr. Rager",
-      "cover": "https://i.scdn.co/image/ab67616d00001e0259e842b6a3566a141f27f815",
-      "url": "https://open.spotify.com/track/393MDhe62s8hbH8ETrlxe5"
+      "name": "The Color Violet",
+      "artist": "Tory Lanez",
+      "album": "Alone At Prom",
+      "cover": "https://i.scdn.co/image/ab67616d00001e020c5f23cbf0b1ab7e37d0dc67",
+      "url": "https://open.spotify.com/track/3azJifCSqg9fRij2yKIbWz"
     },
     "topAlbums": [
       {
