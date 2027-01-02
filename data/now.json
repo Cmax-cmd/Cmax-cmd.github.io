@@ -1,9 +1,9 @@
 {
-  "updated": "2027-01-01T13:37:54.182Z",
+  "updated": "2027-01-02T12:11:21.630Z",
   "playing": [
     {
       "name": "FPV Freerider",
-      "hours": 33.4
+      "hours": 34.9
     },
     {
       "name": "Drain It All Demo",
@@ -12,7 +12,7 @@
   ],
   "games": {
     "count": 48,
-    "totalHours": 385,
+    "totalHours": 386,
     "top": [
       {
         "name": "Counter-Strike 2",
@@ -32,7 +32,7 @@
       {
         "name": "FPV Freerider",
         "appid": 854250,
-        "hours": 33.4
+        "hours": 34.9
       },
       {
         "name": "DEVOUR",
@@ -69,16 +69,16 @@
   "listening": {
     "topArtists": [
       "xst",
-      "Jakone",
-      "MiyaGi"
+      "MiyaGi",
+      "Jakone"
     ],
     "period": "month",
     "lastTrack": {
-      "name": "The Color Violet",
-      "artist": "Tory Lanez",
-      "album": "Alone At Prom",
-      "cover": "https://i.scdn.co/image/ab67616d00001e020c5f23cbf0b1ab7e37d0dc67",
-      "url": "https://open.spotify.com/track/3azJifCSqg9fRij2yKIbWz"
+      "name": "Mailler",
+      "artist": "Djadja & Dinaz",
+      "album": "Spleen",
+      "cover": "https://i.scdn.co/image/ab67616d00001e0233cf9ea551db30dce9ae2f90",
+      "url": "https://open.spotify.com/track/5csJ11x5Rck1RxdIuQzw7t"
     },
     "topAlbums": [
       {
@@ -88,22 +88,28 @@
         "url": "https://open.spotify.com/album/3CW3qUPojRP5zAgxW62XcK"
       },
       {
-        "album": "I Am Not A Human Being II (Deluxe)",
-        "artist": "Lil Wayne",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
-        "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
-      },
-      {
         "album": "The Boy Who Flew To The Moon (Vol. 1)",
         "artist": "Kid Cudi",
         "cover": "https://i.scdn.co/image/ab67616d00001e02ef3b5a279ee075749b67e0a7",
         "url": "https://open.spotify.com/album/19ZYOtXGdqGpeeDS9SJccD"
       },
       {
+        "album": "I Am Not A Human Being II (Deluxe)",
+        "artist": "Lil Wayne",
+        "cover": "https://i.scdn.co/image/ab67616d00001e0280c64a084164867806ea617a",
+        "url": "https://open.spotify.com/album/6Pqlfg42Sc3ElNuyt5NUiK"
+      },
+      {
         "album": "Man On The Moon II: The Legend Of Mr. Rager",
         "artist": "Kid Cudi",
         "cover": "https://i.scdn.co/image/ab67616d00001e025a750965d0ad3f11cac34628",
         "url": "https://open.spotify.com/album/0InO6eGRL47KErEYEoc2rP"
+      },
+      {
+        "album": "ЭКСПОНАТ",
+        "artist": "MIA BOYKA",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02ad08a947d39b698536a64d72",
+        "url": "https://open.spotify.com/album/0BIiHMRz0JW5ZcDnht0Fbh"
       },
       {
         "album": "MONTAGEM RUGADA",
@@ -118,16 +124,10 @@
         "url": "https://open.spotify.com/album/06HL9HcrJ9j4yt6pdgtQo3"
       },
       {
-        "album": "По весне",
-        "artist": "Jakone, SCIRENA",
-        "cover": "https://i.scdn.co/image/ab67616d00001e020dfde5755a1974c9f5bf1ee7",
-        "url": "https://open.spotify.com/album/1EAfDqqNiX3K9zqh37FEIO"
-      },
-      {
-        "album": "Жиганская",
-        "artist": "Jakone, Kiliana",
-        "cover": "https://i.scdn.co/image/ab67616d00001e0281611b153105dc8e4f3aa429",
-        "url": "https://open.spotify.com/album/6yFw39QaBHb6CdBQRQsAB5"
+        "album": "Superstar",
+        "artist": "Lupe Fiasco",
+        "cover": "https://i.scdn.co/image/ab67616d00001e02f74b1d91e01a92e4904f15e7",
+        "url": "https://open.spotify.com/album/10syAchcrNT7i0VR470duI"
       },
       {
         "album": "OUD satin mood",
